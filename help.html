@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // canonical-host-redirect
+      (function () {
+        var canonicalHost = 'speed.lizmediaapp.com';
+        var host = window.location.hostname.toLowerCase();
+        var path = window.location.pathname || '/';
+        var search = window.location.search || '';
+        var hash = window.location.hash || '';
+
+        var targetHost = host;
+        var shouldRedirect = false;
+
+        if (host === 'lizmediaapp.github.io') {
+          targetHost = canonicalHost;
+          path = path.replace(/^\/speed(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host === 'www.speed.lizmediaapp.com') {
+          targetHost = canonicalHost;
+          shouldRedirect = true;
+        } else if ((host === 'lizmediaapp.com' || host === 'www.lizmediaapp.com') && (path === '/speed' || path.indexOf('/speed/') === 0)) {
+          targetHost = canonicalHost;
+          path = path.replace(/^\/speed(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host === canonicalHost && (path === '/speed' || path.indexOf('/speed/') === 0)) {
+          path = path.replace(/^\/speed(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host !== canonicalHost) {
+          return;
+        }
+
+        if (path === '/index.html') {
+          path = '/';
+          shouldRedirect = true;
+        } else if (/\/index\.html$/.test(path)) {
+          path = path.replace(/\/index\.html$/, '/');
+          shouldRedirect = true;
+        }
+
+        if (host === canonicalHost && window.location.protocol !== 'https:') {
+          shouldRedirect = true;
+        }
+
+        var target = 'https://' + targetHost + path + search + hash;
+        if (shouldRedirect && target !== window.location.href) {
+          window.location.replace(target);
+        }
+      })();
+    </script>
+<meta name="robots" content="index,follow,max-image-preview:large" />
+  <title>LizSpeedTest Help Center</title>
+  <meta
+    name="description"
+    content="Get help with LizSpeedTest. Learn how to read download, upload, ping, jitter, and packet loss results and troubleshoot unstable Wi-Fi."
+  />
+  <meta property="og:title" content="LizSpeedTest Help Center" />
+  <meta
+    property="og:description"
+    content="Learn how to interpret internet speed, ping, jitter, and packet loss results and troubleshoot unstable Wi-Fi."
+  />
+  <meta property="og:url" content="https://speed.lizmediaapp.com/help.html" />
+  <meta property="og:type" content="article" />
+  <link rel="canonical" href="https://speed.lizmediaapp.com/help.html" />
+  <meta property="og:image" content="https://speed.lizmediaapp.com/image/lizspeed-logo.png" />
+  <meta name="twitter:image" content="https://speed.lizmediaapp.com/image/lizspeed-logo.png" />
+  <link rel="icon" type="image/x-icon" href="./image/icon.ico" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What does download speed measure?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Download speed measures how quickly data moves from the internet to your device and usually affects streaming, browsing, app downloads, and cloud access."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does ping mean in a speed test?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ping is the response time between your device and a server. Lower ping usually feels better in games, calls, and other interactive tasks."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What should I do after reading the basics?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "After you understand the core metrics, move to the Guides hub or open a problem-specific page for high ping, jitter, packet loss, or slow Wi-Fi troubleshooting."
+          }
+        }
+      ]
+    }
+  </script>
+    <link rel="stylesheet" href="./assets/static-tailwind.css">
+    <style>body{font-family:'Plus Jakarta Sans',sans-serif;}</style><script src="./assets/back-to-top.js" defer></script>
+  <link rel="stylesheet" href="./assets/guides.css">
+<!--language:start--><link rel="alternate" hreflang="en" href="https://speed.lizmediaapp.com/help.html" data-local-href="./help.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://speed.lizmediaapp.com/zh/help.html" data-local-href="./zh/help.html">
+    <link rel="alternate" hreflang="x-default" href="https://speed.lizmediaapp.com/help.html">
+    <link rel="stylesheet" href="./language.css?v=823800057d71">
+    <link rel="stylesheet" href="./privacy.css?v=fd98bb13594d">
+    <script data-site="speed" src="./language.js?v=abb76b13ddd5"></script>
+    <script defer data-site="speed" src="./privacy.js?v=d7477cb23523"></script>
+    <link rel="stylesheet" href="./fonts/jakarta.css"><!--language:end--></head>
+<body class="bg-slate-50 text-slate-800 font-sans">
+  <header class="speed-header">
+    <a class="brand" href="./"><img src="./image/lizspeed-logo.png" alt="" width="40" height="40">LizSpeedTest</a>
+    <nav aria-label="Main">
+      <a href="./">Home</a>
+      <a href="./guides.html">Guides</a>
+      <a href="./help.html">Help</a>
+      <a href="./about.html">About</a>
+    </nav>
+    <a class="store" href="https://play.google.com/store/apps/details?id=io.vicp.pomok.liz.speed"><img src="./image/google-play-en-us.png" alt="Download LizSpeedTest on Google Play" width="150" height="45"></a>
+  </header>
+
+  <main class="mx-auto max-w-5xl px-6 pt-40 pb-12"><!--language:start--><div class="language-row"><details class="language-picker" data-language-switch=""><summary aria-label="Change language, currently English"><span aria-hidden="true">EN</span></summary><div><a href="?lang=system" data-language="system" hidden="">System language</a><a href="./zh/help.html?lang=zh-CN" hrefLang="zh-CN" lang="zh-CN" data-language="zh-CN">简体中文</a><a href="./help.html?lang=en" hrefLang="en" lang="en" data-language="en">English</a></div></details></div><!--language:end-->
+    <div class="max-w-3xl">
+      <p class="text-[0.92rem] font-bold uppercase tracking-[0.22em] text-primary">Help Center</p>
+      <h1 class="mt-4 text-[2.85rem] font-extrabold leading-[1.02] tracking-[-0.035em] text-slate-900">Understand your internet speed test results</h1>
+      <p class="mt-4 text-[1.05rem] leading-9 text-slate-600 sm:text-[1.08rem]">
+        LizSpeedTest helps you measure internet speed and diagnose unstable network quality. Use this page as the glossary for the core metrics before moving into deeper troubleshooting guides.
+      </p>
+    </div>
+
+    <section class="mt-12 grid gap-6 md:grid-cols-2">
+      <article class="rounded-2xl border border-slate-200 bg-white p-7">
+        <h2 class="text-[1.7rem] font-extrabold leading-[1.08] tracking-[-0.04em] text-slate-900">Download speed</h2>
+        <p class="mt-3 text-[0.98rem] leading-8 text-slate-600">
+          Download speed measures how quickly data moves from the internet to your device. Low download speed usually affects streaming, browsing, app downloads, and cloud file access.
+        </p>
+      </article>
+      <article class="rounded-2xl border border-slate-200 bg-white p-7">
+        <h2 class="text-[1.7rem] font-extrabold leading-[1.08] tracking-[-0.04em] text-slate-900">Upload speed</h2>
+        <p class="mt-3 text-[0.98rem] leading-8 text-slate-600">
+          Upload speed measures how quickly your device sends data out. It matters for video calls, file uploads, live streaming, cloud backups, and remote work tools.
+        </p>
+      </article>
+      <article class="rounded-2xl border border-slate-200 bg-white p-7">
+        <h2 class="text-[1.7rem] font-extrabold leading-[1.08] tracking-[-0.04em] text-slate-900">Ping and latency</h2>
+        <p class="mt-3 text-[0.98rem] leading-8 text-slate-600">
+          Ping is the response time between your device and a server. Lower ping usually feels better in online games, calls, and interactive apps.
+        </p>
+      </article>
+      <article class="rounded-2xl border border-slate-200 bg-white p-7">
+        <h2 class="text-[1.7rem] font-extrabold leading-[1.08] tracking-[-0.04em] text-slate-900">Jitter and packet loss</h2>
+        <p class="mt-3 text-[0.98rem] leading-8 text-slate-600">
+          Jitter shows how inconsistent your latency is over time. Packet loss shows that some data never arrives. Both can make a connection feel unstable even when Mbps numbers look acceptable.
+        </p>
+      </article>
+    </section>
+
+    <section class="field-note">
+      <h2>Make a fair comparison</h2>
+      <p>Leave the same phone at the same spot on the same network. Note the server and pause large transfers. Run a manual check and compare it with a scheduled result nearby in time. Check the actual timestamps and server names first.</p>
+      <p>If the server or connection changed, group those readings separately. Repeat before attributing a difference to the way the test started.</p>
+      <a href="./android-internet-speed-test-app.html">Set up, review or stop scheduled tests</a>
+    </section>
+
+    <section class="mt-12 rounded-3xl bg-slate-900 px-8 py-10 text-white">
+      <h2 class="text-3xl font-extrabold">Quick troubleshooting checklist</h2>
+      <div class="mt-6 grid gap-5 md:grid-cols-2">
+        <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
+          <h3 class="font-bold">Run multiple tests</h3>
+          <p class="mt-2 text-[0.98rem] leading-8 text-slate-300">To compare busy and quiet periods, tap “Start” in the app for each manual test or set a schedule under Settings → Auto Test. You can turn off scheduled background tests there at any time.</p>
+        </div>
+        <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
+          <h3 class="font-bold">Check Wi-Fi signal quality</h3>
+          <p class="mt-2 text-[0.98rem] leading-8 text-slate-300">Move closer to the router, reduce obstacles, and compare results between rooms if your signal is weak or inconsistent.</p>
+        </div>
+        <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
+          <h3 class="font-bold">Pause heavy background traffic</h3>
+          <p class="mt-2 text-[0.98rem] leading-8 text-slate-300">Cloud sync, app updates, downloads, or another person streaming video can distort your test results.</p>
+        </div>
+        <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
+          <h3 class="font-bold">Compare servers and connections</h3>
+          <p class="mt-2 text-[0.98rem] leading-8 text-slate-300">Try another test server or compare Wi-Fi versus mobile data to isolate whether the issue is local or upstream.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-12 grid gap-6 md:grid-cols-2">
+      <article class="rounded-2xl border border-slate-200 bg-white p-7">
+        <h2 class="text-[1.7rem] font-extrabold leading-[1.08] tracking-[-0.04em] text-slate-900">Why is my speed test slow?</h2>
+        <p class="mt-3 text-[0.98rem] leading-8 text-slate-600">
+          Slow results can come from weak Wi-Fi, network congestion, ISP throttling, overloaded background apps, or distance from the test server. Repeating tests and checking latency patterns usually helps narrow down the cause.
+        </p>
+      </article>
+      <article class="rounded-2xl border border-slate-200 bg-white p-7">
+        <h2 class="text-[1.7rem] font-extrabold leading-[1.08] tracking-[-0.04em] text-slate-900">Where can I download LizSpeedTest?</h2>
+        <p class="mt-3 text-[0.98rem] leading-8 text-slate-600">
+          LizSpeedTest is available on Google Play for Android.
+          <a href="https://play.google.com/store/apps/details?id=io.vicp.pomok.liz.speed" target="_blank" rel="noopener noreferrer" class="play-badge mt-4"><img src="./image/google-play-en-us.png" alt="Download LizSpeedTest on Google Play" width="180" height="53"></a>
+        </p>
+      </article>
+    </section>
+
+    <section class="mt-12">
+      <h2 class="text-[2.35rem] font-extrabold leading-[1.04] tracking-[-0.03em] text-slate-900">Start with these core guides</h2>
+      <p class="mt-4 max-w-3xl text-[0.98rem] leading-8 text-slate-600">
+        Once the basic terms make sense, these pages are the next best starting points for the most common real-world problems people need to diagnose.
+      </p>
+      <div class="mt-6 grid gap-4 md:grid-cols-2">
+        <a href="./what-is-ping.html" class="rounded-2xl border border-slate-200 bg-white p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
+          <h3 class="text-[1.2rem] font-extrabold tracking-[-0.03em] text-slate-900">What is ping?</h3>
+          <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">Review latency basics before troubleshooting delay in games, calls, and browsing.</p>
+        </a>
+        <a href="./what-is-jitter.html" class="rounded-2xl border border-slate-200 bg-white p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
+          <h3 class="text-[1.2rem] font-extrabold tracking-[-0.03em] text-slate-900">What is jitter?</h3>
+          <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">Understand unstable latency when the connection feels inconsistent instead of simply slow.</p>
+        </a>
+        <a href="./what-is-packet-loss.html" class="rounded-2xl border border-slate-200 bg-white p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
+          <h3 class="text-[1.2rem] font-extrabold tracking-[-0.03em] text-slate-900">What is packet loss?</h3>
+          <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">See how dropped data affects calls, gaming, buffering, and general stability.</p>
+        </a>
+        <a href="./why-is-my-ping-so-high.html" class="rounded-2xl border border-slate-200 bg-white p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
+          <h3 class="text-[1.2rem] font-extrabold tracking-[-0.03em] text-slate-900">Why is my ping so high?</h3>
+          <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">Move from definitions into a practical latency diagnosis checklist.</p>
+        </a>
+        <a href="./how-to-fix-slow-wifi.html" class="rounded-2xl border border-slate-200 bg-white p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg md:col-span-2">
+          <h3 class="text-[1.2rem] font-extrabold tracking-[-0.03em] text-slate-900">How to fix slow Wi-Fi</h3>
+          <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">Use a practical home-network checklist when the problem feels local to your router or room coverage.</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="mt-12">
+      <h2 class="text-[2.35rem] font-extrabold leading-[1.04] tracking-[-0.03em] text-slate-900">Use the Guides hub for deeper troubleshooting</h2>
+      <p class="mt-4 max-w-3xl text-[0.98rem] leading-8 text-slate-600">
+        When you already understand the metrics and want a path based on gaming lag, unstable calls, packet loss, or room-by-room Wi-Fi checks, open the full guides hub.
+      </p>
+      <div class="mt-6 grid gap-4 md:grid-cols-2">
+        <a href="./guides.html" class="rounded-2xl border border-slate-200 bg-white p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
+          <h3 class="text-[1.2rem] font-extrabold tracking-[-0.03em] text-slate-900">Open the Guides hub</h3>
+          <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">Browse reading paths for slow Wi-Fi, gaming lag, unstable calls, packet loss, and home coverage checks.</p>
+        </a>
+        <a href="./how-to-reduce-ping-for-gaming.html" class="rounded-2xl border border-slate-200 bg-white p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
+          <h3 class="text-[1.2rem] font-extrabold tracking-[-0.03em] text-slate-900">How to reduce ping for gaming</h3>
+          <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">Use a practical gaming checklist when you already know the issue feels like delay instead of raw speed.</p>
+        </a>
+        <a href="./how-to-test-wifi-in-every-room.html" class="rounded-2xl border border-slate-200 bg-white p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg md:col-span-2">
+          <h3 class="text-[1.2rem] font-extrabold tracking-[-0.03em] text-slate-900">How to test Wi-Fi in every room</h3>
+          <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">Follow a room-by-room method to confirm whether the issue is weak coverage, interference, or local placement.</p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="speed-footer">
+    <nav aria-label="Product and legal">
+      <a href="./about.html">About LizSpeedTest</a>
+      <a href="./changelog.html">Changelog</a>
+      <a href="./privacy.html">Android app privacy</a>
+      <a href="./terms.html">Android app terms</a>
+      <a href="https://lizmediaapp.com/privacy/">Website privacy</a><!--language:start--> <a data-privacy-choices="" href="https://lizmediaapp.com/privacy/#choices">Privacy and cookie settings</a><!--language:end-->
+      <a href="https://lizmediaapp.com/terms/">Website terms</a>
+    </nav>
+  </footer>
+</body>
+</html>

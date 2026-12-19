@@ -1,0 +1,366 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+      // canonical-host-redirect
+      (function () {
+        var canonicalHost = 'speed.lizmediaapp.com';
+        var host = window.location.hostname.toLowerCase();
+        var path = window.location.pathname || '/';
+        var search = window.location.search || '';
+        var hash = window.location.hash || '';
+
+        var targetHost = host;
+        var shouldRedirect = false;
+
+        if (host === 'lizmediaapp.github.io') {
+          targetHost = canonicalHost;
+          path = path.replace(/^\/speed(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host === 'www.speed.lizmediaapp.com') {
+          targetHost = canonicalHost;
+          shouldRedirect = true;
+        } else if ((host === 'lizmediaapp.com' || host === 'www.lizmediaapp.com') && (path === '/speed' || path.indexOf('/speed/') === 0)) {
+          targetHost = canonicalHost;
+          path = path.replace(/^\/speed(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host === canonicalHost && (path === '/speed' || path.indexOf('/speed/') === 0)) {
+          path = path.replace(/^\/speed(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host !== canonicalHost) {
+          return;
+        }
+
+        if (path === '/index.html') {
+          path = '/';
+          shouldRedirect = true;
+        } else if (/\/index\.html$/.test(path)) {
+          path = path.replace(/\/index\.html$/, '/');
+          shouldRedirect = true;
+        }
+
+        if (host === canonicalHost && window.location.protocol !== 'https:') {
+          shouldRedirect = true;
+        }
+
+        var target = 'https://' + targetHost + path + search + hash;
+        if (shouldRedirect && target !== window.location.href) {
+          window.location.replace(target);
+        }
+      })();
+    </script>
+<meta name="robots" content="index,follow,max-image-preview:large">
+  <title>测速中的抖动是什么？含义、判断和改善方法</title>
+  <meta name="description" content="了解测速中抖动的含义、如何判断以毫秒表示的抖动值、抖动过大为何会卡顿，以及怎样改善延迟不稳定。">
+  <meta property="og:title" content="测速中的抖动是什么？含义、判断和改善方法">
+  <meta property="og:description" content="了解网络测速中的抖动、抖动大的原因，以及如何提高游戏、通话和流媒体播放的稳定性。">
+  <meta property="og:url" content="https://speed.lizmediaapp.com/zh/what-is-jitter.html">
+  <meta property="og:type" content="article">
+  <link rel="canonical" href="https://speed.lizmediaapp.com/zh/what-is-jitter.html">
+  <meta property="og:image" content="https://speed.lizmediaapp.com/image/lizspeed-logo.png">
+  <meta name="twitter:image" content="https://speed.lizmediaapp.com/image/lizspeed-logo.png">
+  <link rel="icon" type="image/x-icon" href="../image/icon.ico">
+    <link rel="stylesheet" href="../assets/static-tailwind.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"测速中的抖动是什么？","url":"https://speed.lizmediaapp.com/zh/what-is-jitter.html","image":"https://speed.lizmediaapp.com/image/lizspeed-logo.png","datePublished":"2026-01-01T00:00:00Z","dateModified":"2026-12-16","author":{"@type":"Organization","name":"LizSpeedTest","url":"https://speed.lizmediaapp.com"},"publisher":{"@type":"Organization","name":"Liz Media","url":"https://lizmediaapp.com"},"inLanguage":"zh-CN"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://speed.lizmediaapp.com/zh/"},{"@type":"ListItem","position":2,"name":"什么是抖动？","item":"https://speed.lizmediaapp.com/zh/what-is-jitter.html"}]}</script>
+
+    <style>body{font-family:'Plus Jakarta Sans',sans-serif;}</style><script src="../assets/back-to-top.js" defer=""></script>
+  <link rel="stylesheet" href="../assets/guides.css">
+<!--language:start--><link rel="alternate" hreflang="en" href="https://speed.lizmediaapp.com/what-is-jitter.html" data-local-href="../what-is-jitter.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://speed.lizmediaapp.com/zh/what-is-jitter.html" data-local-href="./what-is-jitter.html">
+    <link rel="alternate" hreflang="x-default" href="https://speed.lizmediaapp.com/what-is-jitter.html">
+    <link rel="stylesheet" href="../language.css?v=823800057d71">
+    <link rel="stylesheet" href="../privacy.css?v=fd98bb13594d">
+    <script data-site="speed" src="../language.js?v=abb76b13ddd5"></script>
+    <script defer data-site="speed" src="../privacy.js?v=d7477cb23523"></script>
+    <link rel="stylesheet" href="../fonts/jakarta.css"><!--language:end--></head>
+<body class="bg-slate-50 text-slate-800 font-sans">
+  <header class="speed-header">
+    <a class="brand" href="./"><img src="../image/lizspeed-logo.png" alt="" width="40" height="40">LizSpeedTest</a>
+    <nav aria-label="主导航">
+      <a href="./">首页</a>
+      <a href="./guides.html">指南</a>
+      <a href="./help.html">帮助</a>
+      <a href="./about.html">关于</a>
+    </nav>
+    <a class="store" href="https://play.google.com/store/apps/details?id=io.vicp.pomok.liz.speed"><img src="../image/google-play-zh-cn.png" alt="从 Google Play 下载 LizSpeedTest" width="150" height="45"></a>
+  </header>
+
+  <main class="mx-auto max-w-5xl px-6 pt-40 pb-12"><!--language:start--><div class="language-row"><details class="language-picker" data-language-switch=""><summary aria-label="选择语言，当前为简体中文"><span aria-hidden="true">简中</span></summary><div><a href="?lang=system" data-language="system" hidden="">跟随系统</a><a href="./what-is-jitter.html?lang=zh-CN" hrefLang="zh-CN" lang="zh-CN" data-language="zh-CN">简体中文</a><a href="../what-is-jitter.html?lang=en" hrefLang="en" lang="en" data-language="en">English</a></div></details></div><!--language:end-->
+    <div class="max-w-3xl">
+      <p class="text-[0.92rem] font-bold uppercase tracking-[0.22em] text-primary">抖动指南</p>
+      <h1 class="mt-4 text-[2.85rem] font-extrabold leading-[1.02] tracking-[-0.035em] text-slate-900">测速中的抖动是什么？</h1>
+      <p class="mt-4 text-[1.05rem] leading-9 text-slate-600 sm:text-[1.08rem]">
+        抖动是测速期间延迟的变化程度，简单来说就是 Ping 值是否稳定。抖动小时，游戏、视频通话、语音聊天和流媒体通常更流畅。抖动大时，即使下载速度很快，网络也可能不稳。
+      </p>
+    </div>
+
+    <section class="mt-10 rounded-3xl border border-orange-100 bg-[#fffaf5] p-8 shadow-sm">
+      <h2 class="text-[1.7rem] font-extrabold leading-[1.08] tracking-[-0.04em] text-slate-900">简要解答</h2>
+      <p class="mt-4 text-[1.02rem] leading-8 text-slate-700">
+        网络测速用抖动来衡量延迟的稳定性。Ping 值回答“一次响应需要多久”，抖动回答“这个时间是否稳定”。Ping 值低但抖动大时，仍可能出现突发卡顿、语音通话断续、声音失真或游戏不流畅。
+      </p>
+      <p class="mt-4 text-[1.02rem] leading-8 text-slate-700">
+        即使平均延迟正常，通话中的延迟变化也可能影响语音。</p>
+    </section>
+
+    <section class="mt-10 rounded-3xl bg-white p-8 shadow-sm ring-1 ring-slate-200">
+      <h2 class="text-[2.35rem] font-extrabold leading-[1.04] tracking-[-0.03em] text-slate-900">抖动偏大时，接下来测什么</h2>
+      <p class="mt-4 text-sm leading-7 text-slate-600">
+        结合实际症状解读抖动更有帮助。根据下面的规律，判断下一步应关注抖动、Ping 值、丢包率还是 Wi-Fi 覆盖。
+      </p>
+      <div class="mt-6 overflow-hidden rounded-2xl border border-slate-200">
+        <table class="w-full border-collapse text-sm">
+          <thead class="bg-slate-50">
+            <tr>
+              <th class="p-4 text-left font-bold text-slate-700">症状</th>
+              <th class="p-4 text-left font-bold text-slate-700">建议检查的指标</th>
+              <th class="p-4 text-left font-bold text-slate-700">下一步</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="border-t border-slate-200">
+              <td class="p-4 text-slate-600">游戏本来很流畅，突然卡顿</td>
+              <td class="p-4 font-medium text-slate-900">抖动与丢包</td>
+              <td class="p-4 text-slate-600">在平时玩游戏的时段多测几次，对比各房间的 Wi-Fi。</td>
+            </tr>
+            <tr class="border-t border-slate-200 bg-slate-50">
+              <td class="p-4 text-slate-600">视频通话声音断续或像机器人</td>
+              <td class="p-4 font-medium text-slate-900">抖动、上传速度、丢包率</td>
+              <td class="p-4 text-slate-600">暂停上传，在路由器旁复测。</td>
+            </tr>
+            <tr class="border-t border-slate-200">
+              <td class="p-4 text-slate-600">所有操作都有延迟，但没有突然卡顿</td>
+              <td class="p-4 font-medium text-slate-900">Ping 值</td>
+              <td class="p-4 text-slate-600">对比服务器距离、区域和高峰时段的结果。</td>
+            </tr>
+            <tr class="border-t border-slate-200 bg-slate-50">
+              <td class="p-4 text-slate-600">只有一个房间的通话或游戏体验差</td>
+              <td class="p-4 font-medium text-slate-900">Wi-Fi 稳定性</td>
+              <td class="p-4 text-slate-600">先在路由器旁测试，再去有问题的房间测试。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="mt-10 grid gap-6 md:grid-cols-3">
+      <div class="rounded-2xl border border-slate-200 bg-white p-6">
+        <h2 class="text-lg font-bold text-slate-900">抖动小</h2>
+        <p class="mt-3 text-[0.98rem] leading-8 text-slate-600">连接稳定，延迟长时间保持在相近水平。</p>
+      </div>
+      <div class="rounded-2xl border border-slate-200 bg-white p-6">
+        <h2 class="text-lg font-bold text-slate-900">抖动大</h2>
+        <p class="mt-3 text-[0.98rem] leading-8 text-slate-600">延迟反复跳动，可能使通话出现杂音，游戏时快时慢。</p>
+      </div>
+      <div class="rounded-2xl border border-slate-200 bg-white p-6">
+        <h2 class="text-lg font-bold text-slate-900">影响哪些场景</h2>
+        <p class="mt-3 text-[0.98rem] leading-8 text-slate-600">语音通话、视频通话、网络游戏、直播，以及需要实时数据平稳传输的服务。</p>
+      </div>
+    </section>
+
+    <section class="mt-12 rounded-3xl bg-white p-8 shadow-sm ring-1 ring-slate-200">
+      <h2 class="text-[2.35rem] font-extrabold leading-[1.04] tracking-[-0.03em] text-slate-900">抖动、Ping 值与延迟的区别</h2>
+      <p class="mt-4 text-sm leading-7 text-slate-600">
+        Ping 值和延迟描述等待时间，抖动描述等待时间的变化幅度。区分它们很重要，因为即使平均 Ping 值不错，时延反复波动也会使体验不稳定。
+      </p>
+      <div class="mt-6 grid gap-4 md:grid-cols-3">
+        <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+          <h3 class="text-[1.1rem] font-extrabold text-slate-900">Ping 值</h3>
+          <p class="mt-2 text-sm leading-7 text-slate-600">一个数据包到达服务器再返回所需的时间。</p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+          <h3 class="text-[1.1rem] font-extrabold text-slate-900">延迟</h3>
+          <p class="mt-2 text-sm leading-7 text-slate-600">泛指网络中的时间延迟。Ping 是常用测量方法。</p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+          <h3 class="text-[1.1rem] font-extrabold text-slate-900">抖动</h3>
+          <p class="mt-2 text-sm leading-7 text-slate-600">不同延迟读数间的变化，反映延迟是否稳定。</p>
+        </div>
+      </div>
+      <p class="mt-5 text-sm leading-7 text-slate-600">
+        浏览网页或下载文件时，抖动可能不明显。游戏、通话、远程会议和实时音频中，抖动的影响可能比下载速度更明显。
+      </p>
+    </section>
+
+    <section class="field-note">
+      <h2>查看连续样本</h2>
+      <p>在同一设备和服务器上对比相邻两次的往返时间。</p>
+      <table>
+        <caption>相邻两次响应的往返时间变化示例</caption>
+        <thead><tr><th scope="col">回复</th><th scope="col">往返时间</th><th scope="col">与上一次相比</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">第一次</th><td>30 ms</td><td>无上一个样本</td></tr>
+          <tr><th scope="row">第二次</th><td>32 ms</td><td>增加 2 ms</td></tr>
+          <tr><th scope="row">第三次</th><td>27 ms</td><td>减少 5 ms</td></tr>
+        </tbody>
+      </table>
+      <p>即使平均值相近，响应的到达间隔也可能不均匀。如需了解汇总这些差异的一种方法，请参阅 <a href="./jitter-vs-ping.html">Ping 值计算示例</a>。</p>
+      <p>将变化量的绝对值取平均，得到 (2 + 5) ÷ 2 = 3.5 ms。三个样本产生两次变化。这只是一种示意算法，不能据此推断 LizSpeedTest 的实际计算方法。</p>
+    </section>
+
+    <section class="mt-12 rounded-3xl bg-[#fffaf5] p-8 shadow-sm ring-1 ring-orange-100">
+      <h2 class="text-[2.35rem] font-extrabold leading-[1.04] tracking-[-0.03em] text-slate-900">常见场景中抖动的影响</h2>
+      <div class="mt-6 grid gap-4 md:grid-cols-2">
+        <article class="rounded-2xl border border-orange-100 bg-white p-6">
+          <h3 class="text-[1.2rem] font-extrabold text-slate-900">网络游戏</h3>
+          <p class="mt-3 text-sm leading-7 text-slate-600">抖动大可能表现为随机卡顿。即使平均 Ping 值可以接受，时延不稳也会使移动和命中判定显得不一致。</p>
+        </article>
+        <article class="rounded-2xl border border-orange-100 bg-white p-6">
+          <h3 class="text-[1.2rem] font-extrabold text-slate-900">视频通话</h3>
+          <p class="mt-3 text-sm leading-7 text-slate-600">通话需要数据包稳定到达。抖动可能导致声音断续、画面短暂冻结、回复延迟或声音像机器人。</p>
+        </article>
+        <article class="rounded-2xl border border-orange-100 bg-white p-6">
+          <h3 class="text-[1.2rem] font-extrabold text-slate-900">流媒体播放</h3>
+          <p class="mt-3 text-sm leading-7 text-slate-600">流媒体应用可以提前缓冲，因此抖动可能没有通话时明显。抖动非常大时，仍可能暂停或画质下降。</p>
+        </article>
+        <article class="rounded-2xl border border-orange-100 bg-white p-6">
+          <h3 class="text-[1.2rem] font-extrabold text-slate-900">网页浏览与下载</h3>
+          <p class="mt-3 text-sm leading-7 text-slate-600">对文件下载而言，抖动通常没有下载速度重要，但请求停滞时，页面响应仍可能忽快忽慢。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="mt-12 grid gap-6 md:grid-cols-2">
+      <article class="rounded-2xl border border-slate-200 bg-white p-7">
+        <h2 class="text-[1.7rem] font-extrabold leading-[1.08] tracking-[-0.04em] text-slate-900">什么会造成抖动？</h2>
+        <ul class="mt-4 list-disc space-y-2 pl-5 text-sm leading-7 text-slate-600">
+          <li>Wi-Fi 或移动网络拥堵</li>
+          <li>存在干扰、信号弱或路由器运行不稳</li>
+          <li>后台流量争用带宽</li>
+          <li>上传占满带宽，导致其他数据包延迟</li>
+          <li>网络服务商路由不稳或服务器过载</li>
+        </ul>
+      </article>
+      <article class="rounded-2xl border border-slate-200 bg-white p-7">
+        <h2 class="text-[1.7rem] font-extrabold leading-[1.08] tracking-[-0.04em] text-slate-900">如何减小抖动</h2>
+        <ul class="mt-4 list-disc space-y-2 pl-5 text-sm leading-7 text-slate-600">
+          <li>靠近路由器或减少干扰源</li>
+          <li>条件允许时使用有线网络</li>
+          <li>测试时限制占用大量带宽的流媒体播放、下载和上传</li>
+          <li>抖动突然比平时大时，重启路由器</li>
+          <li>隔一段时间复测，观察不稳定是否持续</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="mt-12 rounded-3xl bg-white p-8 shadow-sm ring-1 ring-slate-200">
+      <h2 class="text-[2.35rem] font-extrabold leading-[1.04] tracking-[-0.03em] text-slate-900">网速很快时，为什么仍要关注抖动</h2>
+      <p class="mt-4 text-sm leading-7 text-slate-600">
+        即使下载速度很快，网络体验仍可能令人失望，因为带宽无法反映抖动造成的时延变化。语音或视频通话中可能出现声音断续或尴尬的停顿，游戏中则可能出现移动不连贯、反应迟缓或突然卡顿。
+      </p>
+      <p class="mt-4 text-sm leading-7 text-slate-600">
+        因此，当 Mbps 数值正常但网络感觉不稳时，抖动是非常值得关注的指标。如果体验时好时坏，抖动可能比单看下载速度更有参考价值。
+      </p>
+      <p class="mt-4 text-sm leading-7 text-slate-600">
+        可以这样理解，下载速度告诉你能传输多少数据，抖动则反映对时间敏感的数据能否平稳到达。Mbps 数值高有利于大型下载，抖动小有利于对话、比赛、会议和实时互动。
+      </p>
+    </section>
+
+    <section class="mt-12 grid gap-6 md:grid-cols-2">
+      <article class="rounded-2xl border border-slate-200 bg-white p-7">
+        <h2 class="text-[1.7rem] font-extrabold leading-[1.08] tracking-[-0.04em] text-slate-900">抖动大的常见迹象</h2>
+        <ul class="mt-4 list-disc space-y-2 pl-5 text-sm leading-7 text-slate-600">
+          <li>通话声音像机器人或不断中断</li>
+          <li>游戏移动忽快忽慢，延迟没有固定规律</li>
+          <li>即使网速很快，流媒体播放也会短暂卡顿</li>
+          <li>相邻两次测试结果的差异超出预期</li>
+        </ul>
+      </article>
+      <article class="rounded-2xl border border-slate-200 bg-white p-7">
+        <h2 class="text-[1.7rem] font-extrabold leading-[1.08] tracking-[-0.04em] text-slate-900">如何更可靠地测试抖动</h2>
+        <ul class="mt-4 list-disc space-y-2 pl-5 text-sm leading-7 text-slate-600">
+          <li>在一天中的不同时段复测</li>
+          <li>对比路由器旁和有问题的房间</li>
+          <li>先暂停其他上传和下载</li>
+          <li>将 Wi-Fi 与有线网络或移动数据对比</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="mt-12 rounded-3xl bg-white p-8 shadow-sm ring-1 ring-slate-200">
+      <h2 class="text-[2.35rem] font-extrabold leading-[1.04] tracking-[-0.03em] text-slate-900">抖动常见问题</h2>
+      <div class="mt-6 grid gap-4">
+        <details class="rounded-2xl border border-slate-200 p-5">
+          <summary class="cursor-pointer font-bold text-slate-900">抖动和 Ping 值是一回事吗？</summary>
+          <p class="mt-3 text-[0.98rem] leading-8 text-slate-600">不是。Ping 值衡量延迟，抖动衡量延迟随时间变化的程度。</p>
+        </details>
+        <details class="rounded-2xl border border-slate-200 p-5">
+          <summary class="cursor-pointer font-bold text-slate-900">Ping 值很好，抖动也可能导致体验差吗？</summary>
+          <p class="mt-3 text-[0.98rem] leading-8 text-slate-600">会。即使平均 Ping 值低，时延不稳仍可能导致通话断续、突然卡顿和游戏不流畅。</p>
+        </details>
+        <details class="rounded-2xl border border-slate-200 p-5">
+          <summary class="cursor-pointer font-bold text-slate-900">改善抖动可以先做什么？</summary>
+          <p class="mt-3 text-[0.98rem] leading-8 text-slate-600">减少 Wi-Fi 干扰、暂停占用大量带宽的任务、切换到更稳定的连接路径，通常都有帮助。</p>
+        </details>
+        <details class="rounded-2xl border border-slate-200 p-5">
+          <summary class="cursor-pointer font-bold text-slate-900">为什么下载很快，抖动却很大？</summary>
+          <p class="mt-3 text-[0.98rem] leading-8 text-slate-600">下载速度衡量传输能力，抖动衡量时延稳定性。即使带宽充足，Wi-Fi 干扰、后台上传、路由器负载或服务商路由也可能造成时延不稳。</p>
+        </details>
+        <details class="rounded-2xl border border-slate-200 p-5">
+          <summary class="cursor-pointer font-bold text-slate-900">抖动会影响游戏吗？</summary>
+          <p class="mt-3 text-[0.98rem] leading-8 text-slate-600">会。Ping 值低且稳定时，竞技游戏的体验最好。抖动大可能导致突然卡顿、角色回弹或响应忽快忽慢。</p>
+        </details>
+        <details class="rounded-2xl border border-slate-200 p-5">
+          <summary class="cursor-pointer font-bold text-slate-900">抖动会影响视频通话吗？</summary>
+          <p class="mt-3 text-[0.98rem] leading-8 text-slate-600">会。通话需要音视频数据包稳定到达。抖动大可能导致声音像机器人、画面冻结和对话延迟。</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="mt-12 rounded-3xl bg-slate-900 px-8 py-10 text-white">
+      <h2 class="text-3xl font-extrabold">结合网络环境测量抖动</h2>
+      <p class="mt-4 max-w-3xl text-[0.98rem] leading-8 text-slate-300">
+        LizSpeedTest 同时测量抖动、Ping 值、下载速度、上传速度和丢包率，方便判断问题是否与连接不稳或带宽有关。
+      </p>
+      <div class="mt-6">
+        <a href="https://play.google.com/store/apps/details?id=io.vicp.pomok.liz.speed&amp;referrer=utm_source%3Dlizspeedtest%26utm_medium%3Dwebsite%26utm_campaign%3Dwhat_is_jitter_geo%26utm_content%3Dpage_cta" target="_blank" rel="noopener noreferrer" class="play-badge"><img src="../image/google-play-zh-cn.png" alt="从 Google Play 下载 LizSpeedTest" width="180" height="53"></a>
+      </div>
+    </section>
+
+    <section class="mt-12 rounded-3xl bg-white p-8 shadow-sm ring-1 ring-slate-200">
+      <h2 class="text-[2.35rem] font-extrabold leading-[1.04] tracking-[-0.03em] text-slate-900">相关指南</h2>
+      <div class="mt-6 grid gap-4 md:grid-cols-3">
+        <a href="./what-is-good-jitter.html" class="rounded-2xl border border-slate-200 bg-slate-50 p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
+          <h3 class="text-[1.2rem] font-extrabold tracking-[-0.03em] text-slate-900">抖动多大算正常？</h3>
+          <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">对比自己多次测试的读数。</p>
+        </a>
+        <a href="./how-to-fix-high-jitter.html" class="rounded-2xl border border-slate-200 bg-slate-50 p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
+          <h3 class="text-[1.2rem] font-extrabold tracking-[-0.03em] text-slate-900">如何解决抖动过大的问题</h3>
+          <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">按清单排查延迟不稳定的问题。</p>
+        </a>
+        <a href="./why-is-my-jitter-high.html" class="rounded-2xl border border-slate-200 bg-slate-50 p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
+          <h3 class="text-[1.2rem] font-extrabold tracking-[-0.03em] text-slate-900">为什么我的抖动这么大？</h3>
+          <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">缩小范围，判断问题与本地、上游还是特定时段有关。</p>
+        </a>
+        <a href="./jitter-vs-latency.html" class="rounded-2xl border border-slate-200 bg-slate-50 p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
+          <h3 class="text-[1.2rem] font-extrabold tracking-[-0.03em] text-slate-900">抖动与延迟的区别</h3>
+          <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">了解时延波动与网络延迟这一更广泛概念的区别。</p>
+        </a>
+        <a href="./what-is-good-jitter-for-gaming.html" class="rounded-2xl border border-slate-200 bg-slate-50 p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
+          <h3 class="text-[1.2rem] font-extrabold tracking-[-0.03em] text-slate-900">适合游戏的抖动水平</h3>
+          <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">通过练习赛观察抖动和掉帧。</p>
+        </a>
+        <a href="./what-is-good-jitter-for-video-calls.html" class="rounded-2xl border border-slate-200 bg-slate-50 p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
+          <h3 class="text-[1.2rem] font-extrabold tracking-[-0.03em] text-slate-900">适合视频通话的抖动水平</h3>
+          <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">了解抖动在什么情况下会使会议和语音通话断续。</p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="speed-footer">
+    <nav aria-label="产品与法律信息">
+      <a href="./about.html">关于 LizSpeedTest</a>
+      <a href="./changelog.html">更新日志</a>
+      <a href="./privacy.html">Android 应用隐私政策</a>
+      <a href="./terms.html">Android 应用服务条款</a>
+      <a href="https://lizmediaapp.com/zh/privacy/">网站隐私政策</a><!--language:start--> <a data-privacy-choices="" href="https://lizmediaapp.com/zh/privacy/#choices">隐私与 Cookie 设置</a><!--language:end-->
+      <a href="https://lizmediaapp.com/zh/terms/">网站使用条款</a>
+    </nav>
+  </footer>
+
+
+
+
+</body></html>

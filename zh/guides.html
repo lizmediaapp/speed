@@ -1,0 +1,285 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+      // canonical-host-redirect
+      (function () {
+        var canonicalHost = 'speed.lizmediaapp.com';
+        var host = window.location.hostname.toLowerCase();
+        var path = window.location.pathname || '/';
+        var search = window.location.search || '';
+        var hash = window.location.hash || '';
+
+        var targetHost = host;
+        var shouldRedirect = false;
+
+        if (host === 'lizmediaapp.github.io') {
+          targetHost = canonicalHost;
+          path = path.replace(/^\/speed(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host === 'www.speed.lizmediaapp.com') {
+          targetHost = canonicalHost;
+          shouldRedirect = true;
+        } else if ((host === 'lizmediaapp.com' || host === 'www.lizmediaapp.com') && (path === '/speed' || path.indexOf('/speed/') === 0)) {
+          targetHost = canonicalHost;
+          path = path.replace(/^\/speed(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host === canonicalHost && (path === '/speed' || path.indexOf('/speed/') === 0)) {
+          path = path.replace(/^\/speed(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host !== canonicalHost) {
+          return;
+        }
+
+        if (path === '/index.html') {
+          path = '/';
+          shouldRedirect = true;
+        } else if (/\/index\.html$/.test(path)) {
+          path = path.replace(/\/index\.html$/, '/');
+          shouldRedirect = true;
+        }
+
+        if (host === canonicalHost && window.location.protocol !== 'https:') {
+          shouldRedirect = true;
+        }
+
+        var target = 'https://' + targetHost + path + search + hash;
+        if (shouldRedirect && target !== window.location.href) {
+          window.location.replace(target);
+        }
+      })();
+    </script>
+<meta name="robots" content="index,follow,max-image-preview:large">
+  <title>LizSpeedTest 指南</title>
+  <meta name="description" content="浏览 LizSpeedTest 指南，了解 Ping 值、抖动和丢包率的含义，排查 Wi-Fi 慢的问题，并从 Google Play 下载 Android 应用。">
+  <meta property="og:title" content="LizSpeedTest 指南">
+  <meta property="og:description" content="浏览 LizSpeedTest 帮助文章和排查指南，解决网络不稳、抖动大、丢包和 Wi-Fi 问题。">
+  <meta property="og:url" content="https://speed.lizmediaapp.com/zh/guides.html">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://speed.lizmediaapp.com/zh/guides.html">
+  <meta property="og:image" content="https://speed.lizmediaapp.com/image/lizspeed-logo.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="LizSpeedTest 指南">
+  <meta name="twitter:description" content="了解如何排查 Wi-Fi 慢、Ping 值异常、抖动、丢包、游戏卡顿和视频通话不稳。">
+  <meta name="twitter:image" content="https://speed.lizmediaapp.com/image/lizspeed-logo.png">
+  <link rel="icon" type="image/x-icon" href="../image/icon.ico">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"LizSpeedTest 指南","url":"https://speed.lizmediaapp.com/zh/guides.html","description":"了解如何排查 Wi-Fi 慢、Ping 值异常、抖动和丢包问题，以及如何逐个房间测试网络。","hasPart":[{"@type":"WebPage","url":"https://speed.lizmediaapp.com/zh/android-internet-speed-test-app.html","inLanguage":"zh-CN"},{"@type":"WebPage","url":"https://speed.lizmediaapp.com/zh/internet-speed-test-results.html","inLanguage":"zh-CN"},{"@type":"WebPage","url":"https://speed.lizmediaapp.com/zh/fast-internet-but-laggy.html","inLanguage":"zh-CN"},{"@type":"WebPage","url":"https://speed.lizmediaapp.com/zh/network-quality-score.html","inLanguage":"zh-CN"},{"@type":"WebPage","url":"https://speed.lizmediaapp.com/zh/gaming-ping-test.html","inLanguage":"zh-CN"},{"@type":"WebPage","url":"https://speed.lizmediaapp.com/zh/wifi-speed-test.html","inLanguage":"zh-CN"},{"@type":"WebPage","url":"https://speed.lizmediaapp.com/zh/packet-loss-test.html","inLanguage":"zh-CN"},{"@type":"WebPage","url":"https://speed.lizmediaapp.com/zh/ping-vs-jitter-vs-packet-loss.html","inLanguage":"zh-CN"},{"@type":"WebPage","url":"https://speed.lizmediaapp.com/zh/what-is-ping.html","inLanguage":"zh-CN"},{"@type":"WebPage","url":"https://speed.lizmediaapp.com/zh/what-is-jitter.html","inLanguage":"zh-CN"},{"@type":"WebPage","url":"https://speed.lizmediaapp.com/zh/what-is-good-jitter.html","inLanguage":"zh-CN"},{"@type":"WebPage","url":"https://speed.lizmediaapp.com/zh/jitter-vs-latency.html","inLanguage":"zh-CN"},{"@type":"WebPage","url":"https://speed.lizmediaapp.com/zh/what-is-packet-loss.html","inLanguage":"zh-CN"},{"@type":"WebPage","url":"https://speed.lizmediaapp.com/zh/why-is-my-ping-so-high.html","inLanguage":"zh-CN"},{"@type":"WebPage","url":"https://speed.lizmediaapp.com/zh/how-to-fix-slow-wifi.html","inLanguage":"zh-CN"},{"@type":"WebPage","url":"https://speed.lizmediaapp.com/zh/how-to-test-wifi-in-every-room.html","inLanguage":"zh-CN"}],"inLanguage":"zh-CN"}</script>
+    <link rel="stylesheet" href="../assets/static-tailwind.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"LizSpeedTest 指南","description":"浏览 LizSpeedTest 指南，了解 Ping 值、抖动和丢包率的含义，排查 Wi-Fi 慢的问题，并从 Google Play 下载 Android 应用。","url":"https://speed.lizmediaapp.com/zh/guides.html","image":"https://speed.lizmediaapp.com/image/lizspeed-logo.png","datePublished":"2026-01-01T00:00:00Z","dateModified":"2026-07-04T00:00:00Z","author":{"@type":"Organization","name":"LizSpeedTest","url":"https://speed.lizmediaapp.com"},"publisher":{"@type":"Organization","name":"Liz Media","url":"https://lizmediaapp.com"},"inLanguage":"zh-CN"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://speed.lizmediaapp.com/zh/"},{"@type":"ListItem","position":2,"name":"指南","item":"https://speed.lizmediaapp.com/zh/guides.html"}]}</script>
+    <style>body{font-family:'Plus Jakarta Sans',sans-serif;}</style><script src="../assets/back-to-top.js" defer=""></script>
+  <link rel="stylesheet" href="../assets/guides.css">
+<!--language:start--><link rel="alternate" hreflang="en" href="https://speed.lizmediaapp.com/guides.html" data-local-href="../guides.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://speed.lizmediaapp.com/zh/guides.html" data-local-href="./guides.html">
+    <link rel="alternate" hreflang="x-default" href="https://speed.lizmediaapp.com/guides.html">
+    <link rel="stylesheet" href="../language.css?v=823800057d71">
+    <link rel="stylesheet" href="../privacy.css?v=fd98bb13594d">
+    <script data-site="speed" src="../language.js?v=abb76b13ddd5"></script>
+    <script defer data-site="speed" src="../privacy.js?v=d7477cb23523"></script>
+    <link rel="stylesheet" href="../fonts/jakarta.css"><!--language:end--></head>
+<body class="bg-slate-50 text-slate-800 font-sans">
+  <header class="speed-header">
+    <a class="brand" href="./"><img src="../image/lizspeed-logo.png" alt="" width="40" height="40">LizSpeedTest</a>
+    <nav aria-label="主导航">
+      <a href="./">首页</a>
+      <a href="./guides.html">指南</a>
+      <a href="./help.html">帮助</a>
+      <a href="./about.html">关于</a>
+    </nav>
+    <a class="store" href="https://play.google.com/store/apps/details?id=io.vicp.pomok.liz.speed"><img src="../image/google-play-zh-cn.png" alt="从 Google Play 下载 LizSpeedTest" width="150" height="45"></a>
+  </header>
+
+  <main class="mx-auto max-w-5xl px-6 pt-40 pb-12"><!--language:start--><div class="language-row"><details class="language-picker" data-language-switch=""><summary aria-label="选择语言，当前为简体中文"><span aria-hidden="true">简中</span></summary><div><a href="?lang=system" data-language="system" hidden="">跟随系统</a><a href="./guides.html?lang=zh-CN" hrefLang="zh-CN" lang="zh-CN" data-language="zh-CN">简体中文</a><a href="../guides.html?lang=en" hrefLang="en" lang="en" data-language="en">English</a></div></details></div><!--language:end-->
+    <div class="max-w-3xl">
+      <p class="text-[0.92rem] font-bold uppercase tracking-[0.22em] text-primary">指南</p>
+      <h1 class="mt-4 text-[2.85rem] font-extrabold leading-[1.02] tracking-[-0.035em] text-slate-900">LizSpeedTest 故障排查指南</h1>
+      <p class="mt-4 text-[1.05rem] leading-9 text-slate-600 sm:text-[1.08rem]">
+        这里汇总了 LizSpeedTest 的排查指南。根据完整测速结果或实际症状，找到相应指标、解读方法和下一步排查建议。
+      </p>
+    </div>
+
+    <section class="field-note">
+      <h2>从你的症状开始</h2>
+      <a href="./wifi-speed-test.html">下载慢 · 对比路由器旁与书桌旁</a><br><a href="./what-is-good-jitter-for-video-calls.html">通话断续 · 检查对方听到的声音</a><br><a href="./gaming-ping-test.html">游戏卡顿 · 对比游戏区域与测速结果</a>
+    </section>
+
+    <section class="mt-10 rounded-3xl border border-slate-200 bg-[#fffaf5] p-8">
+      <h2 class="text-[2.35rem] font-extrabold leading-[1.04] tracking-[-0.03em] text-slate-900">想了解术语，先看帮助中心</h2>
+      <p class="mt-4 max-w-3xl text-[0.98rem] leading-8 text-slate-600">
+        帮助中心解释下载速度、上传速度、Ping 值、抖动和丢包率的含义。了解基础概念后，回到这里查找针对性的解决办法。
+      </p>
+      <div class="mt-6">
+        <a href="./help.html" class="inline-flex rounded-xl bg-primary px-6 py-3 text-[1rem] font-bold text-white transition-colors hover:bg-orange-500">
+          打开帮助中心
+        </a>
+      </div>
+    </section>
+
+    <section class="mt-10 rounded-3xl border border-orange-200 bg-orange-50/70 p-8">
+      <h2 class="text-[2.35rem] font-extrabold leading-[1.04] tracking-[-0.03em] text-slate-900">从实际结果或症状入手</h2>
+      <p class="mt-4 max-w-3xl text-[0.98rem] leading-8 text-slate-600">
+        这些页面结合应用的主要测量结果，回答测速后的常见问题，解释结果能说明什么、有哪些局限，以及下一步如何排查。
+      </p>
+      <div class="mt-6 grid gap-4 md:grid-cols-3">
+        <a href="./internet-speed-test-results.html" class="rounded-2xl border border-orange-200 bg-white p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
+          <h3 class="text-[1.2rem] font-extrabold tracking-[-0.03em] text-slate-900">解读测速结果</h3>
+          <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">了解 Mbps、Ping 值、抖动、丢包率、重复测试，以及何时需要为网络服务商收集记录。</p>
+        </a>
+        <a href="./fast-internet-but-laggy.html" class="rounded-2xl border border-orange-200 bg-white p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
+          <h3 class="text-[1.2rem] font-extrabold tracking-[-0.03em] text-slate-900">网速很快却依然卡顿</h3>
+          <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">区分带宽、延迟、时延波动、丢包、Wi-Fi 环境、VPN 和后台流量的影响。</p>
+        </a>
+        <a href="./network-quality-score.html" class="rounded-2xl border border-orange-200 bg-white p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
+          <h3 class="text-[1.2rem] font-extrabold tracking-[-0.03em] text-slate-900">了解网络质量评分</h3>
+          <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">了解评分如何汇总多项指标，以及为什么还需要查看原始测量数据。</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="mt-12">
+      <h2 class="text-[2.35rem] font-extrabold leading-[1.04] tracking-[-0.03em] text-slate-900">基础指南</h2>
+      <p class="mt-4 max-w-3xl text-[0.98rem] leading-8 text-slate-600">
+        选择一项指标，了解计量单位和下一步检查方法。
+      </p>
+      <div class="mt-6 grid gap-4 md:grid-cols-2">
+        <a href="./what-is-ping.html" class="rounded-2xl border border-slate-200 bg-white p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
+          <h3 class="text-[1.2rem] font-extrabold tracking-[-0.03em] text-slate-900">什么是 Ping 值？</h3>
+          <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">了解延迟如何影响游戏、通话和日常操作的响应速度。</p>
+        </a>
+        <a href="./what-is-jitter.html" class="rounded-2xl border border-slate-200 bg-white p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
+          <h3 class="text-[1.2rem] font-extrabold tracking-[-0.03em] text-slate-900">什么是抖动？</h3>
+          <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">了解为什么即使 Mbps 数值不错，延迟波动仍会让连接时好时坏。</p>
+        </a>
+        <a href="./what-is-good-jitter.html" class="rounded-2xl border border-slate-200 bg-white p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
+          <h3 class="text-[1.2rem] font-extrabold tracking-[-0.03em] text-slate-900">抖动多大算正常？</h3>
+          <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">将多次检查结果与网络流畅时的数据对比。</p>
+        </a>
+        <a href="./what-is-packet-loss.html" class="rounded-2xl border border-slate-200 bg-white p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
+          <h3 class="text-[1.2rem] font-extrabold tracking-[-0.03em] text-slate-900">什么是丢包？</h3>
+          <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">了解丢包如何导致卡顿、通话断续和缓冲。</p>
+        </a>
+        <a href="./android-internet-speed-test-app.html" class="rounded-2xl border border-slate-200 bg-white p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
+          <h3 class="text-[1.2rem] font-extrabold tracking-[-0.03em] text-slate-900">Android 网络测速应用</h3>
+          <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">了解 Android 上下载、上传、Ping 值、抖动和丢包率之间的关系。</p>
+        </a>
+        <a href="./ping-vs-jitter-vs-packet-loss.html" class="rounded-2xl border border-slate-200 bg-white p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
+          <h3 class="text-[1.2rem] font-extrabold tracking-[-0.03em] text-slate-900">Ping 值、抖动与丢包率的区别</h3>
+          <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">对比反映延迟、不稳定和数据丢失的三项指标。</p>
+        </a>
+        <a href="./how-to-fix-slow-wifi.html" class="rounded-2xl border border-slate-200 bg-white p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
+          <h3 class="text-[1.2rem] font-extrabold tracking-[-0.03em] text-slate-900">如何解决 Wi-Fi 速度慢的问题</h3>
+          <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">逐步排查信号弱、干扰和家庭网络拥堵。</p>
+        </a>
+        <a href="./wifi-speed-test.html" class="rounded-2xl border border-slate-200 bg-white p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
+          <h3 class="text-[1.2rem] font-extrabold tracking-[-0.03em] text-slate-900">Wi-Fi 测速</h3>
+          <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">家庭 Wi-Fi 慢时，对比各房间的网速和稳定性指标。</p>
+        </a>
+        <a href="./jitter-vs-ping.html" class="rounded-2xl border border-slate-200 bg-white p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
+          <h3 class="text-[1.2rem] font-extrabold tracking-[-0.03em] text-slate-900">抖动与 Ping 值的区别</h3>
+          <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">对比延迟与不稳定程度，更准确地解读测速结果。</p>
+        </a>
+        <a href="./jitter-vs-latency.html" class="rounded-2xl border border-slate-200 bg-white p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
+          <h3 class="text-[1.2rem] font-extrabold tracking-[-0.03em] text-slate-900">抖动与延迟的区别</h3>
+          <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">了解时延波动与整体网络延迟的区别。</p>
+        </a>
+        <a href="./how-to-test-wifi-in-every-room.html" class="rounded-2xl border border-slate-200 bg-white p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
+          <h3 class="text-[1.2rem] font-extrabold tracking-[-0.03em] text-slate-900">如何逐个房间测试 Wi-Fi</h3>
+          <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">检查问题是否与房间覆盖不足、干扰或设备摆放位置有关。</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="mt-12">
+      <h2 class="text-[2.35rem] font-extrabold leading-[1.04] tracking-[-0.03em] text-slate-900">抖动专题指南</h2>
+      <p class="mt-4 max-w-3xl text-[0.98rem] leading-8 text-slate-600">
+        深入了解常见的抖动问题，包括如何判断抖动是否正常，以及怎样减小时延波动。
+      </p>
+      <div class="mt-6 grid gap-4 md:grid-cols-2">
+        <a href="./what-is-good-jitter.html" class="rounded-2xl border border-slate-200 bg-white p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
+          <h3 class="text-[1.2rem] font-extrabold tracking-[-0.03em] text-slate-900">抖动多大算正常？</h3>
+          <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">对比游戏或通话表现前，先记下基准数据。</p>
+        </a>
+        <a href="./what-is-good-jitter-for-gaming.html" class="rounded-2xl border border-slate-200 bg-white p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
+          <h3 class="text-[1.2rem] font-extrabold tracking-[-0.03em] text-slate-900">玩游戏时抖动多大算正常？</h3>
+          <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">在练习赛中对比时延突增与掉帧。</p>
+        </a>
+        <a href="./what-is-good-jitter-for-video-calls.html" class="rounded-2xl border border-slate-200 bg-white p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
+          <h3 class="text-[1.2rem] font-extrabold tracking-[-0.03em] text-slate-900">视频通话时抖动多大算正常？</h3>
+          <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">了解为什么测速结果很好，会议却仍会卡顿。</p>
+        </a>
+        <a href="./how-to-fix-high-jitter.html" class="rounded-2xl border border-slate-200 bg-white p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
+          <h3 class="text-[1.2rem] font-extrabold tracking-[-0.03em] text-slate-900">如何解决抖动过大的问题</h3>
+          <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">按照清单排查 Wi-Fi 和移动网络上的延迟波动。</p>
+        </a>
+        <a href="./why-is-my-jitter-high.html" class="rounded-2xl border border-slate-200 bg-white p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
+          <h3 class="text-[1.2rem] font-extrabold tracking-[-0.03em] text-slate-900">为什么我的抖动这么大？</h3>
+          <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">根据常见症状判断问题是否源于本地干扰、网络拥堵或上游路由。</p>
+        </a>
+        <a href="./jitter-vs-latency.html" class="rounded-2xl border border-slate-200 bg-white p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
+          <h3 class="text-[1.2rem] font-extrabold tracking-[-0.03em] text-slate-900">抖动与延迟的区别</h3>
+          <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">了解测速结果不稳定的常见原因。</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="mt-12">
+      <h2 class="text-[2.35rem] font-extrabold leading-[1.04] tracking-[-0.03em] text-slate-900">实用排查指南</h2>
+      <p class="mt-4 max-w-3xl text-[0.98rem] leading-8 text-slate-600">
+        从实际网络问题入手，重点排查游戏卡顿、逐个房间检查 Wi-Fi，以及对比波动较大的指标。
+      </p>
+      <div class="mt-6 grid gap-4 md:grid-cols-2">
+        <a href="./gaming-ping-test.html" class="rounded-2xl border border-slate-200 bg-white p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
+          <h3 class="text-[1.2rem] font-extrabold tracking-[-0.03em] text-slate-900">游戏 Ping 测试</h3>
+          <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">下载速度快但游戏卡顿时，检查 Ping 值、抖动和丢包率。</p>
+        </a>
+        <a href="./why-is-my-ping-so-high.html" class="rounded-2xl border border-slate-200 bg-white p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
+          <h3 class="text-[1.2rem] font-extrabold tracking-[-0.03em] text-slate-900">为什么我的 Ping 值这么高？</h3>
+          <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">根据常见延迟规律，区分本地 Wi-Fi 延迟、服务器距离和拥堵的影响。</p>
+        </a>
+        <a href="./how-to-reduce-ping-for-gaming.html" class="rounded-2xl border border-slate-200 bg-white p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
+          <h3 class="text-[1.2rem] font-extrabold tracking-[-0.03em] text-slate-900">如何降低游戏 Ping 值</h3>
+          <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">按照游戏排查清单逐项检查，减少盲目调整设置。</p>
+        </a>
+        <a href="./packet-loss-vs-jitter.html" class="rounded-2xl border border-slate-200 bg-white p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
+          <h3 class="text-[1.2rem] font-extrabold tracking-[-0.03em] text-slate-900">丢包与抖动的区别</h3>
+          <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">了解数据丢失与时延不稳定的区别。</p>
+        </a>
+        <a href="./packet-loss-test.html" class="rounded-2xl border border-slate-200 bg-white p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
+          <h3 class="text-[1.2rem] font-extrabold tracking-[-0.03em] text-slate-900">丢包测试</h3>
+          <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">检查丢包是否导致卡顿、通话断续或缓冲。</p>
+        </a>
+        <a href="./what-is-good-packet-loss.html" class="rounded-2xl border border-slate-200 bg-white p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
+          <h3 class="text-[1.2rem] font-extrabold tracking-[-0.03em] text-slate-900">丢包率多少算正常？</h3>
+          <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">了解什么情况下丢包仍可接受，何时会影响通话和游戏。</p>
+        </a>
+        <a href="./how-to-test-wifi-in-every-room.html" class="rounded-2xl border border-slate-200 bg-white p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg md:col-span-2">
+          <h3 class="text-[1.2rem] font-extrabold tracking-[-0.03em] text-slate-900">如何逐个房间测试 Wi-Fi</h3>
+          <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">逐个房间测试，找出家中的信号盲区、覆盖薄弱点和网络不稳定区域。</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="mt-12 rounded-3xl bg-slate-900 px-8 py-10 text-white">
+      <h2 class="text-3xl font-extrabold">使用 Android 应用检查这些问题</h2>
+      <p class="mt-4 max-w-3xl text-[0.98rem] leading-8 text-slate-300">
+        LizSpeedTest 可集中检查下载和上传速度、Ping 值、抖动和丢包率，方便你结合实际网络状况阅读指南。
+      </p>
+      <div class="mt-6">
+        <a href="https://play.google.com/store/apps/details?id=io.vicp.pomok.liz.speed" target="_blank" rel="noopener noreferrer" class="play-badge"><img src="../image/google-play-zh-cn.png" alt="从 Google Play 下载 LizSpeedTest" width="180" height="53"></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="speed-footer">
+    <nav aria-label="产品与法律信息">
+      <a href="./about.html">关于 LizSpeedTest</a>
+      <a href="./changelog.html">更新日志</a>
+      <a href="./privacy.html">Android 应用隐私政策</a>
+      <a href="./terms.html">Android 应用服务条款</a>
+      <a href="https://lizmediaapp.com/zh/privacy/">网站隐私政策</a><!--language:start--> <a data-privacy-choices="" href="https://lizmediaapp.com/zh/privacy/#choices">隐私与 Cookie 设置</a><!--language:end-->
+      <a href="https://lizmediaapp.com/zh/terms/">网站使用条款</a>
+    </nav>
+  </footer>
+
+
+</body></html>

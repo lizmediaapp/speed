@@ -1,0 +1,167 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+      // canonical-host-redirect
+      (function () {
+        var canonicalHost = 'speed.lizmediaapp.com';
+        var host = window.location.hostname.toLowerCase();
+        var path = window.location.pathname || '/';
+        var search = window.location.search || '';
+        var hash = window.location.hash || '';
+
+        var targetHost = host;
+        var shouldRedirect = false;
+
+        if (host === 'lizmediaapp.github.io') {
+          targetHost = canonicalHost;
+          path = path.replace(/^\/speed(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host === 'www.speed.lizmediaapp.com') {
+          targetHost = canonicalHost;
+          shouldRedirect = true;
+        } else if ((host === 'lizmediaapp.com' || host === 'www.lizmediaapp.com') && (path === '/speed' || path.indexOf('/speed/') === 0)) {
+          targetHost = canonicalHost;
+          path = path.replace(/^\/speed(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host === canonicalHost && (path === '/speed' || path.indexOf('/speed/') === 0)) {
+          path = path.replace(/^\/speed(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host !== canonicalHost) {
+          return;
+        }
+
+        if (path === '/index.html') {
+          path = '/';
+          shouldRedirect = true;
+        } else if (/\/index\.html$/.test(path)) {
+          path = path.replace(/\/index\.html$/, '/');
+          shouldRedirect = true;
+        }
+
+        if (host === canonicalHost && window.location.protocol !== 'https:') {
+          shouldRedirect = true;
+        }
+
+        var target = 'https://' + targetHost + path + search + hash;
+        if (shouldRedirect && target !== window.location.href) {
+          window.location.replace(target);
+        }
+      })();
+    </script>
+<meta name="robots" content="index,follow,max-image-preview:large">
+  <title>丢包率多少算正常？LizSpeedTest 指南</title>
+  <meta name="description" content="了解测速时如何判断丢包率是否正常、如何解读零丢包，以及丢包何时会影响游戏、通话、流媒体和日常上网。">
+  <meta property="og:title" content="丢包率多少算正常？LizSpeedTest 指南">
+  <meta property="og:description" content="检查丢包率背后的样本数量和测试时间。">
+  <meta property="og:url" content="https://speed.lizmediaapp.com/zh/what-is-good-packet-loss.html">
+  <meta property="og:type" content="article">
+  <link rel="canonical" href="https://speed.lizmediaapp.com/zh/what-is-good-packet-loss.html">
+  <meta property="og:image" content="https://speed.lizmediaapp.com/image/lizspeed-logo.png">
+  <meta name="twitter:image" content="https://speed.lizmediaapp.com/image/lizspeed-logo.png">
+  <link rel="icon" type="image/x-icon" href="../image/icon.ico">
+    <link rel="stylesheet" href="../assets/static-tailwind.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"丢包率多少算好？","url":"https://speed.lizmediaapp.com/zh/what-is-good-packet-loss.html","image":"https://speed.lizmediaapp.com/image/lizspeed-logo.png","datePublished":"2026-01-01T00:00:00Z","dateModified":"2026-12-16","author":{"@type":"Organization","name":"LizSpeedTest","url":"https://speed.lizmediaapp.com"},"publisher":{"@type":"Organization","name":"Liz Media","url":"https://lizmediaapp.com"},"inLanguage":"zh-CN"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://speed.lizmediaapp.com/zh/"},{"@type":"ListItem","position":2,"name":"丢包率多少算好？","item":"https://speed.lizmediaapp.com/zh/what-is-good-packet-loss.html"}]}</script>
+    <style>body{font-family:'Plus Jakarta Sans',sans-serif;}</style><script src="../assets/back-to-top.js" defer=""></script>
+  <link rel="stylesheet" href="../assets/guides.css">
+<!--language:start--><link rel="alternate" hreflang="en" href="https://speed.lizmediaapp.com/what-is-good-packet-loss.html" data-local-href="../what-is-good-packet-loss.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://speed.lizmediaapp.com/zh/what-is-good-packet-loss.html" data-local-href="./what-is-good-packet-loss.html">
+    <link rel="alternate" hreflang="x-default" href="https://speed.lizmediaapp.com/what-is-good-packet-loss.html">
+    <link rel="stylesheet" href="../language.css?v=823800057d71">
+    <link rel="stylesheet" href="../privacy.css?v=fd98bb13594d">
+    <script data-site="speed" src="../language.js?v=abb76b13ddd5"></script>
+    <script defer data-site="speed" src="../privacy.js?v=d7477cb23523"></script>
+    <link rel="stylesheet" href="../fonts/jakarta.css"><!--language:end--></head>
+<body class="bg-slate-50 text-slate-800 font-sans">
+  <header class="speed-header">
+    <a class="brand" href="./"><img src="../image/lizspeed-logo.png" alt="" width="40" height="40">LizSpeedTest</a>
+    <nav aria-label="主导航">
+      <a href="./">首页</a>
+      <a href="./guides.html">指南</a>
+      <a href="./help.html">帮助</a>
+      <a href="./about.html">关于</a>
+    </nav>
+    <a class="store" href="https://play.google.com/store/apps/details?id=io.vicp.pomok.liz.speed"><img src="../image/google-play-zh-cn.png" alt="从 Google Play 下载 LizSpeedTest" width="150" height="45"></a>
+  </header>
+
+  <main class="mx-auto max-w-5xl px-6 pt-40 pb-12"><!--language:start--><div class="language-row"><details class="language-picker" data-language-switch=""><summary aria-label="选择语言，当前为简体中文"><span aria-hidden="true">简中</span></summary><div><a href="?lang=system" data-language="system" hidden="">跟随系统</a><a href="./what-is-good-packet-loss.html?lang=zh-CN" hrefLang="zh-CN" lang="zh-CN" data-language="zh-CN">简体中文</a><a href="../what-is-good-packet-loss.html?lang=en" hrefLang="en" lang="en" data-language="en">English</a></div></details></div><!--language:end-->
+    <div class="max-w-3xl">
+      <p class="text-[0.92rem] font-bold uppercase tracking-[0.22em] text-primary">丢包指南</p>
+      <h1 class="mt-4 text-[2.85rem] font-extrabold leading-[1.02] tracking-[-0.035em] text-slate-900">丢包率多少算正常？</h1>
+      <p class="mt-4 text-[1.05rem] leading-9 text-slate-600 sm:text-[1.08rem]">读数为零，可能表示所有回复都已到达，也可能是显示时向下取整。判断通话或游戏问题前，先看样本数量、时间窗口和变化规律。</p>
+    </div>
+
+    <section class="field-note">
+      <h2>查看百分比背后的样本数量</h2>
+      <p>简单的回复测试可用缺失回复数除以发出的探测包数，再乘以 100。保持设备、目标、间隔和超时设置不变。</p>
+      <table>
+        <caption>不同探测次数下的丢包率示例</caption>
+        <thead><tr><th scope="col">缺失 / 发送</th><th scope="col">测得的丢包率</th><th scope="col">检查重点</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">0 / 20</th><td>0%</td><td>测试时间短时，可能错过突发丢包。</td></tr>
+          <tr><th scope="row">1 / 20</th><td>5%</td><td>延长测试时间后复测。</td></tr>
+          <tr><th scope="row">1 / 200</th><td>0.5%</td><td>检查出现症状的时间是否与缺失回复的时间一致。</td></tr>
+        </tbody>
+      </table>
+      <p>回复缺失可能是去程或回程出了问题，也可能是回复太晚。参见 <a href="https://www.rfc-editor.org/rfc/rfc7680.html">RFC 7680 对单向丢包的说明</a>。</p>
+      <p>假设两组各发出 100 个探测包。第一组缺少第 8 和第 78 个回复，丢包率为 2%。第二组缺少第 8 和第 9 个回复，丢包率也是 2%。第二组连续等不到回复的时间更长，对通话可能有影响。有缓冲的视频则可能看不出两者的差异。对比时保持探测间隔相同。</p>
+    </section>
+
+    <section class="mt-12 grid gap-6 md:grid-cols-2">
+      <article class="rounded-2xl border border-slate-200 bg-white p-7">
+        <h2 class="text-[1.7rem] font-extrabold leading-[1.08] tracking-[-0.04em] text-slate-900">哪些场景最容易受丢包影响</h2>
+        <ul class="mt-4 list-disc space-y-2 pl-5 text-sm leading-7 text-slate-600">
+          <li>竞技类网络游戏</li>
+          <li>语音和视频通话</li>
+          <li>云游戏与直播</li>
+          <li>远程桌面和其他交互式工具</li>
+        </ul>
+      </article>
+      <article class="rounded-2xl border border-slate-200 bg-white p-7">
+        <h2 class="text-[1.7rem] font-extrabold leading-[1.08] tracking-[-0.04em] text-slate-900">为什么少量丢包也值得关注</h2>
+        <p class="mt-4 text-sm leading-7 text-slate-600">
+          丢包率不必很高就会影响体验。少量丢包也可能导致卡顿、声音缺失或游戏状态更新不连贯。
+        </p>
+      </article>
+    </section>
+
+    <section class="mt-12 rounded-3xl bg-slate-900 px-8 py-10 text-white">
+      <h2 class="text-3xl font-extrabold">如何判断自己的测试结果</h2>
+      <ol class="mt-6 list-decimal space-y-3 pl-5 text-sm leading-7 text-slate-300">
+        <li>多次测试，避免只凭一个数字判断。</li>
+        <li>对比路由器旁和实际出现问题的位置。</li>
+        <li>检查多台设备是否都丢包。</li>
+        <li>结合抖动和 Ping 值对比丢包率。</li>
+      </ol>
+    </section>
+
+    <section class="mt-12 rounded-3xl bg-white p-8 shadow-sm ring-1 ring-slate-200">
+      <h2 class="text-[2.35rem] font-extrabold leading-[1.04] tracking-[-0.03em] text-slate-900">结合网络环境检查丢包</h2>
+      <p class="mt-4 text-sm leading-7 text-slate-600">
+        LizSpeedTest 帮你同时测试丢包率、Ping 值、抖动、下载和上传速度，判断连接是单纯网速慢，还是存在稳定性问题。
+      </p>
+      <div class="mt-6 flex flex-wrap gap-4">
+        <a href="https://play.google.com/store/apps/details?id=io.vicp.pomok.liz.speed" target="_blank" rel="noopener noreferrer" class="play-badge"><img src="../image/google-play-zh-cn.png" alt="从 Google Play 下载 LizSpeedTest" width="180" height="53"></a>
+        <a href="./packet-loss-vs-jitter.html" class="inline-flex rounded-xl border border-slate-200 px-6 py-3 text-sm font-bold text-slate-900 transition-colors hover:border-primary/40 hover:text-primary">
+          相关指南：丢包与抖动的区别
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="speed-footer">
+    <nav aria-label="产品与法律信息">
+      <a href="./about.html">关于 LizSpeedTest</a>
+      <a href="./changelog.html">更新日志</a>
+      <a href="./privacy.html">Android 应用隐私政策</a>
+      <a href="./terms.html">Android 应用服务条款</a>
+      <a href="https://lizmediaapp.com/zh/privacy/">网站隐私政策</a><!--language:start--> <a data-privacy-choices="" href="https://lizmediaapp.com/zh/privacy/#choices">隐私与 Cookie 设置</a><!--language:end-->
+      <a href="https://lizmediaapp.com/zh/terms/">网站使用条款</a>
+    </nav>
+  </footer>
+
+
+
+
+</body></html>

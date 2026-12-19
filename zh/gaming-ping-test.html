@@ -1,0 +1,316 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+      // canonical-host-redirect
+      (function () {
+        var canonicalHost = 'speed.lizmediaapp.com';
+        var host = window.location.hostname.toLowerCase();
+        var path = window.location.pathname || '/';
+        var search = window.location.search || '';
+        var hash = window.location.hash || '';
+
+        var targetHost = host;
+        var shouldRedirect = false;
+
+        if (host === 'lizmediaapp.github.io') {
+          targetHost = canonicalHost;
+          path = path.replace(/^\/speed(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host === 'www.speed.lizmediaapp.com') {
+          targetHost = canonicalHost;
+          shouldRedirect = true;
+        } else if ((host === 'lizmediaapp.com' || host === 'www.lizmediaapp.com') && (path === '/speed' || path.indexOf('/speed/') === 0)) {
+          targetHost = canonicalHost;
+          path = path.replace(/^\/speed(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host === canonicalHost && (path === '/speed' || path.indexOf('/speed/') === 0)) {
+          path = path.replace(/^\/speed(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host !== canonicalHost) {
+          return;
+        }
+
+        if (path === '/index.html') {
+          path = '/';
+          shouldRedirect = true;
+        } else if (/\/index\.html$/.test(path)) {
+          path = path.replace(/\/index\.html$/, '/');
+          shouldRedirect = true;
+        }
+
+        if (host === canonicalHost && window.location.protocol !== 'https:') {
+          shouldRedirect = true;
+        }
+
+        var target = 'https://' + targetHost + path + search + hash;
+        if (shouldRedirect && target !== window.location.href) {
+          window.location.replace(target);
+        }
+      })();
+    </script>
+<meta name="robots" content="index,follow,max-image-preview:large">
+  <title>游戏 Ping 测试：检查 Ping 值、抖动和丢包率</title>
+  <meta name="description" content="阅读游戏 Ping 指南，了解 Ping 值、抖动和丢包率与卡顿的关系，如何判断结果，以及更改路由器设置前该如何测试。">
+  <meta property="og:title" content="游戏 Ping 测试：检查 Ping 值、抖动和丢包率">
+  <meta property="og:description" content="网速很快，游戏却卡顿？用 LizSpeedTest 检查 Ping 值、抖动和丢包率，找出可能的原因。">
+  <meta property="og:url" content="https://speed.lizmediaapp.com/zh/gaming-ping-test.html">
+  <meta property="og:type" content="article">
+  <link rel="canonical" href="https://speed.lizmediaapp.com/zh/gaming-ping-test.html">
+  <meta property="og:image" content="https://speed.lizmediaapp.com/image/lizspeed-logo.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="游戏 Ping 测试：检查 Ping 值、抖动和丢包率">
+  <meta name="twitter:description" content="检查与游戏卡顿相关的网络指标，包括 Ping 值、抖动、丢包率和带宽。">
+  <meta name="twitter:image" content="https://speed.lizmediaapp.com/image/lizspeed-logo.png">
+  <link rel="icon" type="image/x-icon" href="../image/icon.ico">
+    <link rel="stylesheet" href="../assets/static-tailwind.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"游戏 Ping 测试：检查 Ping 值、抖动和丢包率","description":"了解如何测试游戏的 Ping 值、抖动和丢包率，如何判断结果是否理想，以及为什么下载很快但游戏仍会卡顿。","url":"https://speed.lizmediaapp.com/zh/gaming-ping-test.html","image":"https://speed.lizmediaapp.com/image/lizspeed-logo.png","datePublished":"2026-06-28T00:00:00Z","dateModified":"2026-12-16","author":{"@type":"Organization","name":"LizSpeedTest","url":"https://speed.lizmediaapp.com"},"publisher":{"@type":"Organization","name":"Liz Media","url":"https://lizmediaapp.com"},"inLanguage":"zh-CN"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"如何测试游戏 Ping 值","description":"通过实际测试判断游戏卡顿是否与 Ping 值、抖动、丢包、Wi-Fi 或服务器路由有关。","image":"https://speed.lizmediaapp.com/image/lizspeed-logo.png","step":[{"@type":"HowToStep","name":"暂停后台流量","text":"测试前暂停云同步、下载、更新和流媒体播放，避免影响 Ping 值、抖动和丢包率的测量。"},{"@type":"HowToStep","name":"在路由器旁测试","text":"靠近路由器进行基准测试，检查本地 Wi-Fi 条件较好时连接是否稳定。"},{"@type":"HowToStep","name":"在玩游戏的位置测试","text":"在平时玩游戏的位置进行同样的测试，将 Ping 值、抖动和丢包率与路由器旁的结果对比。"},{"@type":"HowToStep","name":"卡顿时复测","text":"出现卡顿时再测一次，尤其是在高峰时段，看看拥堵或路由是否改变了结果的规律。"}],"inLanguage":"zh-CN"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"玩游戏时 Ping 值多少合适？","acceptedAnswer":{"@type":"Answer","text":"在同一游戏区域对比流畅和延迟明显的对局。除了常见的 Ping 值，还要检查抖动和丢包率。"}},{"@type":"Question","name":"网速很快，为什么游戏仍然卡顿？","acceptedAnswer":{"@type":"Answer","text":"下载速度快也可能遇到游戏卡顿。游戏对 Ping 值、抖动、丢包、Wi-Fi 干扰、后台上传和服务器路由都很敏感。"}},{"@type":"Question","name":"抖动会影响游戏吗？","acceptedAnswer":{"@type":"Answer","text":"抖动大表示延迟不稳定，会影响游戏体验。即使平均 Ping 值正常，也可能出现突发卡顿。"}},{"@type":"Question","name":"丢包会导致游戏卡顿吗？","acceptedAnswer":{"@type":"Answer","text":"会。丢包可能导致角色回弹、操作延迟、状态更新缺失、掉线或语音聊天异常。"}}],"inLanguage":"zh-CN"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://speed.lizmediaapp.com/zh/"},{"@type":"ListItem","position":2,"name":"指南","item":"https://speed.lizmediaapp.com/zh/guides.html"},{"@type":"ListItem","position":3,"name":"游戏延迟测试","item":"https://speed.lizmediaapp.com/zh/gaming-ping-test.html"}]}</script>
+    <style>body{font-family:'Plus Jakarta Sans',sans-serif;}</style><script src="../assets/back-to-top.js" defer=""></script>
+  <link rel="stylesheet" href="../assets/guides.css">
+<!--language:start--><link rel="alternate" hreflang="en" href="https://speed.lizmediaapp.com/gaming-ping-test.html" data-local-href="../gaming-ping-test.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://speed.lizmediaapp.com/zh/gaming-ping-test.html" data-local-href="./gaming-ping-test.html">
+    <link rel="alternate" hreflang="x-default" href="https://speed.lizmediaapp.com/gaming-ping-test.html">
+    <link rel="stylesheet" href="../language.css?v=823800057d71">
+    <link rel="stylesheet" href="../privacy.css?v=fd98bb13594d">
+    <script data-site="speed" src="../language.js?v=abb76b13ddd5"></script>
+    <script defer data-site="speed" src="../privacy.js?v=d7477cb23523"></script>
+    <link rel="stylesheet" href="../fonts/jakarta.css"><!--language:end--></head>
+<body class="bg-slate-50 text-slate-800 font-sans">
+  <header class="speed-header">
+    <a class="brand" href="./"><img src="../image/lizspeed-logo.png" alt="" width="40" height="40">LizSpeedTest</a>
+    <nav aria-label="主导航">
+      <a href="./">首页</a>
+      <a href="./guides.html">指南</a>
+      <a href="./help.html">帮助</a>
+      <a href="./about.html">关于</a>
+    </nav>
+    <a class="store" href="https://play.google.com/store/apps/details?id=io.vicp.pomok.liz.speed"><img src="../image/google-play-zh-cn.png" alt="从 Google Play 下载 LizSpeedTest" width="150" height="45"></a>
+  </header>
+
+  <main class="mx-auto max-w-5xl px-6 pt-40 pb-12"><!--language:start--><div class="language-row"><details class="language-picker" data-language-switch=""><summary aria-label="选择语言，当前为简体中文"><span aria-hidden="true">简中</span></summary><div><a href="?lang=system" data-language="system" hidden="">跟随系统</a><a href="./gaming-ping-test.html?lang=zh-CN" hrefLang="zh-CN" lang="zh-CN" data-language="zh-CN">简体中文</a><a href="../gaming-ping-test.html?lang=en" hrefLang="en" lang="en" data-language="en">English</a></div></details></div><!--language:end-->
+    <div class="max-w-3xl">
+      <p class="text-[0.92rem] font-bold uppercase tracking-[0.22em] text-primary">游戏 Ping 测试</p>
+      <h1 class="mt-4 text-[2.85rem] font-extrabold leading-[1.02] tracking-[-0.035em] text-slate-900">游戏 Ping 测试：排查游戏卡顿</h1>
+      <p class="mt-4 text-[1.05rem] leading-9 text-slate-600 sm:text-[1.08rem]">
+        游戏卡顿时，除了下载速度，还应重点检查 Ping 值、抖动和丢包率。它们分别反映延迟、延迟变化和数据丢失。
+      </p>
+    </div>
+
+    <section class="mt-10 rounded-3xl border border-orange-100 bg-[#fffaf5] p-8 shadow-sm">
+      <h2 class="text-[1.7rem] font-extrabold leading-[1.08] tracking-[-0.04em] text-slate-900">简要解答</h2>
+      <p class="mt-4 text-[1.02rem] leading-8 text-slate-700">
+        游戏测速除了看 Mbps，还应帮助判断卡顿是否源于 Ping 值高、抖动大、丢包、Wi-Fi 信号弱或后台流量。下载很快但游戏仍卡顿时，先看 Ping 值、抖动和丢包率。
+      </p>
+      <div class="mt-5 grid gap-4 md:grid-cols-4">
+        <div class="rounded-2xl bg-white p-5 ring-1 ring-orange-100">
+          <h3 class="text-[1.05rem] font-extrabold text-slate-900">Ping 值</h3>
+          <p class="mt-2 text-sm leading-7 text-slate-600">反映设备与服务器之间的延迟。</p>
+        </div>
+        <div class="rounded-2xl bg-white p-5 ring-1 ring-orange-100">
+          <h3 class="text-[1.05rem] font-extrabold text-slate-900">抖动</h3>
+          <p class="mt-2 text-sm leading-7 text-slate-600">反映延迟是否频繁波动。</p>
+        </div>
+        <div class="rounded-2xl bg-white p-5 ring-1 ring-orange-100">
+          <h3 class="text-[1.05rem] font-extrabold text-slate-900">丢包</h3>
+          <p class="mt-2 text-sm leading-7 text-slate-600">反映是否有数据丢失。</p>
+        </div>
+        <div class="rounded-2xl bg-white p-5 ring-1 ring-orange-100">
+          <h3 class="text-[1.05rem] font-extrabold text-slate-900">网速</h3>
+          <p class="mt-2 text-sm leading-7 text-slate-600">反映带宽。判断游戏体验还需要结合其他指标。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-12 rounded-3xl bg-white p-8 shadow-sm ring-1 ring-slate-200">
+      <h2 class="text-[2.35rem] font-extrabold leading-[1.04] tracking-[-0.03em] text-slate-900">根据游戏卡顿的症状选择检查指标</h2>
+      <p class="mt-4 text-sm leading-7 text-slate-600">
+        游戏体验不好却不确定该看哪项数据时，可以对照下表。更改路由器设置或怀疑游戏服务器前，先找出瓶颈。
+      </p>
+      <div class="mt-6 overflow-hidden rounded-2xl border border-slate-200">
+        <table class="w-full border-collapse text-sm">
+          <thead class="bg-slate-50">
+            <tr>
+              <th class="p-4 text-left font-bold text-slate-700">游戏中的症状</th>
+              <th class="p-4 text-left font-bold text-slate-700">最可能相关的指标</th>
+              <th class="p-4 text-left font-bold text-slate-700">下一步</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="border-t border-slate-200">
+              <td class="p-4 text-slate-600">操作一直有延迟</td>
+              <td class="p-4 font-medium text-slate-900">Ping 值高</td>
+              <td class="p-4 text-slate-600">检查服务器区域、距离和高峰期测试结果。</td>
+            </tr>
+            <tr class="border-t border-slate-200 bg-slate-50">
+              <td class="p-4 text-slate-600">不定时突然卡顿</td>
+              <td class="p-4 font-medium text-slate-900">抖动大</td>
+              <td class="p-4 text-slate-600">对比路由器旁和游戏房间的结果。</td>
+            </tr>
+            <tr class="border-t border-slate-200">
+              <td class="p-4 text-slate-600">角色回弹或状态更新缺失</td>
+              <td class="p-4 font-medium text-slate-900">丢包</td>
+              <td class="p-4 text-slate-600">检查是否丢包或 Wi-Fi 信号不稳。</td>
+            </tr>
+            <tr class="border-t border-slate-200 bg-slate-50">
+              <td class="p-4 text-slate-600">只有使用 Wi-Fi 玩游戏时体验差</td>
+              <td class="p-4 font-medium text-slate-900">Wi-Fi 覆盖不足或存在干扰</td>
+              <td class="p-4 text-slate-600">条件允许时先测试有线网络，再逐个房间测试。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="field-note">
+      <h2>延迟是否随服务器区域变化？</h2>
+      <p>保持设备、Wi-Fi 位置、游戏模式和测试时段一致。如果支持，在练习模式切换区域。每个区域记录三次游戏内 Ping 值和卡顿感受。保持后台流量不变。</p>
+      <table>
+        <caption>不同游戏区服的 Ping 值示例</caption>
+        <thead><tr><th scope="col">游戏服务器区域</th><th scope="col">Ping 值（ms）</th><th scope="col">观察结果</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">A</th><td>32, 35, 33</td><td>响应及时</td></tr>
+          <tr><th scope="row">B</th><td>94, 96, 93</td><td>输入延迟</td></tr>
+          <tr><th scope="row">再次选择 A</th><td>35, 32, 33</td><td>响应及时</td></tr>
+        </tbody>
+      </table>
+      <p>示例中，某个区域的延迟反复升高。本次可优先选择 A。如果两个区域都波动，建议先检查 <a href="./what-is-good-jitter-for-gaming.html">抖动与帧率</a> ，再考虑调整路由器。</p>
+      <p>开局前测一次网速，和对局内的延迟对照。分别记下时间和目标。例如，到测速服务器为 25 ms，游戏内为 80 ms，两者都可能准确，因为游戏线路可能更长。对局中避免运行完整测速。</p>
+    </section>
+
+    <section class="mt-12 rounded-3xl bg-white p-8 shadow-sm ring-1 ring-slate-200">
+      <h2 class="text-[2.35rem] font-extrabold leading-[1.04] tracking-[-0.03em] text-slate-900">网速很快，为什么游戏仍会卡顿</h2>
+      <div class="mt-6 grid gap-4 md:grid-cols-2">
+        <article class="rounded-2xl bg-slate-50 p-5">
+          <h3 class="text-[1.18rem] font-extrabold text-slate-900">Wi-Fi 干扰</h3>
+          <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">即使 Mbps 数值很高，墙壁阻隔、距离、信道拥挤或信号弱也会影响 Ping 值和抖动。</p>
+        </article>
+        <article class="rounded-2xl bg-slate-50 p-5">
+          <h3 class="text-[1.18rem] font-extrabold text-slate-900">后台上传</h3>
+          <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">云备份、流媒体和应用更新争用带宽时，延迟可能突然升高。</p>
+        </article>
+        <article class="rounded-2xl bg-slate-50 p-5">
+          <h3 class="text-[1.18rem] font-extrabold text-slate-900">服务器距离或路由</h3>
+          <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">即使本地网络正常，游戏服务器太远或服务商的路由效率低，也会使 Ping 值居高不下。</p>
+        </article>
+        <article class="rounded-2xl bg-slate-50 p-5">
+          <h3 class="text-[1.18rem] font-extrabold text-slate-900">丢包</h3>
+          <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">丢包可能导致角色回弹、操作延迟、语音聊天异常或掉线。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="mt-12 rounded-3xl bg-slate-900 px-8 py-10 text-white">
+      <h2 class="text-3xl font-extrabold">如何有效测试游戏 Ping 值</h2>
+      <ol class="mt-6 list-decimal space-y-3 pl-5 text-sm leading-7 text-slate-300">
+        <li>暂停下载、游戏更新、云同步和在线视频。</li>
+        <li>先在路由器旁测试，取得干扰较少的基准数据。</li>
+        <li>在平时玩游戏的房间复测。</li>
+        <li>结合抖动和丢包率对比 Ping 值。</li>
+        <li>在卡顿时或高峰期复测，看看规律是否改变。</li>
+        <li>如果不同房间的 Wi-Fi 测试结果差别明显，先改善覆盖。如果各处都差，检查路由、服务商网络拥堵情况或游戏服务器区域。</li>
+      </ol>
+    </section>
+
+    <section class="mt-12 grid gap-6 md:grid-cols-2">
+      <article class="rounded-2xl border border-slate-200 bg-white p-7">
+        <h2 class="text-[1.7rem] font-extrabold leading-[1.08] tracking-[-0.04em] text-slate-900">如果问题出在 Wi-Fi</h2>
+        <ul class="mt-4 list-disc space-y-2 pl-5 text-sm leading-7 text-slate-600">
+          <li>靠近路由器，或在条件允许时使用有线网络。</li>
+          <li>在多个房间进行相同测试并对比。</li>
+          <li>减少墙壁阻隔、电器干扰和信道拥挤的影响。</li>
+          <li>检查是否只有家中某处会卡顿。</li>
+        </ul>
+      </article>
+      <article class="rounded-2xl border border-slate-200 bg-white p-7">
+        <h2 class="text-[1.7rem] font-extrabold leading-[1.08] tracking-[-0.04em] text-slate-900">如果问题出在路由</h2>
+        <ul class="mt-4 list-disc space-y-2 pl-5 text-sm leading-7 text-slate-600">
+          <li>如果游戏支持，试试其他服务器区域。</li>
+          <li>对比高峰和非高峰时段的结果。</li>
+          <li>检查是否只有某款游戏或某个服务器区域体验差。</li>
+          <li>联系网络服务商前，保存多次测试结果。</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="mt-12 rounded-3xl bg-white p-8 shadow-sm ring-1 ring-slate-200">
+      <h2 class="text-[2.35rem] font-extrabold leading-[1.04] tracking-[-0.03em] text-slate-900">游戏 Ping 测试常见问题</h2>
+      <div class="mt-6 grid gap-4">
+        <details class="rounded-2xl border border-slate-200 p-5">
+          <summary class="cursor-pointer font-bold text-slate-900">玩游戏时 Ping 值多少合适？</summary>
+          <p class="mt-3 text-[0.98rem] leading-8 text-slate-600">在同一游戏区域对比流畅和延迟明显的对局。除了常见的 Ping 值，还要检查抖动和丢包率。</p>
+        </details>
+        <details class="rounded-2xl border border-slate-200 p-5">
+          <summary class="cursor-pointer font-bold text-slate-900">网速很快，为什么游戏仍卡顿？</summary>
+          <p class="mt-3 text-[0.98rem] leading-8 text-slate-600">下载速度反映带宽。游戏体验还取决于 Ping 值、抖动、丢包率、Wi-Fi 稳定性和服务器路由。</p>
+        </details>
+        <details class="rounded-2xl border border-slate-200 p-5">
+          <summary class="cursor-pointer font-bold text-slate-900">该用 Wi-Fi 还是有线网络测试？</summary>
+          <p class="mt-3 text-[0.98rem] leading-8 text-slate-600">有线网络通常更稳定。如果平时用 Wi-Fi 玩游戏，请在路由器旁和平时玩游戏的房间分别测试，看看差别。</p>
+        </details>
+        <details class="rounded-2xl border border-slate-200 p-5">
+          <summary class="cursor-pointer font-bold text-slate-900">测速能解释游戏卡顿吗？</summary>
+          <p class="mt-3 text-[0.98rem] leading-8 text-slate-600">包含 Ping 值、抖动和丢包率的测试能提供线索。单看下载速度很难解释大部分游戏卡顿。</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="mt-12 rounded-3xl bg-slate-900 px-8 py-10 text-white">
+      <h2 class="text-3xl font-extrabold">在 Android 上测试游戏网络</h2>
+      <p class="mt-4 max-w-3xl text-[0.98rem] leading-8 text-slate-300">
+        LizSpeedTest 检查 Ping 值、抖动、丢包率、下载和上传速度，帮你判断游戏卡顿是否与延迟、网络不稳、丢包或带宽紧张有关。
+      </p>
+      <div class="mt-6 flex flex-wrap gap-4">
+        <a href="https://play.google.com/store/apps/details?id=io.vicp.pomok.liz.speed&amp;referrer=utm_source%3Dlizspeedtest%26utm_medium%3Dwebsite%26utm_campaign%3Dgaming_ping_test%26utm_content%3Dpage_cta" target="_blank" rel="noopener noreferrer" class="play-badge"><img src="../image/google-play-zh-cn.png" alt="从 Google Play 下载 LizSpeedTest" width="180" height="53"></a>
+        <a href="./how-to-reduce-ping-for-gaming.html" class="inline-flex rounded-xl border border-white/15 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-white/5">
+          阅读游戏 Ping 问题排查清单
+        </a>
+      </div>
+    </section>
+
+    <section class="mt-12 rounded-3xl bg-white p-8 shadow-sm ring-1 ring-slate-200">
+      <h2 class="text-[2.35rem] font-extrabold leading-[1.04] tracking-[-0.03em] text-slate-900">相关指南</h2>
+      <div class="mt-6 grid gap-4 md:grid-cols-3">
+        <a href="./what-is-ping.html" class="rounded-2xl border border-slate-200 bg-slate-50 p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
+          <h3 class="text-[1.2rem] font-extrabold tracking-[-0.03em] text-slate-900">什么是 Ping 值？</h3>
+          <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">排查游戏问题前，先了解延迟的基本概念。</p>
+        </a>
+        <a href="./why-is-my-ping-so-high.html" class="rounded-2xl border border-slate-200 bg-slate-50 p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
+          <h3 class="text-[1.2rem] font-extrabold tracking-[-0.03em] text-slate-900">为什么我的 Ping 值这么高？</h3>
+          <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">区分本地 Wi-Fi 延迟、服务器距离和网络拥堵的影响。</p>
+        </a>
+        <a href="./how-to-reduce-ping-for-gaming.html" class="rounded-2xl border border-slate-200 bg-slate-50 p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
+          <h3 class="text-[1.2rem] font-extrabold tracking-[-0.03em] text-slate-900">如何降低游戏 Ping 值</h3>
+          <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">看懂测试结果后，按清单逐项排查。</p>
+        </a>
+        <a href="./what-is-jitter.html" class="rounded-2xl border border-slate-200 bg-slate-50 p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
+          <h3 class="text-[1.2rem] font-extrabold tracking-[-0.03em] text-slate-900">什么是抖动？</h3>
+          <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">了解延迟波动为什么会造成突然卡顿。</p>
+        </a>
+        <a href="./what-is-packet-loss.html" class="rounded-2xl border border-slate-200 bg-slate-50 p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
+          <h3 class="text-[1.2rem] font-extrabold tracking-[-0.03em] text-slate-900">什么是丢包？</h3>
+          <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">了解数据丢失为什么会导致角色回弹和掉线。</p>
+        </a>
+        <a href="./packet-loss-vs-jitter.html" class="rounded-2xl border border-slate-200 bg-slate-50 p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
+          <h3 class="text-[1.2rem] font-extrabold tracking-[-0.03em] text-slate-900">丢包与抖动的区别</h3>
+          <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">对比数据丢失和时延不稳定。</p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="speed-footer">
+    <nav aria-label="产品与法律信息">
+      <a href="./about.html">关于 LizSpeedTest</a>
+      <a href="./changelog.html">更新日志</a>
+      <a href="./privacy.html">Android 应用隐私政策</a>
+      <a href="./terms.html">Android 应用服务条款</a>
+      <a href="https://lizmediaapp.com/zh/privacy/">网站隐私政策</a><!--language:start--> <a data-privacy-choices="" href="https://lizmediaapp.com/zh/privacy/#choices">隐私与 Cookie 设置</a><!--language:end-->
+      <a href="https://lizmediaapp.com/zh/terms/">网站使用条款</a>
+    </nav>
+  </footer>
+
+
+</body></html>

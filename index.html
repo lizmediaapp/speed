@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // canonical-host-redirect
+      (function () {
+        var canonicalHost = 'speed.lizmediaapp.com';
+        var host = window.location.hostname.toLowerCase();
+        var path = window.location.pathname || '/';
+        var search = window.location.search || '';
+        var hash = window.location.hash || '';
+
+        var targetHost = host;
+        var shouldRedirect = false;
+
+        if (host === 'lizmediaapp.github.io') {
+          targetHost = canonicalHost;
+          path = path.replace(/^\/speed(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host === 'www.speed.lizmediaapp.com') {
+          targetHost = canonicalHost;
+          shouldRedirect = true;
+        } else if ((host === 'lizmediaapp.com' || host === 'www.lizmediaapp.com') && (path === '/speed' || path.indexOf('/speed/') === 0)) {
+          targetHost = canonicalHost;
+          path = path.replace(/^\/speed(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host === canonicalHost && (path === '/speed' || path.indexOf('/speed/') === 0)) {
+          path = path.replace(/^\/speed(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host !== canonicalHost) {
+          return;
+        }
+
+        if (path === '/index.html') {
+          path = '/';
+          shouldRedirect = true;
+        } else if (/\/index\.html$/.test(path)) {
+          path = path.replace(/\/index\.html$/, '/');
+          shouldRedirect = true;
+        }
+
+        if (host === canonicalHost && window.location.protocol !== 'https:') {
+          shouldRedirect = true;
+        }
+
+        var target = 'https://' + targetHost + path + search + hash;
+        if (shouldRedirect && target !== window.location.href) {
+          window.location.replace(target);
+        }
+      })();
+    </script>
+<title>LizSpeedTest - Android Speed Test, Ping, Jitter & Packet Loss</title>
+    <meta
+      name="description"
+      content="LizSpeedTest helps Android users measure download speed, upload speed, ping, jitter, and packet loss, compare local history, and understand possible network quality issues."
+    />
+    <meta
+      name="keywords"
+      content="internet speed test, wifi speed test, ping test, jitter test, packet loss test, android speed test, broadband speed checker, network diagnostic app"
+    />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <meta name="theme-color" content="#f7911d" />
+    <meta
+      property="og:title"
+      content="LizSpeedTest - Android Speed Test, Ping, Jitter & Packet Loss"
+    />
+    <meta
+      property="og:description"
+      content="Measure download speed, upload speed, ping, jitter, and packet loss on Android, then compare results and choose a practical troubleshooting path."
+    />
+    <meta property="og:url" content="https://speed.lizmediaapp.com/" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:image"
+      content="https://speed.lizmediaapp.com/image/lizspeed-logo.png"
+    />
+    <meta name="twitter:card" content="summary" />
+    <meta
+      name="twitter:title"
+      content="LizSpeedTest - Android Speed Test, Ping, Jitter & Packet Loss"
+    />
+    <meta
+      name="twitter:description"
+      content="Download the Android app to measure internet speed, latency, jitter, and packet loss, compare results, and review network conditions."
+    />
+    <meta
+      name="twitter:image"
+      content="https://speed.lizmediaapp.com/image/lizspeed-logo.png"
+    />
+    <link rel="canonical" href="https://speed.lizmediaapp.com/" />
+    <link rel="icon" type="image/x-icon" href="/image/icon.ico" />
+    <link rel="shortcut icon" href="/image/icon.ico" />
+    <link rel="apple-touch-icon" href="/image/icon.ico" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "LizSpeedTest",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Android",
+        "url": "https://speed.lizmediaapp.com/",
+        "downloadUrl": "https://play.google.com/store/apps/details?id=io.vicp.pomok.liz.speed",
+        "installUrl": "https://play.google.com/store/apps/details?id=io.vicp.pomok.liz.speed",
+        "sameAs": [
+          "https://play.google.com/store/apps/details?id=io.vicp.pomok.liz.speed",
+          "https://github.com/lizmediaapp/lizmediaapp.github.io"
+        ],
+        "image": "https://speed.lizmediaapp.com/image/lizspeed-logo.png",
+        "description": "LizSpeedTest is an Android network quality app that helps measure download speed, upload speed, ping, jitter, and packet loss, with local history and troubleshooting context."
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What can LizSpeedTest measure?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "LizSpeedTest helps measure download speed, upload speed, ping, jitter, and packet loss so you can compare bandwidth and connection quality. Results can vary with the server, device, Wi-Fi conditions, background traffic, VPN, and time of day."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is LizSpeedTest available right now?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Get LizSpeedTest for Android on Google Play. Stay tuned for downloads on other platforms."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does LizSpeedTest save test history?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. When history saving is enabled, LizSpeedTest can save test results locally on your device so you can compare network performance over time."
+          }
+          },
+          {
+            "@type": "Question",
+            "name": "Who is LizSpeedTest for?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "LizSpeedTest is designed for people troubleshooting home Wi-Fi, mobile data, gaming latency, video calls, or network performance over time."
+            }
+          }
+        ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Liz Media",
+        "url": "https://lizmediaapp.com",
+        "logo": "https://lizmediaapp.com/image/lizmedia-logo.png",
+        "description": "Liz Media develops LizSpeedTest, an Android network quality app for measuring speed, latency, jitter, packet loss, and related connection signals.",
+        "sameAs": [
+          "https://play.google.com/store/apps/details?id=io.vicp.pomok.liz.speed",
+          "https://github.com/lizmediaapp"
+        ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "url": "https://speed.lizmediaapp.com",
+        "name": "LizSpeedTest",
+        "description": "Test download speed, upload speed, ping, jitter, and packet loss with LizSpeedTest."
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "LizSpeedTest core guides",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "url": "https://speed.lizmediaapp.com/help.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "url": "https://speed.lizmediaapp.com/what-is-ping.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "url": "https://speed.lizmediaapp.com/what-is-jitter.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "url": "https://speed.lizmediaapp.com/jitter-vs-latency.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 5,
+            "url": "https://speed.lizmediaapp.com/what-is-packet-loss.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 6,
+            "url": "https://speed.lizmediaapp.com/why-is-my-ping-so-high.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 7,
+            "url": "https://speed.lizmediaapp.com/how-to-fix-slow-wifi.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 8,
+            "url": "https://speed.lizmediaapp.com/internet-speed-test-results.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 9,
+            "url": "https://speed.lizmediaapp.com/fast-internet-but-laggy.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 10,
+            "url": "https://speed.lizmediaapp.com/network-quality-score.html"
+          }
+        ]
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/index-CEWU6If0.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CYgxlEHR.css">
+  <!--language:start--><link rel="alternate" hreflang="en" href="https://speed.lizmediaapp.com/" data-local-href="./">
+    <link rel="alternate" hreflang="zh-CN" href="https://speed.lizmediaapp.com/zh/" data-local-href="./zh/">
+    <link rel="alternate" hreflang="x-default" href="https://speed.lizmediaapp.com/">
+    <link rel="stylesheet" href="./language.css?v=823800057d71">
+    <link rel="stylesheet" href="./privacy.css?v=fd98bb13594d">
+    <script data-site="speed" src="./language.js?v=abb76b13ddd5"></script>
+    <script defer data-site="speed" src="./privacy.js?v=d7477cb23523"></script>
+    <link rel="stylesheet" href="./fonts/jakarta.css"><!--language:end--></head>
+  <body>
+    <script src="/assets/back-to-top.js" defer></script>
+    <div id="root"></div>
+    <noscript>
+      <main class="mx-auto max-w-3xl p-6 font-display"><!--language:start--><div class="language-row"><details class="language-picker" data-language-switch=""><summary aria-label="Change language, currently English"><span aria-hidden="true">EN</span></summary><div><a href="?lang=system" data-language="system" hidden="">System language</a><a href="./zh/?lang=zh-CN" hrefLang="zh-CN" lang="zh-CN" data-language="zh-CN">简体中文</a><a href="./?lang=en" hrefLang="en" lang="en" data-language="en">English</a></div></details></div><!--language:end-->
+        <h1 class="text-3xl font-bold">LizSpeedTest for Android</h1>
+        <p class="my-5">Use the Android app to measure download and upload speeds, ping, jitter, and packet loss. Start a test manually or schedule automatic background tests. These guides explain how to set up the app and compare results.</p>
+        <nav class="flex flex-col gap-4 text-orange-900 underline" aria-label="LizSpeedTest">
+          <a class="w-fit max-w-full" href="https://play.google.com/store/apps/details?id=io.vicp.pomok.liz.speed">
+            <img src="./image/google-play-en-us.png" alt="Download LizSpeedTest on Google Play" width="200" height="59" />
+          </a>
+          <a href="./android-internet-speed-test-app.html">Set up tests on Android</a>
+          <a href="./internet-speed-test-results.html">Read your results</a>
+          <a href="./guides.html">Guides</a>
+          <a href="./help.html">Help Center</a>
+          <a href="./ping-vs-jitter-vs-packet-loss.html">Ping, jitter and packet loss</a>
+          <a href="./how-to-test-wifi-in-every-room.html">Compare rooms on Wi-Fi</a>
+          <a href="./about.html">About LizSpeedTest</a>
+          <a href="./privacy.html">Android app privacy</a>
+          <a href="./terms.html">Android app terms</a>
+          <a href="https://lizmediaapp.com/privacy/">Website privacy</a><!--language:start--> <a data-privacy-choices="" href="https://lizmediaapp.com/privacy/#choices">Privacy and cookie settings</a><!--language:end-->
+          <a href="https://lizmediaapp.com/terms/">Website terms</a>
+        </nav>
+      </main>
+    </noscript>
+  </body>
+</html>

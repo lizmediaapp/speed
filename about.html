@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // canonical-host-redirect
+      (function () {
+        var canonicalHost = 'speed.lizmediaapp.com';
+        var host = window.location.hostname.toLowerCase();
+        var path = window.location.pathname || '/';
+        var search = window.location.search || '';
+        var hash = window.location.hash || '';
+
+        var targetHost = host;
+        var shouldRedirect = false;
+
+        if (host === 'lizmediaapp.github.io') {
+          targetHost = canonicalHost;
+          path = path.replace(/^\/speed(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host === 'www.speed.lizmediaapp.com') {
+          targetHost = canonicalHost;
+          shouldRedirect = true;
+        } else if ((host === 'lizmediaapp.com' || host === 'www.lizmediaapp.com') && (path === '/speed' || path.indexOf('/speed/') === 0)) {
+          targetHost = canonicalHost;
+          path = path.replace(/^\/speed(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host === canonicalHost && (path === '/speed' || path.indexOf('/speed/') === 0)) {
+          path = path.replace(/^\/speed(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host !== canonicalHost) {
+          return;
+        }
+
+        if (path === '/index.html') {
+          path = '/';
+          shouldRedirect = true;
+        } else if (/\/index\.html$/.test(path)) {
+          path = path.replace(/\/index\.html$/, '/');
+          shouldRedirect = true;
+        }
+
+        if (host === canonicalHost && window.location.protocol !== 'https:') {
+          shouldRedirect = true;
+        }
+
+        var target = 'https://' + targetHost + path + search + hash;
+        if (shouldRedirect && target !== window.location.href) {
+          window.location.replace(target);
+        }
+      })();
+    </script>
+<meta name="robots" content="index,follow,max-image-preview:large" />
+  <title>About LizSpeedTest</title>
+  <meta
+    name="description"
+    content="Learn about LizSpeedTest, the Android internet speed test app from Liz Media for measuring download speed, upload speed, ping, jitter, and packet loss."
+  />
+  <link rel="canonical" href="https://speed.lizmediaapp.com/about.html" />
+  <meta property="og:image" content="https://speed.lizmediaapp.com/image/lizspeed-logo.png" />
+  <meta name="twitter:image" content="https://speed.lizmediaapp.com/image/lizspeed-logo.png" />
+  <link rel="icon" type="image/x-icon" href="./image/icon.ico" />
+    <link rel="stylesheet" href="./assets/static-tailwind.css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Liz Media",
+      "url": "https://lizmediaapp.com",
+      "logo": "https://lizmediaapp.com/image/lizmedia-logo.png",
+      "description": "Liz Media develops LizSpeedTest, an Android network quality app for measuring speed, latency, jitter, packet loss, and related connection signals.",
+      "sameAs": [
+        "https://play.google.com/store/apps/details?id=io.vicp.pomok.liz.speed",
+        "https://github.com/lizmediaapp"
+      ],
+      "contact": {
+        "@type": "ContactPoint",
+        "url": "https://speed.lizmediaapp.com/help.html"
+      }
+    }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://speed.lizmediaapp.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "About",
+          "item": "https://speed.lizmediaapp.com/about.html"
+        }
+      ]
+    }
+  </script>
+    <style>body{font-family:'Plus Jakarta Sans',sans-serif;}</style><script src="./assets/back-to-top.js" defer></script>
+  <link rel="stylesheet" href="./assets/guides.css">
+<!--language:start--><link rel="alternate" hreflang="en" href="https://speed.lizmediaapp.com/about.html" data-local-href="./about.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://speed.lizmediaapp.com/zh/about.html" data-local-href="./zh/about.html">
+    <link rel="alternate" hreflang="x-default" href="https://speed.lizmediaapp.com/about.html">
+    <link rel="stylesheet" href="./language.css?v=823800057d71">
+    <link rel="stylesheet" href="./privacy.css?v=fd98bb13594d">
+    <script data-site="speed" src="./language.js?v=abb76b13ddd5"></script>
+    <script defer data-site="speed" src="./privacy.js?v=d7477cb23523"></script>
+    <link rel="stylesheet" href="./fonts/jakarta.css"><!--language:end--></head>
+<body class="bg-white text-slate-800 font-sans">
+
+  <header class="speed-header">
+    <a class="brand" href="./"><img src="./image/lizspeed-logo.png" alt="" width="40" height="40">LizSpeedTest</a>
+    <nav aria-label="Main">
+      <a href="./">Home</a>
+      <a href="./guides.html">Guides</a>
+      <a href="./help.html">Help</a>
+      <a href="./about.html">About</a>
+    </nav>
+    <a class="store" href="https://play.google.com/store/apps/details?id=io.vicp.pomok.liz.speed"><img src="./image/google-play-en-us.png" alt="Download LizSpeedTest on Google Play" width="150" height="45"></a>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-6 pt-40 pb-12"><!--language:start--><div class="language-row"><details class="language-picker" data-language-switch=""><summary aria-label="Change language, currently English"><span aria-hidden="true">EN</span></summary><div><a href="?lang=system" data-language="system" hidden="">System language</a><a href="./zh/about.html?lang=zh-CN" hrefLang="zh-CN" lang="zh-CN" data-language="zh-CN">简体中文</a><a href="./about.html?lang=en" hrefLang="en" lang="en" data-language="en">English</a></div></details></div><!--language:end-->
+    <h1 class="mb-2 text-[2.85rem] font-extrabold leading-[1.02] tracking-[-0.035em] text-slate-900">About LizSpeedTest</h1>
+    <p class="mb-10 text-[1.05rem] font-semibold leading-9 text-primary">Clear, Practical Network Insights</p>
+
+    <section class="mb-10">
+      <h2 class="mb-4 text-[2rem] font-extrabold leading-[1.04] tracking-[-0.03em] text-slate-900">Who We Are</h2>
+      <p class="mb-4 text-[0.98rem] leading-8 text-slate-600">
+        LizSpeedTest is developed and maintained by <strong>Liz Media</strong>, an independent developer. We believe measuring your internet speed should be easy to start, easy to
+        understand, and honest about the conditions that affect each result.
+      </p>
+      <p class="text-[0.98rem] leading-8 text-slate-600">
+        Our mission is simple: help you build a clear, contextual picture of your network
+        performance without unnecessary complexity. Results can vary with the test server,
+        device, Wi-Fi or mobile connection, VPN, background traffic, and time of day.
+      </p>
+    </section>
+
+    <section class="mb-10">
+      <h2 class="mb-4 text-[2rem] font-extrabold leading-[1.04] tracking-[-0.03em] text-slate-900">What LizSpeedTest Does</h2>
+      <ul class="space-y-4">
+        <li class="flex gap-4">
+          <div class="mt-1 h-6 w-6 rounded-full bg-orange-100 flex items-center justify-center flex-shrink-0">
+            <div class="h-2 w-2 rounded-full bg-primary"></div>
+          </div>
+          <div>
+            <p class="text-[1.2rem] font-extrabold tracking-[-0.03em] text-slate-900">Download &amp; Upload Speed</p>
+            <p class="text-[0.98rem] leading-8 text-slate-600">Helps measure download and upload bandwidth through the app's available test servers, with results interpreted in their network context.</p>
+          </div>
+        </li>
+        <li class="flex gap-4">
+          <div class="mt-1 h-6 w-6 rounded-full bg-orange-100 flex items-center justify-center flex-shrink-0">
+            <div class="h-2 w-2 rounded-full bg-primary"></div>
+          </div>
+          <div>
+            <p class="text-[1.2rem] font-extrabold tracking-[-0.03em] text-slate-900">Ping &amp; Latency</p>
+            <p class="text-[0.98rem] leading-8 text-slate-600">Reports round-trip latency so you can evaluate connection quality for gaming, video calls, and streaming.</p>
+          </div>
+        </li>
+        <li class="flex gap-4">
+          <div class="mt-1 h-6 w-6 rounded-full bg-orange-100 flex items-center justify-center flex-shrink-0">
+            <div class="h-2 w-2 rounded-full bg-primary"></div>
+          </div>
+          <div>
+            <p class="text-[1.2rem] font-extrabold tracking-[-0.03em] text-slate-900">Test History</p>
+            <p class="text-[0.98rem] leading-8 text-slate-600">Enable history to keep a local log of your tests so you can track how your connection changes over time.</p>
+          </div>
+        </li>
+        <li class="flex gap-4">
+          <div class="mt-1 h-6 w-6 rounded-full bg-orange-100 flex items-center justify-center flex-shrink-0">
+            <div class="h-2 w-2 rounded-full bg-primary"></div>
+          </div>
+          <div>
+            <p class="text-[1.2rem] font-extrabold tracking-[-0.03em] text-slate-900">Server Selection</p>
+            <p class="text-[0.98rem] leading-8 text-slate-600">Automatically selects the nearest available server, or lets you manually choose a preferred location.</p>
+          </div>
+        </li>
+        <li class="flex gap-4">
+          <div class="mt-1 h-6 w-6 rounded-full bg-orange-100 flex items-center justify-center flex-shrink-0">
+            <div class="h-2 w-2 rounded-full bg-primary"></div>
+          </div>
+          <div>
+            <p class="text-[1.2rem] font-extrabold tracking-[-0.03em] text-slate-900">Network Quality Insights</p>
+            <p class="text-[0.98rem] leading-8 text-slate-600">Uses speed, latency, jitter, packet loss, history, and troubleshooting guidance to help you understand what to check next.</p>
+          </div>
+        </li>
+        <li class="flex gap-4">
+          <div class="mt-1 h-6 w-6 rounded-full bg-orange-100 flex items-center justify-center flex-shrink-0">
+            <div class="h-2 w-2 rounded-full bg-primary"></div>
+          </div>
+          <div>
+            <p class="text-[1.2rem] font-extrabold tracking-[-0.03em] text-slate-900">Platform Availability</p>
+            <p class="text-[0.98rem] leading-8 text-slate-600">Available on Google Play for Android. This website provides documentation.</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="field-note">
+      <h2>What a test server can tell you</h2>
+      <p>A result describes the path from one device to the selected test server at that moment. Two phones can use different Wi-Fi bands even at the same desk. A change in server, device or network makes a different comparison.</p>
+      <p>For a specific match, check the game region and its own connection statistics. A nearby speed server cannot tell you the round-trip time or loss on a different game route.</p>
+    </section>
+
+    <section class="mb-10">
+      <h2 class="mb-4 text-[2rem] font-extrabold leading-[1.04] tracking-[-0.03em] text-slate-900">How the website and app handle data</h2>
+      <p class="mb-4 text-[0.98rem] leading-8 text-slate-600">
+        <strong>Website.</strong> The guide pages and illustrations do not measure your connection.
+        The host receives technical requests such as your IP address and the requested page.
+        The site serves its own web fonts. If you email support, we receive
+        your address and what you send. Read the <a class="underline" href="https://lizmediaapp.com/privacy/">website privacy notice</a>.
+      </p>
+      <p class="mb-4 text-[0.98rem] leading-8 text-slate-600">
+        <strong>Android app.</strong> We do not sell your personal data. Test history is designed to remain on your device,
+        while a network test necessarily exchanges measurement traffic with the selected test
+        server. The app may also use Firebase, Google Mobile Ads, consent tools, and Google Play
+        Billing as described in the current Privacy Policy and Terms of Service.
+      </p>
+      <p class="text-[0.98rem] leading-8 text-slate-600">
+        For the full details, including advertising choices, subscriptions, permissions, and
+        third-party services, please read our
+        <a href="./privacy.html" class="text-primary hover:underline font-medium">Privacy Policy</a>.
+      </p>
+    </section>
+
+    <section class="mb-10">
+      <h2 class="mb-4 text-[2rem] font-extrabold leading-[1.04] tracking-[-0.03em] text-slate-900">Technology</h2>
+      <p class="mb-4 text-[0.98rem] leading-8 text-slate-600">
+        LizSpeedTest is a native Android application built with modern Android development
+        practices:
+      </p>
+      <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
+        <div class="rounded-xl border border-slate-200 px-4 py-3 text-sm font-medium text-slate-700">Kotlin</div>
+        <div class="rounded-xl border border-slate-200 px-4 py-3 text-sm font-medium text-slate-700">Jetpack Compose</div>
+        <div class="rounded-xl border border-slate-200 px-4 py-3 text-sm font-medium text-slate-700">Material 3</div>
+        <div class="rounded-xl border border-slate-200 px-4 py-3 text-sm font-medium text-slate-700">Firebase Analytics</div>
+        <div class="rounded-xl border border-slate-200 px-4 py-3 text-sm font-medium text-slate-700">Crashlytics</div>
+        <div class="rounded-xl border border-slate-200 px-4 py-3 text-sm font-medium text-slate-700">Hilt (DI)</div>
+      </div>
+    </section>
+
+    <section class="mb-10">
+      <h2 class="mb-4 text-[2rem] font-extrabold leading-[1.04] tracking-[-0.03em] text-slate-900">Contact Us</h2>
+      <p class="mb-2 text-[0.98rem] leading-8 text-slate-600">
+        Have questions, feedback, or need support? We'd love to hear from you.
+      </p>
+      <p class="text-slate-600">
+        Email:
+        <a href="mailto:lizmediaapp@gmail.com" class="text-primary hover:underline font-medium">lizmediaapp@gmail.com</a>
+      </p>
+      <p class="text-slate-600 mt-2">
+        GitHub:
+        <a href="https://github.com/lizmediaapp/lizmediaapp.github.io" target="_blank" rel="noopener noreferrer"
+           class="text-primary hover:underline font-medium">github.com/lizmediaapp</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="speed-footer">
+    <nav aria-label="Product and legal">
+      <a href="./about.html">About LizSpeedTest</a>
+      <a href="./changelog.html">Changelog</a>
+      <a href="./privacy.html">Android app privacy</a>
+      <a href="./terms.html">Android app terms</a>
+      <a href="https://lizmediaapp.com/privacy/">Website privacy</a><!--language:start--> <a data-privacy-choices="" href="https://lizmediaapp.com/privacy/#choices">Privacy and cookie settings</a><!--language:end-->
+      <a href="https://lizmediaapp.com/terms/">Website terms</a>
+    </nav>
+  </footer>
+
+</body>
+</html>

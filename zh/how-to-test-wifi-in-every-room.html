@@ -1,0 +1,194 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+      // canonical-host-redirect
+      (function () {
+        var canonicalHost = 'speed.lizmediaapp.com';
+        var host = window.location.hostname.toLowerCase();
+        var path = window.location.pathname || '/';
+        var search = window.location.search || '';
+        var hash = window.location.hash || '';
+
+        var targetHost = host;
+        var shouldRedirect = false;
+
+        if (host === 'lizmediaapp.github.io') {
+          targetHost = canonicalHost;
+          path = path.replace(/^\/speed(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host === 'www.speed.lizmediaapp.com') {
+          targetHost = canonicalHost;
+          shouldRedirect = true;
+        } else if ((host === 'lizmediaapp.com' || host === 'www.lizmediaapp.com') && (path === '/speed' || path.indexOf('/speed/') === 0)) {
+          targetHost = canonicalHost;
+          path = path.replace(/^\/speed(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host === canonicalHost && (path === '/speed' || path.indexOf('/speed/') === 0)) {
+          path = path.replace(/^\/speed(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host !== canonicalHost) {
+          return;
+        }
+
+        if (path === '/index.html') {
+          path = '/';
+          shouldRedirect = true;
+        } else if (/\/index\.html$/.test(path)) {
+          path = path.replace(/\/index\.html$/, '/');
+          shouldRedirect = true;
+        }
+
+        if (host === canonicalHost && window.location.protocol !== 'https:') {
+          shouldRedirect = true;
+        }
+
+        var target = 'https://' + targetHost + path + search + hash;
+        if (shouldRedirect && target !== window.location.href) {
+          window.location.replace(target);
+        }
+      })();
+    </script>
+<meta name="robots" content="index,follow,max-image-preview:large">
+  <title>如何逐个房间测试 Wi-Fi - LizSpeedTest 指南</title>
+  <meta name="description" content="了解如何逐个房间测试 Wi-Fi，对比家中不同位置的信号质量，判断问题是否与覆盖不足、拥堵或延迟不稳有关。">
+  <meta property="og:title" content="如何逐个房间测试 Wi-Fi - LizSpeedTest 指南">
+  <meta property="og:description" content="按房间逐项测试 Wi-Fi，找出信号盲区、覆盖薄弱点和网络不稳定的位置。">
+  <meta property="og:url" content="https://speed.lizmediaapp.com/zh/how-to-test-wifi-in-every-room.html">
+  <meta property="og:type" content="article">
+  <link rel="canonical" href="https://speed.lizmediaapp.com/zh/how-to-test-wifi-in-every-room.html">
+  <meta property="og:image" content="https://speed.lizmediaapp.com/image/lizspeed-logo.png">
+  <meta name="twitter:image" content="https://speed.lizmediaapp.com/image/lizspeed-logo.png">
+  <link rel="icon" type="image/x-icon" href="../image/icon.ico">
+    <link rel="stylesheet" href="../assets/static-tailwind.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"如何逐个房间测试 Wi-Fi","url":"https://speed.lizmediaapp.com/zh/how-to-test-wifi-in-every-room.html","image":"https://speed.lizmediaapp.com/image/lizspeed-logo.png","datePublished":"2026-01-01T00:00:00Z","dateModified":"2026-12-16","author":{"@type":"Organization","name":"LizSpeedTest","url":"https://speed.lizmediaapp.com"},"publisher":{"@type":"Organization","name":"Liz Media","url":"https://lizmediaapp.com"},"inLanguage":"zh-CN"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://speed.lizmediaapp.com/zh/"},{"@type":"ListItem","position":2,"name":"如何逐个房间测试 Wi-Fi","item":"https://speed.lizmediaapp.com/zh/how-to-test-wifi-in-every-room.html"}]}</script>
+    <style>body{font-family:'Plus Jakarta Sans',sans-serif;}</style><script src="../assets/back-to-top.js" defer=""></script>
+  <link rel="stylesheet" href="../assets/guides.css">
+<!--language:start--><link rel="alternate" hreflang="en" href="https://speed.lizmediaapp.com/how-to-test-wifi-in-every-room.html" data-local-href="../how-to-test-wifi-in-every-room.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://speed.lizmediaapp.com/zh/how-to-test-wifi-in-every-room.html" data-local-href="./how-to-test-wifi-in-every-room.html">
+    <link rel="alternate" hreflang="x-default" href="https://speed.lizmediaapp.com/how-to-test-wifi-in-every-room.html">
+    <link rel="stylesheet" href="../language.css?v=823800057d71">
+    <link rel="stylesheet" href="../privacy.css?v=fd98bb13594d">
+    <script data-site="speed" src="../language.js?v=abb76b13ddd5"></script>
+    <script defer data-site="speed" src="../privacy.js?v=d7477cb23523"></script>
+    <link rel="stylesheet" href="../fonts/jakarta.css"><!--language:end--></head>
+<body class="bg-slate-50 text-slate-800 font-sans">
+  <header class="speed-header">
+    <a class="brand" href="./"><img src="../image/lizspeed-logo.png" alt="" width="40" height="40">LizSpeedTest</a>
+    <nav aria-label="主导航">
+      <a href="./">首页</a>
+      <a href="./guides.html">指南</a>
+      <a href="./help.html">帮助</a>
+      <a href="./about.html">关于</a>
+    </nav>
+    <a class="store" href="https://play.google.com/store/apps/details?id=io.vicp.pomok.liz.speed"><img src="../image/google-play-zh-cn.png" alt="从 Google Play 下载 LizSpeedTest" width="150" height="45"></a>
+  </header>
+
+  <main class="mx-auto max-w-5xl px-6 pt-40 pb-12"><!--language:start--><div class="language-row"><details class="language-picker" data-language-switch=""><summary aria-label="选择语言，当前为简体中文"><span aria-hidden="true">简中</span></summary><div><a href="?lang=system" data-language="system" hidden="">跟随系统</a><a href="./how-to-test-wifi-in-every-room.html?lang=zh-CN" hrefLang="zh-CN" lang="zh-CN" data-language="zh-CN">简体中文</a><a href="../how-to-test-wifi-in-every-room.html?lang=en" hrefLang="en" lang="en" data-language="en">English</a></div></details></div><!--language:end-->
+    <div class="max-w-3xl">
+      <p class="text-[0.92rem] font-bold uppercase tracking-[0.22em] text-primary">家庭 Wi-Fi 指南</p>
+      <h1 class="mt-4 text-[2.85rem] font-extrabold leading-[1.02] tracking-[-0.035em] text-slate-900">如何逐个房间测试 Wi-Fi</h1>
+      <p class="mt-4 text-[1.05rem] leading-9 text-slate-600 sm:text-[1.08rem]">
+        如果家中某处网速慢，可以逐个房间测试 Wi-Fi，判断问题是否与覆盖不足、拥堵或延迟不稳有关。
+      </p>
+    </div>
+
+    <section class="field-note">
+      <h2>每个房间要记录哪些信息</h2>
+      <p>在每个测点记下时间、设备、服务器、Wi-Fi 频段和三次下载速度。如果手机切换了网络或服务器，先恢复原来的测试条件并复测，再比较各个房间。</p>
+      <p>排查通话问题时，还要记录上传速度、Ping 值、抖动、丢包率和通话中断情况。</p>
+    </section>
+
+    <section id="room-comparison" class="field-note" hidden="">
+      <h2>比较两个位置的测速结果</h2>
+      <p>请分别输入两个位置的三次下载速度，单位为 Mbps。本工具仅在浏览器内计算，不发起测速，不保存或上传读数。</p>
+      <div class="room-fields"></div>
+      <div class="room-actions">
+        <button type="button" data-reset="">清空读数</button>
+      </div>
+      <output aria-live="polite"></output>
+    </section>
+    <script defer="" src="../assets/room-comparison.js"></script>
+
+    <section class="mt-12 grid gap-6 md:grid-cols-2">
+      <article class="rounded-2xl border border-slate-200 bg-white p-7">
+        <h2 class="text-[1.7rem] font-extrabold leading-[1.08] tracking-[-0.04em] text-slate-900">逐个房间测试的简单方法</h2>
+        <ol class="mt-4 list-decimal space-y-2 pl-5 text-sm leading-7 text-slate-600">
+          <li>先在路由器旁测试，作为对照。</li>
+          <li>在家人实际办公、观看视频或玩游戏的每个房间测试。</li>
+          <li>每项测试至少重复两次。</li>
+          <li>在一天中网络更繁忙的时段重复相同检查。</li>
+        </ol>
+      </article>
+      <article class="rounded-2xl border border-slate-200 bg-white p-7">
+        <h2 class="text-[1.7rem] font-extrabold leading-[1.08] tracking-[-0.04em] text-slate-900">常见规律及可能的原因</h2>
+        <ul class="mt-4 list-disc space-y-2 pl-5 text-sm leading-7 text-slate-600">
+          <li>只有远处的房间慢，可能与覆盖或路由器位置有关</li>
+          <li>所有房间晚上都变慢，可能是网络拥堵</li>
+          <li>只有一个房间抖动大，可能有干扰或信号弱</li>
+          <li>所有位置都丢包，可能是服务商或硬件问题</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="field-note">
+      <h2>沿同一路线走两遍</h2>
+      <p>使用同一部手机和同一台服务器，保持测试时长一致。将手机保持在桌面高度，握持方式不变，暂停数据传输。如果可以，请记下 Wi-Fi 频段和接入点。每个位置测试三次，再回到起点。</p>
+      <table>
+        <caption>路由器旁和书桌旁的下载速度示例</caption>
+        <thead><tr><th scope="col">位置</th><th scope="col">下载速度（Mbps）</th><th scope="col">中位数</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">路由器旁</th><td>118, 120, 122</td><td>120 Mbps</td></tr>
+          <tr><th scope="row">书桌旁</th><td>58, 62, 60</td><td>60 Mbps</td></tr>
+          <tr><th scope="row">再次回到路由器旁</th><td>119, 121, 120</td><td>120 Mbps</td></tr>
+        </tbody>
+      </table>
+      <p>将每行数据排序并取中间值。本例中书桌旁的网速为路由器旁的一半，回到起点后又恢复到最初的速度。按相反顺序复测。如果手机切换了频段或接入点，先记录切换情况，再判断差异是否源于墙壁阻隔。</p>
+    </section>
+
+    <section class="mt-12 grid gap-6 md:grid-cols-2">
+      <article class="rounded-2xl border border-slate-200 bg-white p-7">
+        <h2 class="text-[1.7rem] font-extrabold leading-[1.08] tracking-[-0.04em] text-slate-900">什么时候调整路由器位置更有效</h2>
+        <p class="mt-4 text-sm leading-7 text-slate-600">
+          如果路由器附近的房间表现不错，远处或有遮挡的房间表现差，调整路由器位置可能比更换宽带套餐更有效。
+        </p>
+      </article>
+      <article class="rounded-2xl border border-slate-200 bg-white p-7">
+        <h2 class="text-[1.7rem] font-extrabold leading-[1.08] tracking-[-0.04em] text-slate-900">问题涉及多个房间时</h2>
+        <p class="mt-4 text-sm leading-7 text-slate-600">
+          如果全屋测试结果都差，换一台设备对比，稍后再复测。这有助于区分局部覆盖问题和整体服务质量问题。
+        </p>
+      </article>
+    </section>
+
+    <section class="mt-12 rounded-3xl bg-white p-8 shadow-sm ring-1 ring-slate-200">
+      <h2 class="text-[2.35rem] font-extrabold leading-[1.04] tracking-[-0.03em] text-slate-900">用 LizSpeedTest 在相同条件下对比</h2>
+      <p class="mt-4 text-sm leading-7 text-slate-600">
+        LizSpeedTest 帮你在不同房间重复相同测试，对比网速、Ping 值、抖动和丢包率，更容易发现覆盖问题。
+      </p>
+      <div class="mt-6 flex flex-wrap gap-4">
+        <a href="https://play.google.com/store/apps/details?id=io.vicp.pomok.liz.speed" target="_blank" rel="noopener noreferrer" class="play-badge"><img src="../image/google-play-zh-cn.png" alt="从 Google Play 下载 LizSpeedTest" width="180" height="53"></a>
+        <a href="./wifi-speed-test.html" class="inline-flex rounded-xl border border-slate-200 px-6 py-3 text-sm font-bold text-slate-900 transition-colors hover:border-primary/40 hover:text-primary">
+          从 Wi-Fi 测速开始
+        </a>
+        <a href="./how-to-fix-slow-wifi.html" class="inline-flex rounded-xl border border-slate-200 px-6 py-3 text-sm font-bold text-slate-900 transition-colors hover:border-primary/40 hover:text-primary">
+          相关指南：解决 Wi-Fi 速度慢的问题
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="speed-footer">
+    <nav aria-label="产品与法律信息">
+      <a href="./about.html">关于 LizSpeedTest</a>
+      <a href="./changelog.html">更新日志</a>
+      <a href="./privacy.html">Android 应用隐私政策</a>
+      <a href="./terms.html">Android 应用服务条款</a>
+      <a href="https://lizmediaapp.com/zh/privacy/">网站隐私政策</a><!--language:start--> <a data-privacy-choices="" href="https://lizmediaapp.com/zh/privacy/#choices">隐私与 Cookie 设置</a><!--language:end-->
+      <a href="https://lizmediaapp.com/zh/terms/">网站使用条款</a>
+    </nav>
+  </footer>
+
+
+</body></html>

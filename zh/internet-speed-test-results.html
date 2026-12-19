@@ -1,0 +1,106 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    (function () {
+      var canonicalHost = 'speed.lizmediaapp.com';
+      var host = window.location.hostname.toLowerCase();
+      var path = window.location.pathname || '/';
+      var search = window.location.search || '';
+      var hash = window.location.hash || '';
+      var targetHost = host;
+      var shouldRedirect = false;
+      if (host === 'lizmediaapp.github.io') { targetHost = canonicalHost; path = path.replace(/^\/speed(?=\/|$)/, '') || '/'; shouldRedirect = true; }
+      else if (host === 'www.speed.lizmediaapp.com') { targetHost = canonicalHost; shouldRedirect = true; }
+      else if ((host === 'lizmediaapp.com' || host === 'www.lizmediaapp.com') && (path === '/speed' || path.indexOf('/speed/') === 0)) { targetHost = canonicalHost; path = path.replace(/^\/speed(?=\/|$)/, '') || '/'; shouldRedirect = true; }
+      else if (host === canonicalHost && (path === '/speed' || path.indexOf('/speed/') === 0)) { path = path.replace(/^\/speed(?=\/|$)/, '') || '/'; shouldRedirect = true; }
+      else if (host !== canonicalHost) return;
+      if (path === '/index.html') { path = '/'; shouldRedirect = true; }
+      else if (/\/index\.html$/.test(path)) { path = path.replace(/\/index\.html$/, '/'); shouldRedirect = true; }
+      if (host === canonicalHost && window.location.protocol !== 'https:') shouldRedirect = true;
+      var target = 'https://' + targetHost + path + search + hash;
+      if (shouldRedirect && target !== window.location.href) window.location.replace(target);
+    })();
+  </script>
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <title>如何看懂网络测速结果 - LizSpeedTest</title>
+  <meta name="description" content="了解如何解读网络测速中的下载速度、上传速度、Ping 值、抖动和丢包率，该对比哪些数据，以及何时复测。">
+  <link rel="canonical" href="https://speed.lizmediaapp.com/zh/internet-speed-test-results.html">
+  <link rel="icon" type="image/x-icon" href="../image/icon.ico">
+  <meta property="og:title" content="如何看懂网络测速结果">
+  <meta property="og:description" content="了解 Mbps、毫秒、抖动和丢包率，对比多次测速结果并选择下一步排查方法。">
+  <meta property="og:url" content="https://speed.lizmediaapp.com/zh/internet-speed-test-results.html">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://speed.lizmediaapp.com/image/lizspeed-logo.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="如何看懂网络测速结果">
+  <meta name="twitter:description" content="下载速度、上传速度、Ping 值、抖动和丢包率实用指南。">
+  <meta name="twitter:image" content="https://speed.lizmediaapp.com/image/lizspeed-logo.png">
+  <link rel="stylesheet" href="../assets/static-tailwind.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"如何看懂网络测速结果","description":"了解如何解读下载和上传速度、Ping 值、抖动和丢包率。","url":"https://speed.lizmediaapp.com/zh/internet-speed-test-results.html","datePublished":"2026-11-01","dateModified":"2026-11-01","author":{"@type":"Organization","name":"Liz Media","url":"https://lizmediaapp.com"},"publisher":{"@type":"Organization","name":"Liz Media","url":"https://lizmediaapp.com"},"inLanguage":"zh-CN"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://speed.lizmediaapp.com/zh/"},{"@type":"ListItem","position":2,"name":"指南","item":"https://speed.lizmediaapp.com/zh/guides.html"},{"@type":"ListItem","position":3,"name":"网络测速结果","item":"https://speed.lizmediaapp.com/zh/internet-speed-test-results.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"测速时应该先看什么？","acceptedAnswer":{"@type":"Answer","text":"先看与问题对应的指标。带宽看下载和上传速度，延迟看 Ping 值，延迟波动看抖动，数据未到达则看丢包率。"}},{"@type":"Question","name":"为什么要多测几次？","acceptedAnswer":{"@type":"Answer","text":"服务器、设备、Wi-Fi 信号、后台流量、VPN 和时段都可能影响单次结果。多次测试更容易看出规律。"}},{"@type":"Question","name":"测速很快，使用体验也可能很差吗？","acceptedAnswer":{"@type":"Answer","text":"可能。带宽高时也可能出现 Ping 值高、抖动大或丢包。这些因素都可能影响游戏、通话和交互式应用。"}}],"inLanguage":"zh-CN"}]}</script>
+  <style>body{font-family:'Plus Jakarta Sans',sans-serif;}</style>
+<script src="../assets/back-to-top.js" defer=""></script>
+  <link rel="stylesheet" href="../assets/guides.css">
+<!--language:start--><link rel="alternate" hreflang="en" href="https://speed.lizmediaapp.com/internet-speed-test-results.html" data-local-href="../internet-speed-test-results.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://speed.lizmediaapp.com/zh/internet-speed-test-results.html" data-local-href="./internet-speed-test-results.html">
+    <link rel="alternate" hreflang="x-default" href="https://speed.lizmediaapp.com/internet-speed-test-results.html">
+    <link rel="stylesheet" href="../language.css?v=823800057d71">
+    <link rel="stylesheet" href="../privacy.css?v=fd98bb13594d">
+    <script data-site="speed" src="../language.js?v=abb76b13ddd5"></script>
+    <script defer data-site="speed" src="../privacy.js?v=d7477cb23523"></script>
+    <link rel="stylesheet" href="../fonts/jakarta.css"><!--language:end--></head>
+<body class="bg-slate-50 text-slate-800">
+  <header class="speed-header">
+    <a class="brand" href="./"><img src="../image/lizspeed-logo.png" alt="" width="40" height="40">LizSpeedTest</a>
+    <nav aria-label="主导航">
+      <a href="./">首页</a>
+      <a href="./guides.html">指南</a>
+      <a href="./help.html">帮助</a>
+      <a href="./about.html">关于</a>
+    </nav>
+    <a class="store" href="https://play.google.com/store/apps/details?id=io.vicp.pomok.liz.speed"><img src="../image/google-play-zh-cn.png" alt="从 Google Play 下载 LizSpeedTest" width="150" height="45"></a>
+  </header>
+  <main class="mx-auto max-w-5xl px-6 pb-16 pt-40"><!--language:start--><div class="language-row"><details class="language-picker" data-language-switch=""><summary aria-label="选择语言，当前为简体中文"><span aria-hidden="true">简中</span></summary><div><a href="?lang=system" data-language="system" hidden="">跟随系统</a><a href="./internet-speed-test-results.html?lang=zh-CN" hrefLang="zh-CN" lang="zh-CN" data-language="zh-CN">简体中文</a><a href="../internet-speed-test-results.html?lang=en" hrefLang="en" lang="en" data-language="en">English</a></div></details></div><!--language:end-->
+    <p class="text-[0.92rem] font-bold uppercase tracking-[0.22em] text-primary">测速结果指南</p>
+    <h1 class="mt-4 max-w-4xl text-[2.85rem] font-extrabold leading-[1.02] tracking-[-0.05em] text-slate-900">如何看懂网络测速结果</h1>
+    <p class="mt-5 max-w-3xl text-[1.08rem] leading-9 text-slate-600">网络测速会给出多项数据。下载和上传速度反映带宽，Ping 值、抖动和丢包率有助于解释延迟和连接不稳。在相似条件下多次测试并对比，再决定是否需要排查网络。</p>
+
+    <section class="mt-12 grid gap-5 md:grid-cols-2">
+      <article class="rounded-2xl border border-slate-200 bg-white p-7"><h2 class="text-[1.7rem] font-extrabold text-slate-900">下载速度</h2><p class="mt-3 leading-8 text-slate-600">下载速度表示数据传到设备的快慢，会影响流媒体播放、网页浏览、下载和云端访问。可与套餐或服务的预期速度对比，但所选服务器和当前流量都会影响结果。</p></article>
+      <article class="rounded-2xl border border-slate-200 bg-white p-7"><h2 class="text-[1.7rem] font-extrabold text-slate-900">上传速度</h2><p class="mt-3 leading-8 text-slate-600">上传速度表示数据从设备发出的快慢，会影响视频通话、云备份、文件上传和直播。单凭下载结果无法判断上传是否是瓶颈。</p></article>
+      <article class="rounded-2xl border border-slate-200 bg-white p-7"><h2 class="text-[1.7rem] font-extrabold text-slate-900">Ping 值与延迟</h2><p class="mt-3 leading-8 text-slate-600">Ping 值是设备与测试服务器之间的响应时间，通常以毫秒表示。对交互式应用，一般越低越好。距离、路由、Wi-Fi、VPN 和服务器负载都会影响读数。</p></article>
+      <article class="rounded-2xl border border-slate-200 bg-white p-7"><h2 class="text-[1.7rem] font-extrabold text-slate-900">抖动与丢包</h2><p class="mt-3 leading-8 text-slate-600">抖动反映不同样本之间的延迟变化。丢包表示部分数据包未到达目的地。即使 Mbps 数值很高，两者也可能让通话、游戏或网页浏览不稳定。</p></article>
+    </section>
+
+    <section class="field-note">
+      <h2>对比两种测速方式</h2>
+      <p>本例中，同一部手机放在书桌上，连接同一 Wi-Fi 和服务器 S1。备份暂停，VPN 保持关闭。按记录的实际时间配对。</p>
+      <table>
+        <caption>示例记录 · 速度单位 Mbps，时延单位 ms</caption>
+        <thead><tr><th scope="col">测试</th><th scope="col">下载 / 上传</th><th scope="col">Ping 值 / 抖动</th><th scope="col">丢包率</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">手动 19:00</th><td>120 / 24</td><td>28 / 3</td><td>0%</td></tr>
+          <tr><th scope="row">定时 19:10</th><td>118 / 23</td><td>29 / 4</td><td>0%</td></tr>
+        </tbody>
+      </table>
+      <p>下载速度少了 2 Mbps，上传速度少了 1 Mbps。Ping 值和抖动各增加 1 ms。两次均未报告丢包。仅凭这两条记录无法判断差异是否源于定时测速。换一天再做一组对照，并记录相同症状是否再次出现。</p>
+      <p>若手机切换到移动数据、服务器变化或备份恢复，请将该次结果排除在这组对照之外。保留记录，另行分析网络选择或流量的影响。</p>
+    </section>
+
+    <section class="mt-12 rounded-3xl border border-slate-200 bg-white p-8"><h2 class="text-[2.2rem] font-extrabold text-slate-900">LizSpeedTest 能帮你对比什么</h2><p class="mt-4 leading-8 text-slate-600">Android 应用可测量下载速度、上传速度、Ping 值、抖动和丢包率，并在本地保存结果以供对比。应用还提供网络质量说明和历史记录功能。可用功能、使用限制和订阅权限取决于当前 Android 版本及 Google Play 提供的方案。</p><div class="mt-6 flex flex-wrap gap-3"><a href="./help.html" class="rounded-xl bg-primary px-5 py-3 font-bold text-white">阅读帮助中心</a><a href="./what-is-ping.html" class="rounded-xl border border-slate-200 px-5 py-3 font-bold text-slate-800">什么是 Ping 值？</a><a href="./what-is-jitter.html" class="rounded-xl border border-slate-200 px-5 py-3 font-bold text-slate-800">什么是抖动？</a><a href="./what-is-packet-loss.html" class="rounded-xl border border-slate-200 px-5 py-3 font-bold text-slate-800">什么是丢包？</a></div></section>
+
+    <section class="mt-12"><h2 class="text-[2.2rem] font-extrabold text-slate-900">常见问题</h2><div class="mt-6 space-y-4"><details class="rounded-2xl border border-slate-200 bg-white p-6"><summary class="cursor-pointer text-[1.15rem] font-extrabold text-slate-900">测速时应该先看什么？</summary><p class="mt-4 leading-8 text-slate-600">先看与问题对应的指标。带宽看下载和上传速度，延迟看 Ping 值，延迟波动看抖动，数据未到达则看丢包率。</p></details><details class="rounded-2xl border border-slate-200 bg-white p-6"><summary class="cursor-pointer text-[1.15rem] font-extrabold text-slate-900">为什么要多测几次？</summary><p class="mt-4 leading-8 text-slate-600">服务器、设备、Wi-Fi 信号、后台流量、VPN 和时段都可能影响单次结果。多次测试更容易看出规律。</p></details><details class="rounded-2xl border border-slate-200 bg-white p-6"><summary class="cursor-pointer text-[1.15rem] font-extrabold text-slate-900">测速很快，使用体验也可能很差吗？</summary><p class="mt-4 leading-8 text-slate-600">可能。带宽高时也可能出现 Ping 值高、抖动大或丢包。这些因素都可能影响游戏、通话和交互式应用。</p></details></div></section>
+  </main>
+  <footer class="speed-footer">
+    <nav aria-label="产品与法律信息">
+      <a href="./about.html">关于 LizSpeedTest</a>
+      <a href="./changelog.html">更新日志</a>
+      <a href="./privacy.html">Android 应用隐私政策</a>
+      <a href="./terms.html">Android 应用服务条款</a>
+      <a href="https://lizmediaapp.com/zh/privacy/">网站隐私政策</a><!--language:start--> <a data-privacy-choices="" href="https://lizmediaapp.com/zh/privacy/#choices">隐私与 Cookie 设置</a><!--language:end-->
+      <a href="https://lizmediaapp.com/zh/terms/">网站使用条款</a>
+    </nav>
+  </footer>
+
+
+</body></html>

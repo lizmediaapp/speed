@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // canonical-host-redirect
+      (function () {
+        var canonicalHost = 'speed.lizmediaapp.com';
+        var host = window.location.hostname.toLowerCase();
+        var path = window.location.pathname || '/';
+        var search = window.location.search || '';
+        var hash = window.location.hash || '';
+
+        var targetHost = host;
+        var shouldRedirect = false;
+
+        if (host === 'lizmediaapp.github.io') {
+          targetHost = canonicalHost;
+          path = path.replace(/^\/speed(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host === 'www.speed.lizmediaapp.com') {
+          targetHost = canonicalHost;
+          shouldRedirect = true;
+        } else if ((host === 'lizmediaapp.com' || host === 'www.lizmediaapp.com') && (path === '/speed' || path.indexOf('/speed/') === 0)) {
+          targetHost = canonicalHost;
+          path = path.replace(/^\/speed(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host === canonicalHost && (path === '/speed' || path.indexOf('/speed/') === 0)) {
+          path = path.replace(/^\/speed(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host !== canonicalHost) {
+          return;
+        }
+
+        if (path === '/index.html') {
+          path = '/';
+          shouldRedirect = true;
+        } else if (/\/index\.html$/.test(path)) {
+          path = path.replace(/\/index\.html$/, '/');
+          shouldRedirect = true;
+        }
+
+        if (host === canonicalHost && window.location.protocol !== 'https:') {
+          shouldRedirect = true;
+        }
+
+        var target = 'https://' + targetHost + path + search + hash;
+        if (shouldRedirect && target !== window.location.href) {
+          window.location.replace(target);
+        }
+      })();
+    </script>
+<meta name="robots" content="index,follow,max-image-preview:large" />
+  <title>Wi-Fi Speed Test: Check Room Speed, Ping, Jitter & Loss</title>
+  <meta name="description" content="Learn how to run a Wi-Fi speed test at home, compare rooms, and check download speed, upload speed, ping, jitter, and packet loss before changing router settings." />
+  <meta property="og:title" content="Wi-Fi Speed Test: Check Room Speed, Ping, Jitter & Loss" />
+  <meta property="og:description" content="Test Wi-Fi speed where problems happen and learn whether slow Wi-Fi comes from coverage, congestion, latency, or packet loss." />
+  <meta property="og:url" content="https://speed.lizmediaapp.com/wifi-speed-test.html" />
+  <meta property="og:type" content="article" />
+  <link rel="canonical" href="https://speed.lizmediaapp.com/wifi-speed-test.html" />
+  <meta property="og:image" content="https://speed.lizmediaapp.com/image/lizspeed-logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://speed.lizmediaapp.com/image/lizspeed-logo.png" />
+  <link rel="icon" type="image/x-icon" href="./image/icon.ico" />
+    <link rel="stylesheet" href="./assets/static-tailwind.css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Wi-Fi Speed Test: Check Room Speed, Ping, Jitter and Packet Loss",
+      "description": "Learn how to run a practical Wi-Fi speed test at home and compare rooms using speed, ping, jitter, and packet loss.",
+      "url": "https://speed.lizmediaapp.com/wifi-speed-test.html",
+      "image": "https://speed.lizmediaapp.com/image/lizspeed-logo.png",
+      "datePublished": "2026-06-28T00:00:00Z",
+      "dateModified": "2026-07-16T00:00:00Z",
+      "author": {"@type": "Organization", "name": "LizSpeedTest", "url": "https://speed.lizmediaapp.com"},
+      "publisher": {"@type": "Organization", "name": "Liz Media", "url": "https://lizmediaapp.com"}
+    }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "How do I test Wi-Fi speed correctly?", "acceptedAnswer": {"@type": "Answer", "text": "Test near the router first, then test in the room where the problem happens. Compare download speed, upload speed, ping, jitter, and packet loss instead of only checking Mbps."}},
+        {"@type": "Question", "name": "Why is Wi-Fi slow in only one room?", "acceptedAnswer": {"@type": "Answer", "text": "One-room Wi-Fi problems usually point to distance, walls, interference, router placement, or weak coverage rather than your entire internet plan."}},
+        {"@type": "Question", "name": "Can Wi-Fi speed be fast but still feel bad?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. High ping, jitter, or packet loss can make Wi-Fi feel unstable even when download speed looks acceptable."}}
+      ]
+    }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://speed.lizmediaapp.com/"},
+        {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://speed.lizmediaapp.com/guides.html"},
+        {"@type": "ListItem", "position": 3, "name": "Wi-Fi Speed Test", "item": "https://speed.lizmediaapp.com/wifi-speed-test.html"}
+      ]
+    }
+  </script>
+    <style>body{font-family:'Plus Jakarta Sans',sans-serif;}</style><script src="./assets/back-to-top.js" defer></script>
+  <link rel="stylesheet" href="./assets/guides.css">
+<!--language:start--><link rel="alternate" hreflang="en" href="https://speed.lizmediaapp.com/wifi-speed-test.html" data-local-href="./wifi-speed-test.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://speed.lizmediaapp.com/zh/wifi-speed-test.html" data-local-href="./zh/wifi-speed-test.html">
+    <link rel="alternate" hreflang="x-default" href="https://speed.lizmediaapp.com/wifi-speed-test.html">
+    <link rel="stylesheet" href="./language.css?v=823800057d71">
+    <link rel="stylesheet" href="./privacy.css?v=fd98bb13594d">
+    <script data-site="speed" src="./language.js?v=abb76b13ddd5"></script>
+    <script defer data-site="speed" src="./privacy.js?v=d7477cb23523"></script>
+    <link rel="stylesheet" href="./fonts/jakarta.css"><!--language:end--></head>
+<body class="bg-slate-50 text-slate-800 font-sans">
+  <header class="speed-header">
+    <a class="brand" href="./"><img src="./image/lizspeed-logo.png" alt="" width="40" height="40">LizSpeedTest</a>
+    <nav aria-label="Main">
+      <a href="./">Home</a>
+      <a href="./guides.html">Guides</a>
+      <a href="./help.html">Help</a>
+      <a href="./about.html">About</a>
+    </nav>
+    <a class="store" href="https://play.google.com/store/apps/details?id=io.vicp.pomok.liz.speed"><img src="./image/google-play-en-us.png" alt="Download LizSpeedTest on Google Play" width="150" height="45"></a>
+  </header>
+
+  <main class="mx-auto max-w-5xl px-6 pt-40 pb-12"><!--language:start--><div class="language-row"><details class="language-picker" data-language-switch=""><summary aria-label="Change language, currently English"><span aria-hidden="true">EN</span></summary><div><a href="?lang=system" data-language="system" hidden="">System language</a><a href="./zh/wifi-speed-test.html?lang=zh-CN" hrefLang="zh-CN" lang="zh-CN" data-language="zh-CN">简体中文</a><a href="./wifi-speed-test.html?lang=en" hrefLang="en" lang="en" data-language="en">English</a></div></details></div><!--language:end-->
+    <div class="max-w-3xl">
+      <p class="text-[0.92rem] font-bold uppercase tracking-[0.22em] text-primary">Wi-Fi Speed Test</p>
+      <h1 class="mt-4 text-[2.85rem] font-extrabold leading-[1.02] tracking-[-0.035em] text-slate-900">Wi-Fi speed test: check every room, not just the router</h1>
+      <p class="mt-4 text-[1.05rem] leading-9 text-slate-600 sm:text-[1.08rem]">
+        If Wi-Fi feels slow, test where the problem actually happens. A useful Wi-Fi speed test compares download speed, upload speed, ping, jitter, and packet loss near the router and in each room.
+      </p>
+    </div>
+
+    <section class="mt-10 rounded-3xl border border-orange-100 bg-[#fffaf5] p-8 shadow-sm">
+      <h2 class="text-[1.7rem] font-extrabold leading-[1.08] tracking-[-0.04em] text-slate-900">Quick answer</h2>
+      <p class="mt-4 text-[1.02rem] leading-8 text-slate-700">
+        A Wi-Fi speed test should answer two questions: is the internet plan slow everywhere, or is Wi-Fi weak only in certain rooms? Testing only beside the router can hide the real problem. For home Wi-Fi, compare speed, ping, jitter, and packet loss near the router and in the room where calls, games, or streaming feel bad.
+      </p>
+    </section>
+
+    <section class="mt-12 rounded-3xl bg-white p-8 shadow-sm ring-1 ring-slate-200">
+      <h2 class="text-[2.35rem] font-extrabold leading-[1.04] tracking-[-0.03em] text-slate-900">Wi-Fi diagnosis: what your result pattern means</h2>
+      <p class="mt-4 text-sm leading-7 text-slate-600">
+        The same Mbps number can mean different things depending on where you test. Use the pattern, not one result, to decide whether the problem is coverage, congestion, router load, or packet loss.
+      </p>
+      <div class="mt-6 overflow-hidden rounded-2xl border border-slate-200">
+        <table class="w-full border-collapse text-sm">
+          <thead class="bg-slate-50">
+            <tr>
+              <th class="p-4 text-left font-bold text-slate-700">Result pattern</th>
+              <th class="p-4 text-left font-bold text-slate-700">Likely meaning</th>
+              <th class="p-4 text-left font-bold text-slate-700">Next step</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="border-t border-slate-200">
+              <td class="p-4 text-slate-600">Fast near router, slow in one room</td>
+              <td class="p-4 font-medium text-slate-900">Coverage or interference</td>
+              <td class="p-4 text-slate-600">Move the router, reduce obstacles, or add better coverage.</td>
+            </tr>
+            <tr class="border-t border-slate-200 bg-slate-50">
+              <td class="p-4 text-slate-600">Every room is slow</td>
+              <td class="p-4 font-medium text-slate-900">Plan, modem, router, or ISP issue</td>
+              <td class="p-4 text-slate-600">Restart equipment and compare off-peak results.</td>
+            </tr>
+            <tr class="border-t border-slate-200">
+              <td class="p-4 text-slate-600">Speed is fine, calls still break</td>
+              <td class="p-4 font-medium text-slate-900">Jitter, upload, or packet loss</td>
+              <td class="p-4 text-slate-600">Pause uploads and test ping stability.</td>
+            </tr>
+            <tr class="border-t border-slate-200 bg-slate-50">
+              <td class="p-4 text-slate-600">Evening results are much worse</td>
+              <td class="p-4 font-medium text-slate-900">Congestion</td>
+              <td class="p-4 text-slate-600">Compare morning, afternoon, and evening tests.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="mt-12 rounded-3xl bg-white p-8 shadow-sm ring-1 ring-slate-200">
+      <h2 class="text-[2.35rem] font-extrabold leading-[1.04] tracking-[-0.03em] text-slate-900">What to check in a Wi-Fi speed test</h2>
+      <div class="mt-6 overflow-hidden rounded-2xl border border-slate-200">
+        <table class="w-full border-collapse text-sm">
+          <thead class="bg-slate-50">
+            <tr><th class="p-4 text-left font-bold text-slate-700">Metric</th><th class="p-4 text-left font-bold text-slate-700">Why It Matters</th></tr>
+          </thead>
+          <tbody>
+            <tr class="border-t border-slate-200"><td class="p-4 font-medium text-slate-900">Download speed</td><td class="p-4 text-slate-600">Shows how fast pages, videos, and files can load.</td></tr>
+            <tr class="border-t border-slate-200 bg-slate-50"><td class="p-4 font-medium text-slate-900">Upload speed</td><td class="p-4 text-slate-600">Affects video calls, cloud backup, and sending files.</td></tr>
+            <tr class="border-t border-slate-200"><td class="p-4 font-medium text-slate-900">Ping</td><td class="p-4 text-slate-600">Shows delay in games, calls, and remote apps.</td></tr>
+            <tr class="border-t border-slate-200 bg-slate-50"><td class="p-4 font-medium text-slate-900">Jitter</td><td class="p-4 text-slate-600">Shows unstable delay that can create random stutter.</td></tr>
+            <tr class="border-t border-slate-200"><td class="p-4 font-medium text-slate-900">Packet loss</td><td class="p-4 text-slate-600">Shows dropped data that can break calls or games.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="field-note">
+      <h2>Check one spot against the router</h2>
+      <p>Keep the same phone, server and Wi-Fi band. For example, a reading of 120 Mbps beside the router and 60 Mbps at your desk suggests a location difference worth repeating. A single pair cannot identify the cause.</p>
+      <a href="./how-to-test-wifi-in-every-room.html">Compare Wi-Fi speeds in different rooms</a>
+    </section>
+
+    <section class="mt-12 rounded-3xl bg-slate-900 px-8 py-10 text-white">
+      <h2 class="text-3xl font-extrabold">Test Wi-Fi on your Android device</h2>
+      <p class="mt-4 max-w-3xl text-[0.98rem] leading-8 text-slate-300">
+        LizSpeedTest checks speed, ping, jitter, and packet loss so you can compare rooms and see whether slow Wi-Fi is really a coverage, congestion, or stability problem.
+      </p>
+      <div class="mt-6 flex flex-wrap gap-4">
+        <a href="https://play.google.com/store/apps/details?id=io.vicp.pomok.liz.speed&referrer=utm_source%3Dlizspeedtest%26utm_medium%3Dwebsite%26utm_campaign%3Dwifi_speed_test_geo%26utm_content%3Dpage_cta" target="_blank" rel="noopener noreferrer" class="play-badge"><img src="./image/google-play-en-us.png" alt="Download LizSpeedTest on Google Play" width="180" height="53"></a>
+        <a href="./how-to-test-wifi-in-every-room.html" class="inline-flex rounded-xl border border-white/15 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-white/5">Room-by-room guide</a>
+      </div>
+    </section>
+
+    <section class="mt-12 rounded-3xl bg-white p-8 shadow-sm ring-1 ring-slate-200">
+      <h2 class="text-[2.35rem] font-extrabold leading-[1.04] tracking-[-0.03em] text-slate-900">Related guides</h2>
+      <div class="mt-6 grid gap-4 md:grid-cols-3">
+        <a href="./how-to-fix-slow-wifi.html" class="rounded-2xl border border-slate-200 bg-slate-50 p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg"><h3 class="text-[1.2rem] font-extrabold tracking-[-0.03em] text-slate-900">How to fix slow Wi-Fi</h3><p class="mt-2 text-[0.98rem] leading-8 text-slate-600">Use the result pattern to choose the next fix.</p></a>
+        <a href="./how-to-test-wifi-in-every-room.html" class="rounded-2xl border border-slate-200 bg-slate-50 p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg"><h3 class="text-[1.2rem] font-extrabold tracking-[-0.03em] text-slate-900">Test Wi-Fi in every room</h3><p class="mt-2 text-[0.98rem] leading-8 text-slate-600">Use a more detailed home walkthrough.</p></a>
+        <a href="./what-is-packet-loss.html" class="rounded-2xl border border-slate-200 bg-slate-50 p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg"><h3 class="text-[1.2rem] font-extrabold tracking-[-0.03em] text-slate-900">What is packet loss?</h3><p class="mt-2 text-[0.98rem] leading-8 text-slate-600">Check whether the issue is dropped data.</p></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="speed-footer">
+    <nav aria-label="Product and legal">
+      <a href="./about.html">About LizSpeedTest</a>
+      <a href="./changelog.html">Changelog</a>
+      <a href="./privacy.html">Android app privacy</a>
+      <a href="./terms.html">Android app terms</a>
+      <a href="https://lizmediaapp.com/privacy/">Website privacy</a><!--language:start--> <a data-privacy-choices="" href="https://lizmediaapp.com/privacy/#choices">Privacy and cookie settings</a><!--language:end-->
+      <a href="https://lizmediaapp.com/terms/">Website terms</a>
+    </nav>
+  </footer>
+</body>
+</html>

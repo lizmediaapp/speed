@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // canonical-host-redirect
+      (function () {
+        var canonicalHost = 'speed.lizmediaapp.com';
+        var host = window.location.hostname.toLowerCase();
+        var path = window.location.pathname || '/';
+        var search = window.location.search || '';
+        var hash = window.location.hash || '';
+
+        var targetHost = host;
+        var shouldRedirect = false;
+
+        if (host === 'lizmediaapp.github.io') {
+          targetHost = canonicalHost;
+          path = path.replace(/^\/speed(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host === 'www.speed.lizmediaapp.com') {
+          targetHost = canonicalHost;
+          shouldRedirect = true;
+        } else if ((host === 'lizmediaapp.com' || host === 'www.lizmediaapp.com') && (path === '/speed' || path.indexOf('/speed/') === 0)) {
+          targetHost = canonicalHost;
+          path = path.replace(/^\/speed(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host === canonicalHost && (path === '/speed' || path.indexOf('/speed/') === 0)) {
+          path = path.replace(/^\/speed(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host !== canonicalHost) {
+          return;
+        }
+
+        if (path === '/index.html') {
+          path = '/';
+          shouldRedirect = true;
+        } else if (/\/index\.html$/.test(path)) {
+          path = path.replace(/\/index\.html$/, '/');
+          shouldRedirect = true;
+        }
+
+        if (host === canonicalHost && window.location.protocol !== 'https:') {
+          shouldRedirect = true;
+        }
+
+        var target = 'https://' + targetHost + path + search + hash;
+        if (shouldRedirect && target !== window.location.href) {
+          window.location.replace(target);
+        }
+      })();
+    </script>
+<meta name="robots" content="index,follow,max-image-preview:large" />
+  <title>What Is Good Jitter For Video Calls? LizSpeedTest Guide</title>
+  <meta
+    name="description"
+    content="Learn what good jitter looks like for video calls, why unstable latency causes robotic audio and frozen video, and how to improve call quality."
+  />
+  <meta property="og:title" content="What Is Good Jitter For Video Calls? LizSpeedTest Guide" />
+  <meta
+    property="og:description"
+    content="Use a test meeting to compare incoming audio jitter and voice gaps with an upload paused and running."
+  />
+  <meta property="og:url" content="https://speed.lizmediaapp.com/what-is-good-jitter-for-video-calls.html" />
+  <meta property="og:type" content="article" />
+  <link rel="canonical" href="https://speed.lizmediaapp.com/what-is-good-jitter-for-video-calls.html" />
+  <meta property="og:image" content="https://speed.lizmediaapp.com/image/lizspeed-logo.png" />
+  <meta name="twitter:image" content="https://speed.lizmediaapp.com/image/lizspeed-logo.png" />
+  <link rel="icon" type="image/x-icon" href="./image/icon.ico" />
+    <link rel="stylesheet" href="./assets/static-tailwind.css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "What is good jitter for video calls?",
+      "url": "https://speed.lizmediaapp.com/what-is-good-jitter-for-video-calls.html",
+      "image": "https://speed.lizmediaapp.com/image/lizspeed-logo.png",
+      "datePublished": "2026-01-01T00:00:00Z",
+      "dateModified": "2026-12-16",
+      "author": {"@type": "Organization", "name": "LizSpeedTest", "url": "https://speed.lizmediaapp.com"},
+      "publisher": {"@type": "Organization", "name": "Liz Media", "url": "https://lizmediaapp.com"}
+    }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://speed.lizmediaapp.com/"},
+        {"@type": "ListItem", "position": 2, "name": "What is good jitter for video calls?", "item": "https://speed.lizmediaapp.com/what-is-good-jitter-for-video-calls.html"}
+      ]
+    }
+  </script>
+    <style>body{font-family:'Plus Jakarta Sans',sans-serif;}</style><script src="./assets/back-to-top.js" defer></script>
+  <link rel="stylesheet" href="./assets/guides.css">
+<!--language:start--><link rel="alternate" hreflang="en" href="https://speed.lizmediaapp.com/what-is-good-jitter-for-video-calls.html" data-local-href="./what-is-good-jitter-for-video-calls.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://speed.lizmediaapp.com/zh/what-is-good-jitter-for-video-calls.html" data-local-href="./zh/what-is-good-jitter-for-video-calls.html">
+    <link rel="alternate" hreflang="x-default" href="https://speed.lizmediaapp.com/what-is-good-jitter-for-video-calls.html">
+    <link rel="stylesheet" href="./language.css?v=823800057d71">
+    <link rel="stylesheet" href="./privacy.css?v=fd98bb13594d">
+    <script data-site="speed" src="./language.js?v=abb76b13ddd5"></script>
+    <script defer data-site="speed" src="./privacy.js?v=d7477cb23523"></script>
+    <link rel="stylesheet" href="./fonts/jakarta.css"><!--language:end--></head>
+<body class="bg-slate-50 text-slate-800 font-sans">
+  <header class="speed-header">
+    <a class="brand" href="./"><img src="./image/lizspeed-logo.png" alt="" width="40" height="40">LizSpeedTest</a>
+    <nav aria-label="Main">
+      <a href="./">Home</a>
+      <a href="./guides.html">Guides</a>
+      <a href="./help.html">Help</a>
+      <a href="./about.html">About</a>
+    </nav>
+    <a class="store" href="https://play.google.com/store/apps/details?id=io.vicp.pomok.liz.speed"><img src="./image/google-play-en-us.png" alt="Download LizSpeedTest on Google Play" width="150" height="45"></a>
+  </header>
+
+  <main class="mx-auto max-w-5xl px-6 pt-40 pb-12"><!--language:start--><div class="language-row"><details class="language-picker" data-language-switch=""><summary aria-label="Change language, currently English"><span aria-hidden="true">EN</span></summary><div><a href="?lang=system" data-language="system" hidden="">System language</a><a href="./zh/what-is-good-jitter-for-video-calls.html?lang=zh-CN" hrefLang="zh-CN" lang="zh-CN" data-language="zh-CN">简体中文</a><a href="./what-is-good-jitter-for-video-calls.html?lang=en" hrefLang="en" lang="en" data-language="en">English</a></div></details></div><!--language:end-->
+    <div class="max-w-3xl">
+      <p class="text-[0.92rem] font-bold uppercase tracking-[0.22em] text-primary">Video Call Jitter</p>
+      <h1 class="mt-4 text-[2.85rem] font-extrabold leading-[1.02] tracking-[-0.035em] text-slate-900">What is good jitter for video calls?</h1>
+      <p class="mt-4 text-[1.05rem] leading-9 text-slate-600 sm:text-[1.08rem]">A useful comparison starts with a clear call. Use a short test meeting to check whether changing upload activity affects the audio the other person hears.</p>
+    </div>
+
+    <section class="field-note">
+      <h2>Listen from the other end</h2>
+      <p>Keep the same phone, Wi-Fi location, meeting service, microphone and remote participant. Use a test call outside a real meeting. Ask the listener to check incoming audio statistics if available. Change only a background backup.</p>
+      <table>
+        <caption>Example of how a backup can affect call audio</caption>
+        <thead><tr><th scope="col">Backup</th><th scope="col">Incoming audio jitter</th><th scope="col">What the listener hears</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Paused</th><td>6 ms</td><td>Clear sentence</td></tr>
+          <tr><th scope="row">Running</th><td>28 ms</td><td>Missing syllables</td></tr>
+          <tr><th scope="row">Paused again</th><td>7 ms</td><td>Clear sentence</td></tr>
+        </tbody>
+      </table>
+      <p>In this example the listener hears gaps only during the backup. Schedule the backup for later and repeat. If gaps persist, check loss and the microphone. If you hear gaps instead, inspect your own incoming audio. A speed test during the call adds traffic and can change the result.</p>
+      <p>Repeat with the same listener and sentence length. If the gap returns only while uploading, try the next call with backups paused. This comparison cannot identify a faulty router or prove that the meeting service lost data.</p>
+    </section>
+
+    <section class="mt-12 grid gap-6 md:grid-cols-2">
+      <article class="rounded-2xl border border-slate-200 bg-white p-7">
+        <h2 class="text-[1.7rem] font-extrabold leading-[1.08] tracking-[-0.04em] text-slate-900">Signs high jitter is affecting calls</h2>
+        <ul class="mt-4 list-disc space-y-2 pl-5 text-sm leading-7 text-slate-600">
+          <li>Audio sounds metallic or broken.</li>
+          <li>People talk over each other because timing feels off.</li>
+          <li>Video freezes even when the meeting reconnects quickly.</li>
+          <li>Call quality changes minute to minute instead of staying stable.</li>
+        </ul>
+      </article>
+      <article class="rounded-2xl border border-slate-200 bg-white p-7">
+        <h2 class="text-[1.7rem] font-extrabold leading-[1.08] tracking-[-0.04em] text-slate-900">How to improve jitter for calls</h2>
+        <ul class="mt-4 list-disc space-y-2 pl-5 text-sm leading-7 text-slate-600">
+          <li>Prefer Ethernet or stronger Wi-Fi coverage.</li>
+          <li>Stop cloud sync, backups, and large downloads during meetings.</li>
+          <li>Test near the router and compare with your usual work location.</li>
+          <li>Use repeated tests to see whether the issue is time-based congestion.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="mt-12 rounded-3xl bg-slate-900 px-8 py-10 text-white">
+      <h2 class="text-3xl font-extrabold">Check call stability before your next meeting</h2>
+      <p class="mt-4 max-w-3xl text-[0.98rem] leading-8 text-slate-300">
+        LizSpeedTest helps you measure jitter together with ping, upload speed, and packet loss so you can understand whether a meeting problem is caused by unstable latency or weak upstream quality.
+      </p>
+      <div class="mt-6 flex flex-wrap items-center gap-3">
+        <a href="https://play.google.com/store/apps/details?id=io.vicp.pomok.liz.speed" target="_blank" rel="noopener noreferrer" class="play-badge"><img src="./image/google-play-en-us.png" alt="Download LizSpeedTest on Google Play" width="180" height="53"></a>
+        <a href="./what-is-good-jitter.html" class="inline-flex rounded-xl border border-white/15 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-white/5">
+          Find your jitter baseline
+        </a>
+        <a href="./why-is-my-jitter-high.html" class="inline-flex rounded-xl border border-white/15 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-white/5">
+          Read why jitter gets high
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="speed-footer">
+    <nav aria-label="Product and legal">
+      <a href="./about.html">About LizSpeedTest</a>
+      <a href="./changelog.html">Changelog</a>
+      <a href="./privacy.html">Android app privacy</a>
+      <a href="./terms.html">Android app terms</a>
+      <a href="https://lizmediaapp.com/privacy/">Website privacy</a><!--language:start--> <a data-privacy-choices="" href="https://lizmediaapp.com/privacy/#choices">Privacy and cookie settings</a><!--language:end-->
+      <a href="https://lizmediaapp.com/terms/">Website terms</a>
+    </nav>
+  </footer>
+</body>
+</html>

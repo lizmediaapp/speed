@@ -1,0 +1,203 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+      // canonical-host-redirect
+      (function () {
+        var canonicalHost = 'speed.lizmediaapp.com';
+        var host = window.location.hostname.toLowerCase();
+        var path = window.location.pathname || '/';
+        var search = window.location.search || '';
+        var hash = window.location.hash || '';
+
+        var targetHost = host;
+        var shouldRedirect = false;
+
+        if (host === 'lizmediaapp.github.io') {
+          targetHost = canonicalHost;
+          path = path.replace(/^\/speed(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host === 'www.speed.lizmediaapp.com') {
+          targetHost = canonicalHost;
+          shouldRedirect = true;
+        } else if ((host === 'lizmediaapp.com' || host === 'www.lizmediaapp.com') && (path === '/speed' || path.indexOf('/speed/') === 0)) {
+          targetHost = canonicalHost;
+          path = path.replace(/^\/speed(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host === canonicalHost && (path === '/speed' || path.indexOf('/speed/') === 0)) {
+          path = path.replace(/^\/speed(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host !== canonicalHost) {
+          return;
+        }
+
+        if (path === '/index.html') {
+          path = '/';
+          shouldRedirect = true;
+        } else if (/\/index\.html$/.test(path)) {
+          path = path.replace(/\/index\.html$/, '/');
+          shouldRedirect = true;
+        }
+
+        if (host === canonicalHost && window.location.protocol !== 'https:') {
+          shouldRedirect = true;
+        }
+
+        var target = 'https://' + targetHost + path + search + hash;
+        if (shouldRedirect && target !== window.location.href) {
+          window.location.replace(target);
+        }
+      })();
+    </script>
+<meta name="robots" content="index,follow,max-image-preview:large">
+  <title>Wi-Fi 测速：检查各房间的网速、Ping 值、抖动和丢包率</title>
+  <meta name="description" content="了解如何在家中进行 Wi-Fi 测速，对比各房间的结果，并在更改路由器设置前检查下载和上传速度、Ping 值、抖动和丢包率。">
+  <meta property="og:title" content="Wi-Fi 测速：检查各房间的网速、Ping 值、抖动和丢包率">
+  <meta property="og:description" content="在出现问题的地方测试 Wi-Fi 速度，判断网速慢是否与覆盖、拥堵、延迟或丢包有关。">
+  <meta property="og:url" content="https://speed.lizmediaapp.com/zh/wifi-speed-test.html">
+  <meta property="og:type" content="article">
+  <link rel="canonical" href="https://speed.lizmediaapp.com/zh/wifi-speed-test.html">
+  <meta property="og:image" content="https://speed.lizmediaapp.com/image/lizspeed-logo.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:image" content="https://speed.lizmediaapp.com/image/lizspeed-logo.png">
+  <link rel="icon" type="image/x-icon" href="../image/icon.ico">
+    <link rel="stylesheet" href="../assets/static-tailwind.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Wi-Fi 测速：检查各房间的网速、Ping 值、抖动和丢包率","description":"了解如何在家中进行 Wi-Fi 测速，并通过网速、Ping 值、抖动和丢包率对比各个房间。","url":"https://speed.lizmediaapp.com/zh/wifi-speed-test.html","image":"https://speed.lizmediaapp.com/image/lizspeed-logo.png","datePublished":"2026-06-28T00:00:00Z","dateModified":"2026-07-16T00:00:00Z","author":{"@type":"Organization","name":"LizSpeedTest","url":"https://speed.lizmediaapp.com"},"publisher":{"@type":"Organization","name":"Liz Media","url":"https://lizmediaapp.com"},"inLanguage":"zh-CN"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"如何正确测试 Wi-Fi 速度？","acceptedAnswer":{"@type":"Answer","text":"先在路由器旁测试，再到出现问题的房间测试。除了 Mbps，还要对比下载和上传速度、Ping 值、抖动和丢包率。"}},{"@type":"Question","name":"为什么只有一个房间的 Wi-Fi 慢？","acceptedAnswer":{"@type":"Answer","text":"如果只有一个房间的 Wi-Fi 有问题，通常应先检查距离、墙壁、干扰、路由器摆放或覆盖不足等因素，宽带套餐本身未必有问题。"}},{"@type":"Question","name":"Wi-Fi 测速很快，实际体验也可能很差吗？","acceptedAnswer":{"@type":"Answer","text":"会。即使下载速度看起来正常，Ping 值高、抖动大或丢包都可能使 Wi-Fi 显得不稳定。"}}],"inLanguage":"zh-CN"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://speed.lizmediaapp.com/zh/"},{"@type":"ListItem","position":2,"name":"指南","item":"https://speed.lizmediaapp.com/zh/guides.html"},{"@type":"ListItem","position":3,"name":"Wi-Fi 测速","item":"https://speed.lizmediaapp.com/zh/wifi-speed-test.html"}]}</script>
+    <style>body{font-family:'Plus Jakarta Sans',sans-serif;}</style><script src="../assets/back-to-top.js" defer=""></script>
+  <link rel="stylesheet" href="../assets/guides.css">
+<!--language:start--><link rel="alternate" hreflang="en" href="https://speed.lizmediaapp.com/wifi-speed-test.html" data-local-href="../wifi-speed-test.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://speed.lizmediaapp.com/zh/wifi-speed-test.html" data-local-href="./wifi-speed-test.html">
+    <link rel="alternate" hreflang="x-default" href="https://speed.lizmediaapp.com/wifi-speed-test.html">
+    <link rel="stylesheet" href="../language.css?v=823800057d71">
+    <link rel="stylesheet" href="../privacy.css?v=fd98bb13594d">
+    <script data-site="speed" src="../language.js?v=abb76b13ddd5"></script>
+    <script defer data-site="speed" src="../privacy.js?v=d7477cb23523"></script>
+    <link rel="stylesheet" href="../fonts/jakarta.css"><!--language:end--></head>
+<body class="bg-slate-50 text-slate-800 font-sans">
+  <header class="speed-header">
+    <a class="brand" href="./"><img src="../image/lizspeed-logo.png" alt="" width="40" height="40">LizSpeedTest</a>
+    <nav aria-label="主导航">
+      <a href="./">首页</a>
+      <a href="./guides.html">指南</a>
+      <a href="./help.html">帮助</a>
+      <a href="./about.html">关于</a>
+    </nav>
+    <a class="store" href="https://play.google.com/store/apps/details?id=io.vicp.pomok.liz.speed"><img src="../image/google-play-zh-cn.png" alt="从 Google Play 下载 LizSpeedTest" width="150" height="45"></a>
+  </header>
+
+  <main class="mx-auto max-w-5xl px-6 pt-40 pb-12"><!--language:start--><div class="language-row"><details class="language-picker" data-language-switch=""><summary aria-label="选择语言，当前为简体中文"><span aria-hidden="true">简中</span></summary><div><a href="?lang=system" data-language="system" hidden="">跟随系统</a><a href="./wifi-speed-test.html?lang=zh-CN" hrefLang="zh-CN" lang="zh-CN" data-language="zh-CN">简体中文</a><a href="../wifi-speed-test.html?lang=en" hrefLang="en" lang="en" data-language="en">English</a></div></details></div><!--language:end-->
+    <div class="max-w-3xl">
+      <p class="text-[0.92rem] font-bold uppercase tracking-[0.22em] text-primary">Wi-Fi 测速</p>
+      <h1 class="mt-4 text-[2.85rem] font-extrabold leading-[1.02] tracking-[-0.035em] text-slate-900">Wi-Fi 测速：除了路由器旁，每个房间都要测</h1>
+      <p class="mt-4 text-[1.05rem] leading-9 text-slate-600 sm:text-[1.08rem]">
+        如果感觉 Wi-Fi 慢，请到实际出现问题的位置测试。建议对比路由器旁和各个房间的下载速度、上传速度、Ping 值、抖动和丢包率。
+      </p>
+    </div>
+
+    <section class="mt-10 rounded-3xl border border-orange-100 bg-[#fffaf5] p-8 shadow-sm">
+      <h2 class="text-[1.7rem] font-extrabold leading-[1.08] tracking-[-0.04em] text-slate-900">简要解答</h2>
+      <p class="mt-4 text-[1.02rem] leading-8 text-slate-700">
+        Wi-Fi 测速要弄清两个问题：宽带是不是在所有位置都慢？是否只有个别房间的 Wi-Fi 信号弱？只在路由器旁测速可能掩盖实际问题。测试家庭 Wi-Fi 时，请对比路由器旁和通话、游戏或视频播放体验差的房间里的网速、Ping 值、抖动和丢包率。
+      </p>
+    </section>
+
+    <section class="mt-12 rounded-3xl bg-white p-8 shadow-sm ring-1 ring-slate-200">
+      <h2 class="text-[2.35rem] font-extrabold leading-[1.04] tracking-[-0.03em] text-slate-900">Wi-Fi 排查：如何解读测试规律</h2>
+      <p class="mt-4 text-sm leading-7 text-slate-600">
+        相同的 Mbps 数值在不同位置可能有不同含义。结合多次测试的规律，判断问题是否与覆盖、拥堵、路由器负载或丢包有关。
+      </p>
+      <div class="mt-6 overflow-hidden rounded-2xl border border-slate-200">
+        <table class="w-full border-collapse text-sm">
+          <thead class="bg-slate-50">
+            <tr>
+              <th class="p-4 text-left font-bold text-slate-700">结果规律</th>
+              <th class="p-4 text-left font-bold text-slate-700">可能的含义</th>
+              <th class="p-4 text-left font-bold text-slate-700">下一步</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="border-t border-slate-200">
+              <td class="p-4 text-slate-600">路由器旁快，某个房间慢</td>
+              <td class="p-4 font-medium text-slate-900">覆盖或干扰</td>
+              <td class="p-4 text-slate-600">调整路由器位置、减少遮挡或扩大覆盖。</td>
+            </tr>
+            <tr class="border-t border-slate-200 bg-slate-50">
+              <td class="p-4 text-slate-600">所有房间都慢</td>
+              <td class="p-4 font-medium text-slate-900">套餐、调制解调器、路由器或网络服务商问题</td>
+              <td class="p-4 text-slate-600">重启设备，对比非高峰期的结果。</td>
+            </tr>
+            <tr class="border-t border-slate-200">
+              <td class="p-4 text-slate-600">网速正常，通话仍断续</td>
+              <td class="p-4 font-medium text-slate-900">抖动、上传或丢包</td>
+              <td class="p-4 text-slate-600">暂停上传，测试 Ping 值是否稳定。</td>
+            </tr>
+            <tr class="border-t border-slate-200 bg-slate-50">
+              <td class="p-4 text-slate-600">晚上测试结果明显更差</td>
+              <td class="p-4 font-medium text-slate-900">拥堵</td>
+              <td class="p-4 text-slate-600">对比早上、下午和晚上的测试结果。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="mt-12 rounded-3xl bg-white p-8 shadow-sm ring-1 ring-slate-200">
+      <h2 class="text-[2.35rem] font-extrabold leading-[1.04] tracking-[-0.03em] text-slate-900">Wi-Fi 测速要检查什么</h2>
+      <div class="mt-6 overflow-hidden rounded-2xl border border-slate-200">
+        <table class="w-full border-collapse text-sm">
+          <thead class="bg-slate-50">
+            <tr><th class="p-4 text-left font-bold text-slate-700">指标</th><th class="p-4 text-left font-bold text-slate-700">为什么重要</th></tr>
+          </thead>
+          <tbody>
+            <tr class="border-t border-slate-200"><td class="p-4 font-medium text-slate-900">下载速度</td><td class="p-4 text-slate-600">反映页面、视频和文件的加载速度。</td></tr>
+            <tr class="border-t border-slate-200 bg-slate-50"><td class="p-4 font-medium text-slate-900">上传速度</td><td class="p-4 text-slate-600">影响视频通话、云备份和文件发送。</td></tr>
+            <tr class="border-t border-slate-200"><td class="p-4 font-medium text-slate-900">Ping 值</td><td class="p-4 text-slate-600">反映游戏、通话和远程应用中的延迟。</td></tr>
+            <tr class="border-t border-slate-200 bg-slate-50"><td class="p-4 font-medium text-slate-900">抖动</td><td class="p-4 text-slate-600">反映可能造成随机卡顿的延迟波动。</td></tr>
+            <tr class="border-t border-slate-200"><td class="p-4 font-medium text-slate-900">丢包</td><td class="p-4 text-slate-600">反映可能使通话或游戏中断的数据丢失。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="field-note">
+      <h2>先对比路由器旁和一个使用位置</h2>
+      <p>使用同一部手机、同一台服务器和同一 Wi-Fi 频段。例如，路由器旁为 120 Mbps，书桌旁为 60 Mbps，值得复测位置带来的差异。单组数据无法确定原因。</p>
+      <a href="./how-to-test-wifi-in-every-room.html">对比不同房间的 Wi-Fi 速度</a>
+    </section>
+
+    <section class="mt-12 rounded-3xl bg-slate-900 px-8 py-10 text-white">
+      <h2 class="text-3xl font-extrabold">在 Android 设备上测试 Wi-Fi</h2>
+      <p class="mt-4 max-w-3xl text-[0.98rem] leading-8 text-slate-300">
+        LizSpeedTest 检查网速、Ping 值、抖动和丢包率，便于对比不同房间，判断 Wi-Fi 慢是否与覆盖、拥堵或稳定性有关。
+      </p>
+      <div class="mt-6 flex flex-wrap gap-4">
+        <a href="https://play.google.com/store/apps/details?id=io.vicp.pomok.liz.speed&amp;referrer=utm_source%3Dlizspeedtest%26utm_medium%3Dwebsite%26utm_campaign%3Dwifi_speed_test_geo%26utm_content%3Dpage_cta" target="_blank" rel="noopener noreferrer" class="play-badge"><img src="../image/google-play-zh-cn.png" alt="从 Google Play 下载 LizSpeedTest" width="180" height="53"></a>
+        <a href="./how-to-test-wifi-in-every-room.html" class="inline-flex rounded-xl border border-white/15 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-white/5">逐个房间测试指南</a>
+      </div>
+    </section>
+
+    <section class="mt-12 rounded-3xl bg-white p-8 shadow-sm ring-1 ring-slate-200">
+      <h2 class="text-[2.35rem] font-extrabold leading-[1.04] tracking-[-0.03em] text-slate-900">相关指南</h2>
+      <div class="mt-6 grid gap-4 md:grid-cols-3">
+        <a href="./how-to-fix-slow-wifi.html" class="rounded-2xl border border-slate-200 bg-slate-50 p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg"><h3 class="text-[1.2rem] font-extrabold tracking-[-0.03em] text-slate-900">如何解决 Wi-Fi 速度慢的问题</h3><p class="mt-2 text-[0.98rem] leading-8 text-slate-600">根据测试规律选择下一种解决办法。</p></a>
+        <a href="./how-to-test-wifi-in-every-room.html" class="rounded-2xl border border-slate-200 bg-slate-50 p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg"><h3 class="text-[1.2rem] font-extrabold tracking-[-0.03em] text-slate-900">在每个房间测试 Wi-Fi</h3><p class="mt-2 text-[0.98rem] leading-8 text-slate-600">按更详细的步骤走遍家中各处进行测试。</p></a>
+        <a href="./what-is-packet-loss.html" class="rounded-2xl border border-slate-200 bg-slate-50 p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg"><h3 class="text-[1.2rem] font-extrabold tracking-[-0.03em] text-slate-900">什么是丢包？</h3><p class="mt-2 text-[0.98rem] leading-8 text-slate-600">检查问题是否来自数据丢失。</p></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="speed-footer">
+    <nav aria-label="产品与法律信息">
+      <a href="./about.html">关于 LizSpeedTest</a>
+      <a href="./changelog.html">更新日志</a>
+      <a href="./privacy.html">Android 应用隐私政策</a>
+      <a href="./terms.html">Android 应用服务条款</a>
+      <a href="https://lizmediaapp.com/zh/privacy/">网站隐私政策</a><!--language:start--> <a data-privacy-choices="" href="https://lizmediaapp.com/zh/privacy/#choices">隐私与 Cookie 设置</a><!--language:end-->
+      <a href="https://lizmediaapp.com/zh/terms/">网站使用条款</a>
+    </nav>
+  </footer>
+
+
+</body></html>

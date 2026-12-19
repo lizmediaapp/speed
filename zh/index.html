@@ -1,0 +1,112 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+      // canonical-host-redirect
+      (function () {
+        var canonicalHost = 'speed.lizmediaapp.com';
+        var host = window.location.hostname.toLowerCase();
+        var path = window.location.pathname || '/';
+        var search = window.location.search || '';
+        var hash = window.location.hash || '';
+
+        var targetHost = host;
+        var shouldRedirect = false;
+
+        if (host === 'lizmediaapp.github.io') {
+          targetHost = canonicalHost;
+          path = path.replace(/^\/speed(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host === 'www.speed.lizmediaapp.com') {
+          targetHost = canonicalHost;
+          shouldRedirect = true;
+        } else if ((host === 'lizmediaapp.com' || host === 'www.lizmediaapp.com') && (path === '/speed' || path.indexOf('/speed/') === 0)) {
+          targetHost = canonicalHost;
+          path = path.replace(/^\/speed(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host === canonicalHost && (path === '/speed' || path.indexOf('/speed/') === 0)) {
+          path = path.replace(/^\/speed(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host !== canonicalHost) {
+          return;
+        }
+
+        if (path === '/index.html') {
+          path = '/';
+          shouldRedirect = true;
+        } else if (/\/index\.html$/.test(path)) {
+          path = path.replace(/\/index\.html$/, '/');
+          shouldRedirect = true;
+        }
+
+        if (host === canonicalHost && window.location.protocol !== 'https:') {
+          shouldRedirect = true;
+        }
+
+        var target = 'https://' + targetHost + path + search + hash;
+        if (shouldRedirect && target !== window.location.href) {
+          window.location.replace(target);
+        }
+      })();
+    </script>
+<title>LizSpeedTest 安卓测速 | 网速、延迟、抖动和丢包</title>
+    <meta name="description" content="LizSpeedTest 帮助 Android 用户测量下载速度、上传速度、Ping 值、抖动和丢包率，对比本地历史记录，排查网络质量问题。">
+    <meta name="keywords" content="internet speed test, wifi speed test, ping test, jitter test, packet loss test, android speed test, broadband speed checker, network diagnostic app">
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <meta name="theme-color" content="#f7911d">
+    <meta property="og:title" content="LizSpeedTest 安卓测速 | 网速、延迟、抖动和丢包">
+    <meta property="og:description" content="在 Android 上测试下载速度、上传速度、Ping 值、抖动和丢包率，对比结果，选择合适的排查方法。">
+    <meta property="og:url" content="https://speed.lizmediaapp.com/zh/">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://speed.lizmediaapp.com/image/lizspeed-logo.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="LizSpeedTest 安卓测速 | 网速、延迟、抖动和丢包">
+    <meta name="twitter:description" content="下载 Android 应用测量网速、延迟、抖动和丢包率，对比结果，查看网络状况。">
+    <meta name="twitter:image" content="https://speed.lizmediaapp.com/image/lizspeed-logo.png">
+    <link rel="canonical" href="https://speed.lizmediaapp.com/zh/">
+    <link rel="icon" type="image/x-icon" href="/image/icon.ico">
+    <link rel="shortcut icon" href="/image/icon.ico">
+    <link rel="apple-touch-icon" href="/image/icon.ico">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"LizSpeedTest","applicationCategory":"UtilitiesApplication","operatingSystem":"Android","url":"https://speed.lizmediaapp.com/zh/","downloadUrl":"https://play.google.com/store/apps/details?id=io.vicp.pomok.liz.speed","installUrl":"https://play.google.com/store/apps/details?id=io.vicp.pomok.liz.speed","sameAs":["https://play.google.com/store/apps/details?id=io.vicp.pomok.liz.speed","https://github.com/lizmediaapp/lizmediaapp.github.io"],"image":"https://speed.lizmediaapp.com/image/lizspeed-logo.png","description":"LizSpeedTest 是一款 Android 网络质量检测应用，可测量下载速度、上传速度、Ping 值、抖动和丢包率，提供本地历史记录和排查建议。"}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"LizSpeedTest 能测什么？","acceptedAnswer":{"@type":"Answer","text":"LizSpeedTest 可测量下载速度、上传速度、Ping 值、抖动和丢包率，方便对比带宽和连接质量。服务器、设备、Wi-Fi 状况、后台流量、VPN 和测试时段都可能影响结果。"}},{"@type":"Question","name":"现在可以下载 LizSpeedTest 吗？","acceptedAnswer":{"@type":"Answer","text":"Android 版 LizSpeedTest 可从 Google Play 下载。其他平台的下载链接，敬请期待。"}},{"@type":"Question","name":"LizSpeedTest 会保存测试历史吗？","acceptedAnswer":{"@type":"Answer","text":"会。启用历史记录后，LizSpeedTest 可将测试结果保存在设备本地，便于对比不同时段的网络表现。"}},{"@type":"Question","name":"LizSpeedTest 适合谁？","acceptedAnswer":{"@type":"Answer","text":"LizSpeedTest 适合想排查家庭 Wi-Fi、移动数据、游戏延迟或视频通话问题，以及长期跟踪网络表现的用户。"}}],"inLanguage":"zh-CN"}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Liz Media","url":"https://lizmediaapp.com","logo":"https://lizmediaapp.com/image/lizmedia-logo.png","description":"Liz Media 开发的 LizSpeedTest 是一款 Android 网络质量检测应用，用于测量速度、延迟、抖动、丢包率等连接指标。","sameAs":["https://play.google.com/store/apps/details?id=io.vicp.pomok.liz.speed","https://github.com/lizmediaapp"]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","url":"https://speed.lizmediaapp.com","name":"LizSpeedTest","description":"使用 LizSpeedTest 测试下载速度、上传速度、Ping 值、抖动和丢包率。","inLanguage":"zh-CN"}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"LizSpeedTest 基础指南","itemListElement":[{"@type":"ListItem","position":1,"url":"https://speed.lizmediaapp.com/zh/help.html"},{"@type":"ListItem","position":2,"url":"https://speed.lizmediaapp.com/zh/what-is-ping.html"},{"@type":"ListItem","position":3,"url":"https://speed.lizmediaapp.com/zh/what-is-jitter.html"},{"@type":"ListItem","position":4,"url":"https://speed.lizmediaapp.com/zh/jitter-vs-latency.html"},{"@type":"ListItem","position":5,"url":"https://speed.lizmediaapp.com/zh/what-is-packet-loss.html"},{"@type":"ListItem","position":6,"url":"https://speed.lizmediaapp.com/zh/why-is-my-ping-so-high.html"},{"@type":"ListItem","position":7,"url":"https://speed.lizmediaapp.com/zh/how-to-fix-slow-wifi.html"},{"@type":"ListItem","position":8,"url":"https://speed.lizmediaapp.com/zh/internet-speed-test-results.html"},{"@type":"ListItem","position":9,"url":"https://speed.lizmediaapp.com/zh/fast-internet-but-laggy.html"},{"@type":"ListItem","position":10,"url":"https://speed.lizmediaapp.com/zh/network-quality-score.html"}]}</script>
+    <script type="module" crossorigin="" src="/assets/index-CEWU6If0.js"></script>
+    <link rel="stylesheet" crossorigin="" href="/assets/index-CYgxlEHR.css">
+  <!--language:start--><link rel="alternate" hreflang="en" href="https://speed.lizmediaapp.com/" data-local-href="../">
+    <link rel="alternate" hreflang="zh-CN" href="https://speed.lizmediaapp.com/zh/" data-local-href="./">
+    <link rel="alternate" hreflang="x-default" href="https://speed.lizmediaapp.com/">
+    <link rel="stylesheet" href="../language.css?v=823800057d71">
+    <link rel="stylesheet" href="../privacy.css?v=fd98bb13594d">
+    <script data-site="speed" src="../language.js?v=abb76b13ddd5"></script>
+    <script defer data-site="speed" src="../privacy.js?v=d7477cb23523"></script>
+    <link rel="stylesheet" href="../fonts/jakarta.css"><!--language:end--></head>
+  <body>
+    <script src="/assets/back-to-top.js" defer=""></script>
+    <div id="root"></div>
+    <noscript>
+      <main class="mx-auto max-w-3xl p-6 font-display"><!--language:start--><div class="language-row"><details class="language-picker" data-language-switch=""><summary aria-label="选择语言，当前为简体中文"><span aria-hidden="true">简中</span></summary><div><a href="?lang=system" data-language="system" hidden="">跟随系统</a><a href="./?lang=zh-CN" hrefLang="zh-CN" lang="zh-CN" data-language="zh-CN">简体中文</a><a href="../?lang=en" hrefLang="en" lang="en" data-language="en">English</a></div></details></div><!--language:end-->
+        <h1 class="text-3xl font-bold">Android 版 LizSpeedTest</h1>
+        <p class="my-5">使用 Android 应用测量下载和上传速度、Ping 值、抖动和丢包率。你可以手动测速，也可以设置后台定时自动测速。下方指南介绍如何设置应用和对比测速结果。</p>
+        <nav class="flex flex-col gap-4 text-orange-900 underline" aria-label="LizSpeedTest">
+          <a class="w-fit max-w-full" href="https://play.google.com/store/apps/details?id=io.vicp.pomok.liz.speed">
+            <img src="../image/google-play-zh-cn.png" alt="从 Google Play 下载 LizSpeedTest" width="200" height="59">
+          </a>
+          <a href="./android-internet-speed-test-app.html">Android 测速设置</a>
+          <a href="./internet-speed-test-results.html">读懂测速结果</a>
+          <a href="./guides.html">指南</a>
+          <a href="./help.html">帮助中心</a>
+          <a href="./ping-vs-jitter-vs-packet-loss.html">延迟、抖动和丢包</a>
+          <a href="./how-to-test-wifi-in-every-room.html">对比不同房间的 Wi-Fi</a>
+          <a href="./about.html">关于 LizSpeedTest</a>
+          <a href="./privacy.html">Android 应用隐私政策</a>
+          <a href="./terms.html">Android 应用服务条款</a>
+          <a href="https://lizmediaapp.com/zh/privacy/">网站隐私政策</a><!--language:start--> <a data-privacy-choices="" href="https://lizmediaapp.com/zh/privacy/#choices">隐私与 Cookie 设置</a><!--language:end-->
+          <a href="https://lizmediaapp.com/zh/terms/">网站使用条款</a>
+        </nav>
+      </main>
+    </noscript>
+  
+
+</body></html>

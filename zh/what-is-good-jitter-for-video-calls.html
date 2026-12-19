@@ -1,0 +1,161 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+      // canonical-host-redirect
+      (function () {
+        var canonicalHost = 'speed.lizmediaapp.com';
+        var host = window.location.hostname.toLowerCase();
+        var path = window.location.pathname || '/';
+        var search = window.location.search || '';
+        var hash = window.location.hash || '';
+
+        var targetHost = host;
+        var shouldRedirect = false;
+
+        if (host === 'lizmediaapp.github.io') {
+          targetHost = canonicalHost;
+          path = path.replace(/^\/speed(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host === 'www.speed.lizmediaapp.com') {
+          targetHost = canonicalHost;
+          shouldRedirect = true;
+        } else if ((host === 'lizmediaapp.com' || host === 'www.lizmediaapp.com') && (path === '/speed' || path.indexOf('/speed/') === 0)) {
+          targetHost = canonicalHost;
+          path = path.replace(/^\/speed(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host === canonicalHost && (path === '/speed' || path.indexOf('/speed/') === 0)) {
+          path = path.replace(/^\/speed(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host !== canonicalHost) {
+          return;
+        }
+
+        if (path === '/index.html') {
+          path = '/';
+          shouldRedirect = true;
+        } else if (/\/index\.html$/.test(path)) {
+          path = path.replace(/\/index\.html$/, '/');
+          shouldRedirect = true;
+        }
+
+        if (host === canonicalHost && window.location.protocol !== 'https:') {
+          shouldRedirect = true;
+        }
+
+        var target = 'https://' + targetHost + path + search + hash;
+        if (shouldRedirect && target !== window.location.href) {
+          window.location.replace(target);
+        }
+      })();
+    </script>
+<meta name="robots" content="index,follow,max-image-preview:large">
+  <title>视频通话时抖动多大算正常？LizSpeedTest 指南</title>
+  <meta name="description" content="了解视频通话中如何判断抖动是否合适、延迟不稳为何会导致语音失真和画面冻结，以及如何改善通话质量。">
+  <meta property="og:title" content="视频通话时抖动多大算正常？LizSpeedTest 指南">
+  <meta property="og:description" content="通过测试会议，对比上传暂停和进行时的接收音频抖动及语音中断情况。">
+  <meta property="og:url" content="https://speed.lizmediaapp.com/zh/what-is-good-jitter-for-video-calls.html">
+  <meta property="og:type" content="article">
+  <link rel="canonical" href="https://speed.lizmediaapp.com/zh/what-is-good-jitter-for-video-calls.html">
+  <meta property="og:image" content="https://speed.lizmediaapp.com/image/lizspeed-logo.png">
+  <meta name="twitter:image" content="https://speed.lizmediaapp.com/image/lizspeed-logo.png">
+  <link rel="icon" type="image/x-icon" href="../image/icon.ico">
+    <link rel="stylesheet" href="../assets/static-tailwind.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"视频通话时抖动多大算正常？","url":"https://speed.lizmediaapp.com/zh/what-is-good-jitter-for-video-calls.html","image":"https://speed.lizmediaapp.com/image/lizspeed-logo.png","datePublished":"2026-01-01T00:00:00Z","dateModified":"2026-12-16","author":{"@type":"Organization","name":"LizSpeedTest","url":"https://speed.lizmediaapp.com"},"publisher":{"@type":"Organization","name":"Liz Media","url":"https://lizmediaapp.com"},"inLanguage":"zh-CN"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://speed.lizmediaapp.com/zh/"},{"@type":"ListItem","position":2,"name":"视频通话时抖动多大算正常？","item":"https://speed.lizmediaapp.com/zh/what-is-good-jitter-for-video-calls.html"}]}</script>
+    <style>body{font-family:'Plus Jakarta Sans',sans-serif;}</style><script src="../assets/back-to-top.js" defer=""></script>
+  <link rel="stylesheet" href="../assets/guides.css">
+<!--language:start--><link rel="alternate" hreflang="en" href="https://speed.lizmediaapp.com/what-is-good-jitter-for-video-calls.html" data-local-href="../what-is-good-jitter-for-video-calls.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://speed.lizmediaapp.com/zh/what-is-good-jitter-for-video-calls.html" data-local-href="./what-is-good-jitter-for-video-calls.html">
+    <link rel="alternate" hreflang="x-default" href="https://speed.lizmediaapp.com/what-is-good-jitter-for-video-calls.html">
+    <link rel="stylesheet" href="../language.css?v=823800057d71">
+    <link rel="stylesheet" href="../privacy.css?v=fd98bb13594d">
+    <script data-site="speed" src="../language.js?v=abb76b13ddd5"></script>
+    <script defer data-site="speed" src="../privacy.js?v=d7477cb23523"></script>
+    <link rel="stylesheet" href="../fonts/jakarta.css"><!--language:end--></head>
+<body class="bg-slate-50 text-slate-800 font-sans">
+  <header class="speed-header">
+    <a class="brand" href="./"><img src="../image/lizspeed-logo.png" alt="" width="40" height="40">LizSpeedTest</a>
+    <nav aria-label="主导航">
+      <a href="./">首页</a>
+      <a href="./guides.html">指南</a>
+      <a href="./help.html">帮助</a>
+      <a href="./about.html">关于</a>
+    </nav>
+    <a class="store" href="https://play.google.com/store/apps/details?id=io.vicp.pomok.liz.speed"><img src="../image/google-play-zh-cn.png" alt="从 Google Play 下载 LizSpeedTest" width="150" height="45"></a>
+  </header>
+
+  <main class="mx-auto max-w-5xl px-6 pt-40 pb-12"><!--language:start--><div class="language-row"><details class="language-picker" data-language-switch=""><summary aria-label="选择语言，当前为简体中文"><span aria-hidden="true">简中</span></summary><div><a href="?lang=system" data-language="system" hidden="">跟随系统</a><a href="./what-is-good-jitter-for-video-calls.html?lang=zh-CN" hrefLang="zh-CN" lang="zh-CN" data-language="zh-CN">简体中文</a><a href="../what-is-good-jitter-for-video-calls.html?lang=en" hrefLang="en" lang="en" data-language="en">English</a></div></details></div><!--language:end-->
+    <div class="max-w-3xl">
+      <p class="text-[0.92rem] font-bold uppercase tracking-[0.22em] text-primary">视频通话中的抖动</p>
+      <h1 class="mt-4 text-[2.85rem] font-extrabold leading-[1.02] tracking-[-0.035em] text-slate-900">视频通话时抖动多大算正常？</h1>
+      <p class="mt-4 text-[1.05rem] leading-9 text-slate-600 sm:text-[1.08rem]">先以一次清晰的通话为基准。通过短暂的测试会议，检查改变上传状态是否影响对方听到的声音。</p>
+    </div>
+
+    <section class="field-note">
+      <h2>从接听方检查音质</h2>
+      <p>保持手机、Wi-Fi 位置、会议服务、麦克风和远端参与者不变。在正式会议之外进行测试通话。如果可以，请对方查看接收音频统计。只改变一项后台备份任务的状态。</p>
+      <table>
+        <caption>后台备份对通话音质的影响示例</caption>
+        <thead><tr><th scope="col">备份</th><th scope="col">接收音频抖动</th><th scope="col">对方听到的声音</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">已暂停</th><td>6 ms</td><td>整句清晰</td></tr>
+          <tr><th scope="row">进行中</th><td>28 ms</td><td>部分音节缺失</td></tr>
+          <tr><th scope="row">再次暂停</th><td>7 ms</td><td>整句清晰</td></tr>
+        </tbody>
+      </table>
+      <p>本例中，对方只在备份期间听到语音中断。把备份安排到稍后再复测。如果仍然断续，检查丢包和麦克风。如果是你听到断续，请检查自己接收的音频。通话过程中测速会增加流量，可能改变结果。</p>
+      <p>请同一位听众配合，用相同长度的句子复测。如果只在上传时出现中断，下次通话时可以暂停备份。这组对照无法定位路由器故障，也不能证明会议服务丢失了数据。</p>
+    </section>
+
+    <section class="mt-12 grid gap-6 md:grid-cols-2">
+      <article class="rounded-2xl border border-slate-200 bg-white p-7">
+        <h2 class="text-[1.7rem] font-extrabold leading-[1.08] tracking-[-0.04em] text-slate-900">抖动过大影响通话的迹象</h2>
+        <ul class="mt-4 list-disc space-y-2 pl-5 text-sm leading-7 text-slate-600">
+          <li>声音带有金属感或断断续续。</li>
+          <li>因为时延不对，双方经常同时开口。</li>
+          <li>即使会议很快重新连接，视频画面仍会冻结。</li>
+          <li>通话质量随时变化，难以保持稳定。</li>
+        </ul>
+      </article>
+      <article class="rounded-2xl border border-slate-200 bg-white p-7">
+        <h2 class="text-[1.7rem] font-extrabold leading-[1.08] tracking-[-0.04em] text-slate-900">如何减小通话中的抖动</h2>
+        <ul class="mt-4 list-disc space-y-2 pl-5 text-sm leading-7 text-slate-600">
+          <li>优先使用有线网络或信号更强的 Wi-Fi。</li>
+          <li>开会时停止云同步、备份和大型下载。</li>
+          <li>在路由器旁测试，与平时办公的位置对比。</li>
+          <li>多次测试，判断问题是否来自特定时段的拥堵。</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="mt-12 rounded-3xl bg-slate-900 px-8 py-10 text-white">
+      <h2 class="text-3xl font-extrabold">下次开会前检查通话稳定性</h2>
+      <p class="mt-4 max-w-3xl text-[0.98rem] leading-8 text-slate-300">
+        LizSpeedTest 帮你同时测量抖动、Ping 值、上传速度和丢包率，判断会议问题是否与延迟不稳或上行网络质量差有关。
+      </p>
+      <div class="mt-6 flex flex-wrap items-center gap-3">
+        <a href="https://play.google.com/store/apps/details?id=io.vicp.pomok.liz.speed" target="_blank" rel="noopener noreferrer" class="play-badge"><img src="../image/google-play-zh-cn.png" alt="从 Google Play 下载 LizSpeedTest" width="180" height="53"></a>
+        <a href="./what-is-good-jitter.html" class="inline-flex rounded-xl border border-white/15 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-white/5">
+          确定自己的抖动基准
+        </a>
+        <a href="./why-is-my-jitter-high.html" class="inline-flex rounded-xl border border-white/15 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-white/5">
+          了解抖动增大的原因
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="speed-footer">
+    <nav aria-label="产品与法律信息">
+      <a href="./about.html">关于 LizSpeedTest</a>
+      <a href="./changelog.html">更新日志</a>
+      <a href="./privacy.html">Android 应用隐私政策</a>
+      <a href="./terms.html">Android 应用服务条款</a>
+      <a href="https://lizmediaapp.com/zh/privacy/">网站隐私政策</a><!--language:start--> <a data-privacy-choices="" href="https://lizmediaapp.com/zh/privacy/#choices">隐私与 Cookie 设置</a><!--language:end-->
+      <a href="https://lizmediaapp.com/zh/terms/">网站使用条款</a>
+    </nav>
+  </footer>
+
+
+</body></html>

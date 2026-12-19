@@ -1,0 +1,272 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+      // canonical-host-redirect
+      (function () {
+        var canonicalHost = 'speed.lizmediaapp.com';
+        var host = window.location.hostname.toLowerCase();
+        var path = window.location.pathname || '/';
+        var search = window.location.search || '';
+        var hash = window.location.hash || '';
+
+        var targetHost = host;
+        var shouldRedirect = false;
+
+        if (host === 'lizmediaapp.github.io') {
+          targetHost = canonicalHost;
+          path = path.replace(/^\/speed(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host === 'www.speed.lizmediaapp.com') {
+          targetHost = canonicalHost;
+          shouldRedirect = true;
+        } else if ((host === 'lizmediaapp.com' || host === 'www.lizmediaapp.com') && (path === '/speed' || path.indexOf('/speed/') === 0)) {
+          targetHost = canonicalHost;
+          path = path.replace(/^\/speed(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host === canonicalHost && (path === '/speed' || path.indexOf('/speed/') === 0)) {
+          path = path.replace(/^\/speed(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host !== canonicalHost) {
+          return;
+        }
+
+        if (path === '/index.html') {
+          path = '/';
+          shouldRedirect = true;
+        } else if (/\/index\.html$/.test(path)) {
+          path = path.replace(/\/index\.html$/, '/');
+          shouldRedirect = true;
+        }
+
+        if (host === canonicalHost && window.location.protocol !== 'https:') {
+          shouldRedirect = true;
+        }
+
+        var target = 'https://' + targetHost + path + search + hash;
+        if (shouldRedirect && target !== window.location.href) {
+          window.location.replace(target);
+        }
+      })();
+    </script>
+<meta name="robots" content="index,follow,max-image-preview:large">
+  <title>什么是 Ping 值？LizSpeedTest 指南</title>
+  <meta name="description" content="了解网络测速中 Ping 值的含义、如何判断延迟是否合适，以及如何改善游戏、通话和日常浏览时的 Ping 值。">
+  <meta property="og:title" content="什么是 Ping 值？LizSpeedTest 指南">
+  <meta property="og:description" content="了解 Ping 值、延迟及其对游戏、流媒体、视频通话和日常网络响应速度的影响。">
+  <meta property="og:url" content="https://speed.lizmediaapp.com/zh/what-is-ping.html">
+  <meta property="og:type" content="article">
+  <link rel="canonical" href="https://speed.lizmediaapp.com/zh/what-is-ping.html">
+  <meta property="og:image" content="https://speed.lizmediaapp.com/image/lizspeed-logo.png">
+  <meta name="twitter:image" content="https://speed.lizmediaapp.com/image/lizspeed-logo.png">
+  <link rel="icon" type="image/x-icon" href="../image/icon.ico">
+    <link rel="stylesheet" href="../assets/static-tailwind.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"什么是 Ping 值？","url":"https://speed.lizmediaapp.com/zh/what-is-ping.html","image":"https://speed.lizmediaapp.com/image/lizspeed-logo.png","datePublished":"2026-01-01T00:00:00Z","dateModified":"2026-12-16","author":{"@type":"Organization","name":"LizSpeedTest","url":"https://speed.lizmediaapp.com"},"publisher":{"@type":"Organization","name":"Liz Media","url":"https://lizmediaapp.com"},"inLanguage":"zh-CN"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://speed.lizmediaapp.com/zh/"},{"@type":"ListItem","position":2,"name":"什么是 Ping 值？","item":"https://speed.lizmediaapp.com/zh/what-is-ping.html"}]}</script>
+    <style>body{font-family:'Plus Jakarta Sans',sans-serif;}</style><script src="../assets/back-to-top.js" defer=""></script>
+  <link rel="stylesheet" href="../assets/guides.css">
+<!--language:start--><link rel="alternate" hreflang="en" href="https://speed.lizmediaapp.com/what-is-ping.html" data-local-href="../what-is-ping.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://speed.lizmediaapp.com/zh/what-is-ping.html" data-local-href="./what-is-ping.html">
+    <link rel="alternate" hreflang="x-default" href="https://speed.lizmediaapp.com/what-is-ping.html">
+    <link rel="stylesheet" href="../language.css?v=823800057d71">
+    <link rel="stylesheet" href="../privacy.css?v=fd98bb13594d">
+    <script data-site="speed" src="../language.js?v=abb76b13ddd5"></script>
+    <script defer data-site="speed" src="../privacy.js?v=d7477cb23523"></script>
+    <link rel="stylesheet" href="../fonts/jakarta.css"><!--language:end--></head>
+<body class="bg-slate-50 text-slate-800 font-sans">
+  <header class="speed-header">
+    <a class="brand" href="./"><img src="../image/lizspeed-logo.png" alt="" width="40" height="40">LizSpeedTest</a>
+    <nav aria-label="主导航">
+      <a href="./">首页</a>
+      <a href="./guides.html">指南</a>
+      <a href="./help.html">帮助</a>
+      <a href="./about.html">关于</a>
+    </nav>
+    <a class="store" href="https://play.google.com/store/apps/details?id=io.vicp.pomok.liz.speed"><img src="../image/google-play-zh-cn.png" alt="从 Google Play 下载 LizSpeedTest" width="150" height="45"></a>
+  </header>
+
+  <main class="mx-auto max-w-5xl px-6 pt-40 pb-12"><!--language:start--><div class="language-row"><details class="language-picker" data-language-switch=""><summary aria-label="选择语言，当前为简体中文"><span aria-hidden="true">简中</span></summary><div><a href="?lang=system" data-language="system" hidden="">跟随系统</a><a href="./what-is-ping.html?lang=zh-CN" hrefLang="zh-CN" lang="zh-CN" data-language="zh-CN">简体中文</a><a href="../what-is-ping.html?lang=en" hrefLang="en" lang="en" data-language="en">English</a></div></details></div><!--language:end-->
+    <div class="max-w-3xl">
+      <p class="text-[0.92rem] font-bold uppercase tracking-[0.22em] text-primary">Ping 指南</p>
+      <h1 class="mt-4 text-[2.85rem] font-extrabold leading-[1.02] tracking-[-0.035em] text-slate-900">测速中的 Ping 值是什么？</h1>
+      <p class="mt-4 text-[1.05rem] leading-9 text-slate-600 sm:text-[1.08rem]">
+        Ping 值是衡量延迟的一项指标，表示设备向服务器发送请求并收到回复需要多久。Ping 值越低，连接响应通常越快。
+      </p>
+    </div>
+
+    <section class="mt-10 rounded-3xl border border-orange-100 bg-[#fffaf5] p-8 shadow-sm">
+      <h2 class="text-[1.7rem] font-extrabold leading-[1.08] tracking-[-0.04em] text-slate-900">简要解答</h2>
+      <p class="mt-4 text-[1.02rem] leading-8 text-slate-700">
+        测速中的 Ping 值表示等待响应需要多久，通常以毫秒为单位。Ping 值低有利于游戏、通话、远程办公和交互式应用及时响应。Ping 值高时，即使下载速度快，也会感觉操作迟缓。
+      </p>
+    </section>
+
+    <section class="mt-10 grid gap-6 md:grid-cols-3">
+      <div class="rounded-2xl border border-slate-200 bg-white p-6">
+        <h2 class="text-lg font-bold text-slate-900">Ping 值低</h2>
+        <p class="mt-3 text-[0.98rem] leading-8 text-slate-600">网络游戏、视频通话、远程桌面和交互式应用的体验通常更好。</p>
+      </div>
+      <div class="rounded-2xl border border-slate-200 bg-white p-6">
+        <h2 class="text-lg font-bold text-slate-900">Ping 值高</h2>
+        <p class="mt-3 text-[0.98rem] leading-8 text-slate-600">即使下载和上传速度都很快，也可能感觉操作有延迟。</p>
+      </div>
+      <div class="rounded-2xl border border-slate-200 bg-white p-6">
+        <h2 class="text-lg font-bold text-slate-900">影响哪些场景</h2>
+        <p class="mt-3 text-[0.98rem] leading-8 text-slate-600">游戏卡顿、通话延迟、页面响应慢、云应用迟缓和直播操作不稳定。</p>
+      </div>
+    </section>
+
+    <section class="field-note">
+      <h2>这台服务器的 Ping 值多少合适？</h2>
+      <p>保持设备和测试方法一致。先选择平时使用区域内的服务器，重复测试，然后只更改目标服务器。</p>
+      <table>
+        <caption>不同服务器的往返时间示例</caption>
+        <thead><tr><th scope="col">服务器</th><th scope="col">往返时间（ms）</th><th scope="col">结论</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">附近的 A</th><td>21, 23, 22</td><td>耗时短且稳定</td></tr>
+          <tr><th scope="row">远处的 B</th><td>86, 88, 87</td><td>耗时更长，仍然稳定</td></tr>
+          <tr><th scope="row">再次选择附近的 A</th><td>23, 22, 21</td><td>与首次测试相近</td></tr>
+        </tbody>
+      </table>
+      <p>差异随目标服务器而变化。附近服务器的测试结果无法预测到远处游戏服务器的延迟。参见 <a href="https://www.rfc-editor.org/rfc/rfc2681.html">RFC 2681 对往返延迟的说明</a>。</p>
+    </section>
+
+    <section class="mt-12 rounded-3xl bg-white p-8 shadow-sm ring-1 ring-slate-200">
+      <h2 class="text-[2.35rem] font-extrabold leading-[1.04] tracking-[-0.03em] text-slate-900">Ping 排查：根据症状选择下一项指标</h2>
+      <p class="mt-4 text-sm leading-7 text-slate-600">
+        Ping 值只反映部分网络体验。当连接体验不佳时，用下表判断应重点检查 Ping 值、抖动、丢包率还是 Wi-Fi 环境。
+      </p>
+      <div class="mt-6 overflow-hidden rounded-2xl border border-slate-200">
+        <table class="w-full border-collapse text-sm">
+          <thead class="bg-slate-50">
+            <tr>
+              <th class="p-4 text-left font-bold text-slate-700">症状</th>
+              <th class="p-4 text-left font-bold text-slate-700">最可能相关的指标</th>
+              <th class="p-4 text-left font-bold text-slate-700">下一步</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="border-t border-slate-200">
+              <td class="p-4 text-slate-600">所有操作都有延迟</td>
+              <td class="p-4 font-medium text-slate-900">Ping 值高</td>
+              <td class="p-4 text-slate-600">对比不同服务器区域、高峰时段和路由器旁的结果。</td>
+            </tr>
+            <tr class="border-t border-slate-200 bg-slate-50">
+              <td class="p-4 text-slate-600">延迟随机突增</td>
+              <td class="p-4 font-medium text-slate-900">抖动</td>
+              <td class="p-4 text-slate-600">通过多次测试检查 Ping 值是否稳定。</td>
+            </tr>
+            <tr class="border-t border-slate-200">
+              <td class="p-4 text-slate-600">游戏角色回弹或通话漏字</td>
+              <td class="p-4 font-medium text-slate-900">丢包</td>
+              <td class="p-4 text-slate-600">检查是否丢包，尤其是使用 Wi-Fi 时。</td>
+            </tr>
+            <tr class="border-t border-slate-200 bg-slate-50">
+              <td class="p-4 text-slate-600">只有一个房间的 Ping 值高</td>
+              <td class="p-4 font-medium text-slate-900">Wi-Fi 覆盖</td>
+              <td class="p-4 text-slate-600">对比路由器旁和有问题的房间的测试结果。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="field-note">
+      <h2>看懂一次往返</h2>
+      <p>假设手机在 0 ms 发出请求，在 36 ms 收到回复，往返就用了 36 ms。去程与回程的路径可能不同，不能直接认为各用了 18 ms。更换服务器也会改变测量目标。</p>
+      <a href="./why-is-my-ping-so-high.html">排查 Ping 值变化</a>
+    </section>
+
+    <section class="mt-12 rounded-3xl bg-white p-8 shadow-sm ring-1 ring-slate-200">
+      <h2 class="text-[2.35rem] font-extrabold leading-[1.04] tracking-[-0.03em] text-slate-900">为什么不同测试的 Ping 值有时好、有时差</h2>
+      <p class="mt-4 text-sm leading-7 text-slate-600">
+        Ping 值很容易受到测试当时环境的影响。其他设备开始播放视频、你离路由器更远、移动基站更繁忙，或当前到所选服务器的路由变差，都可能改变结果。
+      </p>
+      <p class="mt-4 text-sm leading-7 text-slate-600">
+        因此，单次测试往往不足以排查问题。如果某次结果异常高，先在路由器旁复测，再到出现问题的房间复测，然后换一台服务器对比。多次测试的规律比单个数字更有用。
+      </p>
+    </section>
+
+    <section class="mt-12 grid gap-6 md:grid-cols-2">
+      <article class="rounded-2xl border border-slate-200 bg-white p-7">
+        <h2 class="text-[1.7rem] font-extrabold leading-[1.08] tracking-[-0.04em] text-slate-900">Ping 值理想时，实际体验如何</h2>
+        <p class="mt-4 text-sm leading-7 text-slate-600">
+          Ping 值理想时，游戏通常响应及时、网页交互迅速、语音对话自然，远程应用的延迟感更小。虽然无法保证体验完美，但交互操作更容易保持流畅。
+        </p>
+      </article>
+      <article class="rounded-2xl border border-slate-200 bg-white p-7">
+        <h2 class="text-[1.7rem] font-extrabold leading-[1.08] tracking-[-0.04em] text-slate-900">除了 Ping 值还有其他问题时</h2>
+        <p class="mt-4 text-sm leading-7 text-slate-600">
+          即使平均 Ping 值不错，连接也可能体验不佳。如果通话断续或游戏时快时慢，请对比抖动和丢包率。这些指标常能解释单个延迟数字反映不出的网络波动。
+        </p>
+      </article>
+    </section>
+
+    <section class="mt-12 rounded-3xl bg-white p-8 shadow-sm ring-1 ring-slate-200">
+      <h2 class="text-[2.35rem] font-extrabold leading-[1.04] tracking-[-0.03em] text-slate-900">Ping 常见问题</h2>
+      <div class="mt-6 grid gap-4">
+        <details class="rounded-2xl border border-slate-200 p-5">
+          <summary class="cursor-pointer font-bold text-slate-900">Ping 值总是越低越好吗？</summary>
+          <p class="mt-3 text-[0.98rem] leading-8 text-slate-600">对交互任务通常是这样，但稳定性也很重要。Ping 值略高但稳定的连接，体验可能好于平均 Ping 值低却抖动很大的连接。</p>
+        </details>
+        <details class="rounded-2xl border border-slate-200 p-5">
+          <summary class="cursor-pointer font-bold text-slate-900">网速很快，Ping 值也可能高吗？</summary>
+          <p class="mt-3 text-[0.98rem] leading-8 text-slate-600">是的。下载快并不意味着延迟一定低。拥堵、路由、Wi-Fi 信号弱或后台流量仍可能造成延迟。</p>
+        </details>
+        <details class="rounded-2xl border border-slate-200 p-5">
+          <summary class="cursor-pointer font-bold text-slate-900">需要多测几次 Ping 值吗？</summary>
+          <p class="mt-3 text-[0.98rem] leading-8 text-slate-600">需要。在不同位置和时段复测，可以区分偶发的延迟突增和反复出现的问题。</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="mt-12 rounded-3xl bg-slate-900 px-8 py-10 text-white">
+      <h2 class="text-3xl font-extrabold">用 LizSpeedTest 检查 Ping 值</h2>
+      <p class="mt-4 max-w-3xl text-[0.98rem] leading-8 text-slate-300">
+        LizSpeedTest 帮你同时测量 Ping 值、下载速度、上传速度、抖动和丢包率，判断问题与带宽、延迟还是连接稳定性有关。
+      </p>
+      <div class="mt-6 flex flex-wrap items-center gap-3">
+        <a href="https://play.google.com/store/apps/details?id=io.vicp.pomok.liz.speed&amp;referrer=utm_source%3Dlizspeedtest%26utm_medium%3Dwebsite%26utm_campaign%3Dwhat_is_ping_geo%26utm_content%3Dpage_cta" target="_blank" rel="noopener noreferrer" class="play-badge"><img src="../image/google-play-zh-cn.png" alt="从 Google Play 下载 LizSpeedTest" width="180" height="53"></a>
+        <a href="./why-is-my-ping-so-high.html" class="inline-flex rounded-xl border border-white/15 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-white/5">
+          为什么我的 Ping 值这么高？
+        </a>
+        <a href="./how-to-reduce-ping-for-gaming.html" class="inline-flex rounded-xl border border-white/15 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-white/5">
+          降低游戏 Ping 值
+        </a>
+      </div>
+    </section>
+
+    <section class="mt-12 rounded-3xl bg-white p-8 shadow-sm ring-1 ring-slate-200">
+      <h2 class="text-[2.35rem] font-extrabold leading-[1.04] tracking-[-0.03em] text-slate-900">相关指南</h2>
+      <div class="mt-6 grid gap-4 md:grid-cols-3">
+        <a href="./why-is-my-ping-so-high.html" class="rounded-2xl border border-slate-200 bg-slate-50 p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
+          <h3 class="text-[1.2rem] font-extrabold tracking-[-0.03em] text-slate-900">为什么我的 Ping 值这么高？</h3>
+          <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">排查延迟突然升高的常见原因。</p>
+        </a>
+        <a href="./how-to-reduce-ping-for-gaming.html" class="rounded-2xl border border-slate-200 bg-slate-50 p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
+          <h3 class="text-[1.2rem] font-extrabold tracking-[-0.03em] text-slate-900">如何降低游戏 Ping 值</h3>
+          <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">按实用的游戏排查清单改善响应速度。</p>
+        </a>
+        <a href="./jitter-vs-ping.html" class="rounded-2xl border border-slate-200 bg-slate-50 p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
+          <h3 class="text-[1.2rem] font-extrabold tracking-[-0.03em] text-slate-900">抖动与 Ping 值的区别</h3>
+          <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">并排对比延迟和连接不稳定程度。</p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="speed-footer">
+    <nav aria-label="产品与法律信息">
+      <a href="./about.html">关于 LizSpeedTest</a>
+      <a href="./changelog.html">更新日志</a>
+      <a href="./privacy.html">Android 应用隐私政策</a>
+      <a href="./terms.html">Android 应用服务条款</a>
+      <a href="https://lizmediaapp.com/zh/privacy/">网站隐私政策</a><!--language:start--> <a data-privacy-choices="" href="https://lizmediaapp.com/zh/privacy/#choices">隐私与 Cookie 设置</a><!--language:end-->
+      <a href="https://lizmediaapp.com/zh/terms/">网站使用条款</a>
+    </nav>
+  </footer>
+
+
+
+
+</body></html>
