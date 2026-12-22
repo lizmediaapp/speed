@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    (function () {
+      var canonicalHost = 'speed.lizmediaapp.com';
+      var host = window.location.hostname.toLowerCase();
+      var path = window.location.pathname || '/';
+      var search = window.location.search || '';
+      var hash = window.location.hash || '';
+      var targetHost = host;
+      var shouldRedirect = false;
+      if (host === 'lizmediaapp.github.io') { targetHost = canonicalHost; path = path.replace(/^\/speed(?=\/|$)/, '') || '/'; shouldRedirect = true; }
+      else if (host === 'www.speed.lizmediaapp.com') { targetHost = canonicalHost; shouldRedirect = true; }
+      else if ((host === 'lizmediaapp.com' || host === 'www.lizmediaapp.com') && (path === '/speed' || path.indexOf('/speed/') === 0)) { targetHost = canonicalHost; path = path.replace(/^\/speed(?=\/|$)/, '') || '/'; shouldRedirect = true; }
+      else if (host === canonicalHost && (path === '/speed' || path.indexOf('/speed/') === 0)) { path = path.replace(/^\/speed(?=\/|$)/, '') || '/'; shouldRedirect = true; }
+      else if (host !== canonicalHost) return;
+      if (path === '/index.html') { path = '/'; shouldRedirect = true; }
+      else if (/\/index\.html$/.test(path)) { path = path.replace(/\/index\.html$/, '/'); shouldRedirect = true; }
+      if (host === canonicalHost && window.location.protocol !== 'https:') shouldRedirect = true;
+      var target = 'https://' + targetHost + path + search + hash;
+      if (shouldRedirect && target !== window.location.href) window.location.replace(target);
+    })();
+  </script>
+  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <title>How to Read Internet Speed Test Results - LizSpeedTest</title>
+  <meta name="description" content="Learn how to read download speed, upload speed, ping, jitter, and packet loss in an internet speed test, including what to compare and when to test again." />
+  <link rel="canonical" href="https://speed.lizmediaapp.com/internet-speed-test-results.html" />
+  <link rel="icon" type="image/x-icon" href="./image/icon.ico" />
+  <meta property="og:title" content="How to Read Internet Speed Test Results" />
+  <meta property="og:description" content="Understand Mbps, milliseconds, jitter, and packet loss so you can compare repeated results and choose the next troubleshooting step." />
+  <meta property="og:url" content="https://speed.lizmediaapp.com/internet-speed-test-results.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:image" content="https://speed.lizmediaapp.com/image/lizspeed-logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="How to Read Internet Speed Test Results" />
+  <meta name="twitter:description" content="A practical guide to download speed, upload speed, ping, jitter, and packet loss." />
+  <meta name="twitter:image" content="https://speed.lizmediaapp.com/image/lizspeed-logo.png" />
+  <link rel="stylesheet" href="./assets/static-tailwind.css" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {"@type":"Article","headline":"How to Read Internet Speed Test Results","description":"Learn how to interpret download speed, upload speed, ping, jitter, and packet loss.","url":"https://speed.lizmediaapp.com/internet-speed-test-results.html","datePublished":"2026-11-01","dateModified":"2026-11-01","author":{"@type":"Organization","name":"Liz Media","url":"https://lizmediaapp.com"},"publisher":{"@type":"Organization","name":"Liz Media","url":"https://lizmediaapp.com"}},
+        {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://speed.lizmediaapp.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://speed.lizmediaapp.com/guides.html"},{"@type":"ListItem","position":3,"name":"Internet Speed Test Results","item":"https://speed.lizmediaapp.com/internet-speed-test-results.html"}]},
+        {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What should I look at first in a speed test?","acceptedAnswer":{"@type":"Answer","text":"Start with the metric that matches the problem. Use download and upload speed for bandwidth, ping for delay, jitter for inconsistent delay, and packet loss for data that does not arrive."}},{"@type":"Question","name":"Why should I run more than one test?","acceptedAnswer":{"@type":"Answer","text":"A single result can be affected by the server, device, Wi-Fi signal, background traffic, VPN, and time of day. Repeated tests make patterns easier to see."}},{"@type":"Question","name":"Can a fast speed test still feel bad?","acceptedAnswer":{"@type":"Answer","text":"Yes. High bandwidth can coexist with high ping, unstable jitter, or packet loss. Those connection-quality signals can affect games, calls, and interactive apps."}}]}
+      ]
+    }
+  </script>
+  <style>body{font-family:'Plus Jakarta Sans',sans-serif;}</style>
+<script src="./assets/back-to-top.js" defer></script>
+  <link rel="stylesheet" href="./assets/guides.css">
+<!--language:start--><link rel="alternate" hreflang="en" href="https://speed.lizmediaapp.com/internet-speed-test-results.html" data-local-href="./internet-speed-test-results.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://speed.lizmediaapp.com/zh/internet-speed-test-results.html" data-local-href="./zh/internet-speed-test-results.html">
+    <link rel="alternate" hreflang="x-default" href="https://speed.lizmediaapp.com/internet-speed-test-results.html">
+    <link rel="stylesheet" href="./language.css?v=823800057d71">
+    <link rel="stylesheet" href="./privacy.css?v=fd98bb13594d">
+    <script data-site="speed" src="./language.js?v=abb76b13ddd5"></script>
+    <script defer data-site="speed" src="./privacy.js?v=d7477cb23523"></script>
+    <link rel="stylesheet" href="./fonts/jakarta.css"><!--language:end--></head>
+<body class="bg-slate-50 text-slate-800">
+  <header class="speed-header">
+    <a class="brand" href="./"><img src="./image/lizspeed-logo.png" alt="" width="40" height="40">LizSpeedTest</a>
+    <nav aria-label="Main">
+      <a href="./">Home</a>
+      <a href="./guides.html">Guides</a>
+      <a href="./help.html">Help</a>
+      <a href="./about.html">About</a>
+    </nav>
+    <a class="store" href="https://play.google.com/store/apps/details?id=io.vicp.pomok.liz.speed"><img src="./image/google-play-en-us.png" alt="Download LizSpeedTest on Google Play" width="150" height="45"></a>
+  </header>
+  <main class="mx-auto max-w-5xl px-6 pb-16 pt-40"><!--language:start--><div class="language-row"><details class="language-picker" data-language-switch=""><summary aria-label="Change language, currently English"><span aria-hidden="true">EN</span></summary><div><a href="?lang=system" data-language="system" hidden="">System language</a><a href="./zh/internet-speed-test-results.html?lang=zh-CN" hrefLang="zh-CN" lang="zh-CN" data-language="zh-CN">简体中文</a><a href="./internet-speed-test-results.html?lang=en" hrefLang="en" lang="en" data-language="en">English</a></div></details></div><!--language:end-->
+    <p class="text-[0.92rem] font-bold uppercase tracking-[0.22em] text-primary">Results guide</p>
+    <h1 class="mt-4 max-w-4xl text-[2.85rem] font-extrabold leading-[1.02] tracking-[-0.05em] text-slate-900">How to Read Internet Speed Test Results</h1>
+    <p class="mt-5 max-w-3xl text-[1.08rem] leading-9 text-slate-600">An internet speed test gives you more than one number. Download and upload speed describe bandwidth, while ping, jitter, and packet loss help explain delay and instability. Compare repeated tests under similar conditions before deciding whether your network needs troubleshooting.</p>
+
+    <section class="mt-12 grid gap-5 md:grid-cols-2">
+      <article class="rounded-2xl border border-slate-200 bg-white p-7"><h2 class="text-[1.7rem] font-extrabold text-slate-900">Download speed</h2><p class="mt-3 leading-8 text-slate-600">Download speed measures how quickly data moves to your device. It matters for streaming, browsing, downloads, and cloud access. Compare it with the plan or service you expect, but remember that the selected server and current traffic can change the result.</p></article>
+      <article class="rounded-2xl border border-slate-200 bg-white p-7"><h2 class="text-[1.7rem] font-extrabold text-slate-900">Upload speed</h2><p class="mt-3 leading-8 text-slate-600">Upload speed measures how quickly data leaves your device. It matters for video calls, cloud backups, file uploads, and live streaming. A download result cannot tell you whether uploading is the bottleneck.</p></article>
+      <article class="rounded-2xl border border-slate-200 bg-white p-7"><h2 class="text-[1.7rem] font-extrabold text-slate-900">Ping and latency</h2><p class="mt-3 leading-8 text-slate-600">Ping is the response time between your device and a test server, usually shown in milliseconds. Lower is usually better for interactive use, but distance, routing, Wi-Fi, VPNs, and server load affect the reading.</p></article>
+      <article class="rounded-2xl border border-slate-200 bg-white p-7"><h2 class="text-[1.7rem] font-extrabold text-slate-900">Jitter and packet loss</h2><p class="mt-3 leading-8 text-slate-600">Jitter describes how much latency changes between samples. Packet loss means some data packets did not reach their destination. Either can make calls, games, or browsing feel unstable even when Mbps looks high.</p></article>
+    </section>
+
+    <section id="compare-runs" class="field-note">
+      <h2>Compare two ways to start a test</h2>
+      <p>In this example the same phone stays at the desk on the same Wi-Fi network, using server S1. A backup is paused and the VPN stays off. Pair entries using their recorded times.</p>
+      <table>
+        <caption>Illustrative records · Speeds in Mbps, times in ms</caption>
+        <thead><tr><th scope="col">Run</th><th scope="col">Down / up</th><th scope="col">Ping / jitter</th><th scope="col">Loss</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Manual 19:00</th><td>120 / 24</td><td>28 / 3</td><td>0%</td></tr>
+          <tr><th scope="row">Scheduled 19:10</th><td>118 / 23</td><td>29 / 4</td><td>0%</td></tr>
+        </tbody>
+      </table>
+      <p>Download fell by 2 Mbps and upload by 1 Mbps. Ping and jitter each rose by 1 ms. Neither run reported loss. These two readings alone cannot show a scheduling effect. Repeat the pair on another day and note whether the same symptoms recur.</p>
+      <p>Exclude a run from this comparison if the phone switched to mobile data, the server changed or a backup resumed. Keep those records to investigate a separate question about network choice or traffic.</p>
+      <p>On the second evening, reverse the order. Keep the same phone at the desk on the same Wi-Fi network and server S1, with the backup paused and VPN off.</p>
+      <table>
+        <caption>Second evening example · Speeds in Mbps, times in ms</caption>
+        <thead><tr><th scope="col">Run</th><th scope="col">Down / up</th><th scope="col">Ping / jitter</th><th scope="col">Loss</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Scheduled 19:00</th><td>119 / 24</td><td>28 / 3</td><td>0%</td></tr>
+          <tr><th scope="row">Manual 19:10</th><td>117 / 23</td><td>29 / 4</td><td>0%</td></tr>
+        </tbody>
+      </table>
+      <p>On both evenings the later download was 2 Mbps slower, even though the test order changed. The difference did not follow the start method. To check whether it recurs at 19:10, run both tests manually at the same times on another evening and note any other network activity.</p>
+      <a href="./help.html#metric-units">Look up the units in the speed test glossary</a>
+    </section>
+
+    <section class="mt-12 rounded-3xl border border-slate-200 bg-white p-8"><h2 class="text-[2.2rem] font-extrabold text-slate-900">What LizSpeedTest can help you compare</h2><p class="mt-4 leading-8 text-slate-600">The Android app measures download speed, upload speed, ping, jitter, and packet loss, and can save results locally for comparison. The app also provides network-quality explanations and history features. Availability, limits, and subscription access depend on the current Android release and Google Play offering.</p><div class="mt-6 flex flex-wrap gap-3"><a href="./help.html" class="rounded-xl bg-primary px-5 py-3 font-bold text-white">Read the Help Center</a><a href="./what-is-ping.html" class="rounded-xl border border-slate-200 px-5 py-3 font-bold text-slate-800">What is ping?</a><a href="./what-is-jitter.html" class="rounded-xl border border-slate-200 px-5 py-3 font-bold text-slate-800">What is jitter?</a><a href="./what-is-packet-loss.html" class="rounded-xl border border-slate-200 px-5 py-3 font-bold text-slate-800">What is packet loss?</a></div></section>
+
+    <section class="mt-12"><h2 class="text-[2.2rem] font-extrabold text-slate-900">Frequently asked questions</h2><div class="mt-6 space-y-4"><details class="rounded-2xl border border-slate-200 bg-white p-6"><summary class="cursor-pointer text-[1.15rem] font-extrabold text-slate-900">What should I look at first in a speed test?</summary><p class="mt-4 leading-8 text-slate-600">Start with the metric that matches the problem. Use download and upload speed for bandwidth, ping for delay, jitter for inconsistent delay, and packet loss for data that does not arrive.</p></details><details class="rounded-2xl border border-slate-200 bg-white p-6"><summary class="cursor-pointer text-[1.15rem] font-extrabold text-slate-900">Why should I run more than one test?</summary><p class="mt-4 leading-8 text-slate-600">A single result can be affected by the server, device, Wi-Fi signal, background traffic, VPN, and time of day. Repeated tests make patterns easier to see.</p></details><details class="rounded-2xl border border-slate-200 bg-white p-6"><summary class="cursor-pointer text-[1.15rem] font-extrabold text-slate-900">Can a fast speed test still feel bad?</summary><p class="mt-4 leading-8 text-slate-600">Yes. High bandwidth can coexist with high ping, unstable jitter, or packet loss. Those connection-quality signals can affect games, calls, and interactive apps.</p></details></div></section>
+  </main>
+  <footer class="speed-footer">
+    <nav aria-label="Product and legal">
+      <a href="./about.html">About LizSpeedTest</a>
+      <a href="./changelog.html">Changelog</a>
+      <a href="./privacy.html">Android app privacy</a>
+      <a href="./terms.html">Android app terms</a>
+      <a href="https://lizmediaapp.com/privacy/">Website privacy</a><!--language:start--> <a data-privacy-choices="" href="https://lizmediaapp.com/privacy/#choices">Privacy and cookie settings</a><!--language:end-->
+      <a href="https://lizmediaapp.com/terms/">Website terms</a>
+    </nav>
+  </footer>
+</body>
+</html>

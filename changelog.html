@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // canonical-host-redirect
+      (function () {
+        var canonicalHost = 'speed.lizmediaapp.com';
+        var host = window.location.hostname.toLowerCase();
+        var path = window.location.pathname || '/';
+        var search = window.location.search || '';
+        var hash = window.location.hash || '';
+
+        var targetHost = host;
+        var shouldRedirect = false;
+
+        if (host === 'lizmediaapp.github.io') {
+          targetHost = canonicalHost;
+          path = path.replace(/^\/speed(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host === 'www.speed.lizmediaapp.com') {
+          targetHost = canonicalHost;
+          shouldRedirect = true;
+        } else if ((host === 'lizmediaapp.com' || host === 'www.lizmediaapp.com') && (path === '/speed' || path.indexOf('/speed/') === 0)) {
+          targetHost = canonicalHost;
+          path = path.replace(/^\/speed(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host === canonicalHost && (path === '/speed' || path.indexOf('/speed/') === 0)) {
+          path = path.replace(/^\/speed(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host !== canonicalHost) {
+          return;
+        }
+
+        if (path === '/index.html') {
+          path = '/';
+          shouldRedirect = true;
+        } else if (/\/index\.html$/.test(path)) {
+          path = path.replace(/\/index\.html$/, '/');
+          shouldRedirect = true;
+        }
+
+        if (host === canonicalHost && window.location.protocol !== 'https:') {
+          shouldRedirect = true;
+        }
+
+        var target = 'https://' + targetHost + path + search + hash;
+        if (shouldRedirect && target !== window.location.href) {
+          window.location.replace(target);
+        }
+      })();
+    </script>
+<meta name="robots" content="index,follow,max-image-preview:large" />
+  <title>LizSpeedTest Release Notes</title>
+  <meta
+    name="description"
+    content="Read LizSpeedTest release notes and website updates. Follow product improvements for the Android internet speed test app."
+  />
+  <meta property="og:title" content="LizSpeedTest Release Notes" />
+  <meta
+    property="og:description"
+    content="Track LizSpeedTest website and product-facing updates for the Android internet speed test app."
+  />
+  <meta property="og:url" content="https://speed.lizmediaapp.com/changelog.html" />
+  <meta property="og:type" content="article" />
+  <link rel="canonical" href="https://speed.lizmediaapp.com/changelog.html" />
+  <meta property="og:image" content="https://speed.lizmediaapp.com/image/lizspeed-logo.png" />
+  <meta name="twitter:image" content="https://speed.lizmediaapp.com/image/lizspeed-logo.png" />
+  <link rel="icon" type="image/x-icon" href="./image/icon.ico" />
+    <link rel="stylesheet" href="./assets/static-tailwind.css">
+    <style>body{font-family:'Plus Jakarta Sans',sans-serif;}</style><script src="./assets/back-to-top.js" defer></script>
+  <link rel="stylesheet" href="./assets/guides.css">
+<!--language:start--><link rel="alternate" hreflang="en" href="https://speed.lizmediaapp.com/changelog.html" data-local-href="./changelog.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://speed.lizmediaapp.com/zh/changelog.html" data-local-href="./zh/changelog.html">
+    <link rel="alternate" hreflang="x-default" href="https://speed.lizmediaapp.com/changelog.html">
+    <link rel="stylesheet" href="./language.css?v=823800057d71">
+    <link rel="stylesheet" href="./privacy.css?v=fd98bb13594d">
+    <script data-site="speed" src="./language.js?v=abb76b13ddd5"></script>
+    <script defer data-site="speed" src="./privacy.js?v=d7477cb23523"></script>
+    <link rel="stylesheet" href="./fonts/jakarta.css"><!--language:end--></head>
+<body class="bg-white text-slate-800 font-sans">
+  <header class="speed-header">
+    <a class="brand" href="./"><img src="./image/lizspeed-logo.png" alt="" width="40" height="40">LizSpeedTest</a>
+    <nav aria-label="Main">
+      <a href="./">Home</a>
+      <a href="./guides.html">Guides</a>
+      <a href="./help.html">Help</a>
+      <a href="./about.html">About</a>
+    </nav>
+    <a class="store" href="https://play.google.com/store/apps/details?id=io.vicp.pomok.liz.speed"><img src="./image/google-play-en-us.png" alt="Download LizSpeedTest on Google Play" width="150" height="45"></a>
+  </header>
+
+  <main class="mx-auto max-w-4xl px-6 pt-40 pb-12"><!--language:start--><div class="language-row"><details class="language-picker" data-language-switch=""><summary aria-label="Change language, currently English"><span aria-hidden="true">EN</span></summary><div><a href="?lang=system" data-language="system" hidden="">System language</a><a href="./zh/changelog.html?lang=zh-CN" hrefLang="zh-CN" lang="zh-CN" data-language="zh-CN">简体中文</a><a href="./changelog.html?lang=en" hrefLang="en" lang="en" data-language="en">English</a></div></details></div><!--language:end-->
+    <div class="max-w-3xl">
+      <p class="text-[0.92rem] font-bold uppercase tracking-[0.22em] text-primary">Release Notes</p>
+      <h1 class="mt-4 text-[2.85rem] font-extrabold leading-[1.02] tracking-[-0.035em] text-slate-900">LizSpeedTest updates</h1>
+      <p class="mt-4 text-[1.05rem] leading-9 text-slate-600 sm:text-[1.08rem]">
+        These dates describe website changes. For Android release details, check the Google Play listing for your device.
+      </p>
+    </div>
+
+    <div class="mt-12 space-y-6">
+      <section class="field-note"><h2>December 16, 2026 · Bilingual website</h2><p>You can switch between English and Simplified Chinese in the guides, help pages and policies. The room-by-room Wi-Fi guide now compares the median download speeds for two locations using your own readings.</p></section>
+      <section class="field-note"><h2>April 22, 2026 · Help and downloads</h2><p>The website added a direct Google Play link, a help center, frequently asked questions and examples for home Wi-Fi, gaming and remote work.</p></section>
+    </div>
+  </main>
+
+  <footer class="speed-footer">
+    <nav aria-label="Product and legal">
+      <a href="./about.html">About LizSpeedTest</a>
+      <a href="./changelog.html">Changelog</a>
+      <a href="./privacy.html">Android app privacy</a>
+      <a href="./terms.html">Android app terms</a>
+      <a href="https://lizmediaapp.com/privacy/">Website privacy</a><!--language:start--> <a data-privacy-choices="" href="https://lizmediaapp.com/privacy/#choices">Privacy and cookie settings</a><!--language:end-->
+      <a href="https://lizmediaapp.com/terms/">Website terms</a>
+    </nav>
+  </footer>
+</body>
+</html>
+
+

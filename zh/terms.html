@@ -1,0 +1,313 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+      // canonical-host-redirect
+      (function () {
+        var canonicalHost = 'speed.lizmediaapp.com';
+        var host = window.location.hostname.toLowerCase();
+        var path = window.location.pathname || '/';
+        var search = window.location.search || '';
+        var hash = window.location.hash || '';
+
+        var targetHost = host;
+        var shouldRedirect = false;
+
+        if (host === 'lizmediaapp.github.io') {
+          targetHost = canonicalHost;
+          path = path.replace(/^\/speed(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host === 'www.speed.lizmediaapp.com') {
+          targetHost = canonicalHost;
+          shouldRedirect = true;
+        } else if ((host === 'lizmediaapp.com' || host === 'www.lizmediaapp.com') && (path === '/speed' || path.indexOf('/speed/') === 0)) {
+          targetHost = canonicalHost;
+          path = path.replace(/^\/speed(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host === canonicalHost && (path === '/speed' || path.indexOf('/speed/') === 0)) {
+          path = path.replace(/^\/speed(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host !== canonicalHost) {
+          return;
+        }
+
+        if (path === '/index.html') {
+          path = '/';
+          shouldRedirect = true;
+        } else if (/\/index\.html$/.test(path)) {
+          path = path.replace(/\/index\.html$/, '/');
+          shouldRedirect = true;
+        }
+
+        if (host === canonicalHost && window.location.protocol !== 'https:') {
+          shouldRedirect = true;
+        }
+
+        var target = 'https://' + targetHost + path + search + hash;
+        if (shouldRedirect && target !== window.location.href) {
+          window.location.replace(target);
+        }
+      })();
+    </script>
+<meta name="robots" content="index,follow,max-image-preview:large">
+    <title>服务条款 - LizSpeedTest</title>
+    <meta name="description" content="阅读 LizSpeedTest 服务条款，了解允许的用途、广告、激励广告、订阅、第三方服务和测速免责声明。">
+    <link rel="canonical" href="https://speed.lizmediaapp.com/zh/terms.html">
+    <meta property="og:title" content="服务条款 - LizSpeedTest">
+    <meta property="og:description" content="查看 LizSpeedTest 关于应用使用、广告、激励广告、Google Play 订阅及测速局限性的条款。">
+    <meta property="og:url" content="https://speed.lizmediaapp.com/zh/terms.html">
+    <meta property="og:type" content="article">
+  <meta property="og:image" content="https://speed.lizmediaapp.com/image/lizspeed-logo.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="服务条款 - LizSpeedTest">
+  <meta name="twitter:description" content="查看 LizSpeedTest Android 应用的使用规范、广告、订阅、结果局限性及法律条款。">
+  <meta name="twitter:image" content="https://speed.lizmediaapp.com/image/lizspeed-logo.png">
+  <link rel="icon" type="image/x-icon" href="../image/icon.ico">
+    <link rel="stylesheet" href="../assets/static-tailwind.css">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"服务条款 - LizSpeedTest","url":"https://speed.lizmediaapp.com/zh/terms.html","description":"阅读 LizSpeedTest 服务条款，了解允许的用途、广告、激励广告、订阅、第三方服务和测速免责声明。","inLanguage":"zh-CN"}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://speed.lizmediaapp.com/zh/"},{"@type":"ListItem","position":2,"name":"服务条款","item":"https://speed.lizmediaapp.com/zh/terms.html"}]}</script>
+    <style>
+        body{font-family:'Plus Jakarta Sans',sans-serif;}
+    </style><script src="../assets/back-to-top.js" defer=""></script>
+  <link rel="stylesheet" href="../assets/guides.css">
+<!--language:start--><link rel="alternate" hreflang="en" href="https://speed.lizmediaapp.com/terms.html" data-local-href="../terms.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://speed.lizmediaapp.com/zh/terms.html" data-local-href="./terms.html">
+    <link rel="alternate" hreflang="x-default" href="https://speed.lizmediaapp.com/terms.html">
+    <link rel="stylesheet" href="../language.css?v=823800057d71">
+    <link rel="stylesheet" href="../privacy.css?v=fd98bb13594d">
+    <script data-site="speed" src="../language.js?v=abb76b13ddd5"></script>
+    <script defer data-site="speed" src="../privacy.js?v=d7477cb23523"></script>
+    <link rel="stylesheet" href="../fonts/jakarta.css"><!--language:end--></head>
+<body class="min-h-screen bg-white">
+<header class="speed-header">
+    <a class="brand" href="./"><img src="../image/lizspeed-logo.png" alt="" width="40" height="40">LizSpeedTest</a>
+    <nav aria-label="主导航">
+      <a href="./">首页</a>
+      <a href="./guides.html">指南</a>
+      <a href="./help.html">帮助</a>
+      <a href="./about.html">关于</a>
+    </nav>
+    <a class="store" href="https://play.google.com/store/apps/details?id=io.vicp.pomok.liz.speed"><img src="../image/google-play-zh-cn.png" alt="从 Google Play 下载 LizSpeedTest" width="150" height="45"></a>
+  </header>
+    <main class="app-legal max-w-4xl mx-auto px-4 pt-48 pb-12 sm:px-6 sm:pt-44"><!--language:start--><div class="language-row"><a href="../terms.html?viewLang=en" hreflang="en">中文译文 · 查看英文原文</a><details class="language-picker" data-language-switch=""><summary aria-label="选择语言，当前为简体中文"><span aria-hidden="true">简中</span></summary><div><a href="?lang=system" data-language="system" hidden="">跟随系统</a><a href="./terms.html?lang=zh-CN" hrefLang="zh-CN" lang="zh-CN" data-language="zh-CN">简体中文</a><a href="../terms.html?lang=en" hrefLang="en" lang="en" data-language="en">English</a></div></details></div><!--language:end-->
+
+        <h1 class="mb-4 text-[2.85rem] font-extrabold leading-[1.02] tracking-[-0.06em] text-primary">服务条款</h1>
+        <aside class="scope">本文适用于 Android 应用。有关网站浏览的信息，请参阅 <a href="https://lizmediaapp.com/zh/privacy/">网站隐私政策</a> 和 <a href="https://lizmediaapp.com/zh/terms/">网站使用条款</a>。</aside>
+        <p class="text-sm text-text-muted mb-2">最近更新于 2026 年 10 月 15 日</p>
+        <p class="text-sm text-text-muted mb-10">包名： <code class="bg-slate-100 px-1 rounded">io.vicp.pomok.liz.speed</code></p>
+
+        <div class="space-y-10 text-[0.98rem] leading-8 text-text-muted">
+
+            <!-- 1 -->
+            <section>
+                <h2 class="mb-3 text-[2rem] font-extrabold leading-[1.04] tracking-[-0.05em] text-slate-800">1. 接受条款</h2>
+                <p class="mb-3">
+                    下载、安装或使用 <strong>LizSpeedTest</strong> 应用（“本应用”），即表示你同意受开发者
+                    <strong>Liz Media</strong> （“我们”）的本服务条款（“本条款”）约束。如果你不同意本条款，请勿安装或使用本应用。
+                </p>
+                <p>
+                    本条款适用于本应用的所有用户，包括 Google Play 及其他任何分发平台上的用户。
+                </p>
+            </section>
+
+            <!-- 2 -->
+            <section>
+                <h2 class="mb-3 text-[2rem] font-extrabold leading-[1.04] tracking-[-0.05em] text-slate-800">2. 应用说明</h2>
+                <p class="mb-3">
+                    LizSpeedTest 是一款提供免费版和可选付费订阅的 Android 应用，可测量互联网连接的下载速度、上传速度、ping 值（延迟）、抖动和丢包率。本应用连接分布在全球的测速服务器进行测量。
+                </p>
+                <p>主要功能包括以下各项。</p>
+                <ul class="list-disc list-inside space-y-1 ml-4 mt-2">
+                    <li>实时测量下载和上传速度</li>
+                    <li>测量 ping 值、抖动和丢包率</li>
+                    <li>在全球测速服务器网络中自动或手动选择服务器</li>
+                    <li>本地测速历史（免费版初始容量为 20 条，可选择解锁以增加 60 条，总上限为 300 条）</li>
+                    <li>可选广告、激励广告权益、No Ads 和 Pro 订阅</li>
+                    <li>支持多种语言</li>
+                    <li>可自定义速度单位和连接模式</li>
+                </ul>
+            </section>
+
+            <!-- 3 -->
+            <section>
+                <h2 class="mb-3 text-[2rem] font-extrabold leading-[1.04] tracking-[-0.05em] text-slate-800">3. 许可授予</h2>
+                <p class="mb-3">
+                    在你遵守本条款的前提下，我们授予你个人、非独占、不可转让、可撤销且有限的许可，允许你在自己拥有或控制的 Android 设备上下载和使用本应用，仅限个人非商业用途。
+                </p>
+                <p>你不得从事以下活动。</p>
+                <ul class="list-disc list-inside space-y-1 ml-4 mt-2">
+                    <li>未经我们明确书面许可，复制、修改或分发本应用或其源代码。</li>
+                    <li>对本应用进行逆向工程、反编译或反汇编，但法律允许的情形除外。</li>
+                    <li>未经我们事先书面同意，将本应用用于商业目的。</li>
+                    <li>利用本应用故意使网络基础设施过载、受到攻击或发生中断。</li>
+                    <li>删除、更改或遮蔽本应用中的任何专有权声明。</li>
+                </ul>
+            </section>
+
+            <!-- 4 -->
+            <section>
+                <h2 class="mb-3 text-[2rem] font-extrabold leading-[1.04] tracking-[-0.05em] text-slate-800">4. 使用规范</h2>
+                <p class="mb-3">你同意仅按预定用途使用本应用，即测量和了解网络性能。你同意不从事以下活动。</p>
+                <ul class="list-disc list-inside space-y-2 ml-4">
+                    <li>以违反适用的地方、国家或国际法律法规的方式使用本应用。</li>
+                    <li>通过自动化、脚本或机器人连续快速测速，导致第三方测速服务器遭到滥用。</li>
+                    <li>使用本应用干扰或破坏任何网络、服务器或基础设施。</li>
+                    <li>尝试绕过或停用本应用的任何安全功能。</li>
+                    <li>为欺诈目的虚报测速结果（例如根据篡改后的结果对互联网服务提供商的合同提出异议）。</li>
+                </ul>
+            </section>
+
+            <!-- 5 -->
+            <section>
+                <h2 class="mb-3 text-[2rem] font-extrabold leading-[1.04] tracking-[-0.05em] text-slate-800">5. 第三方服务</h2>
+                <p class="mb-3">
+                    LizSpeedTest 依赖全球分布的 <strong>第三方测速服务器</strong> 提供测速基础设施。使用本应用即表示你接受以下情况。
+                </p>
+                <ul class="list-disc list-inside space-y-2 ml-4">
+                    <li>为满足测速的技术要求，每次测速时你的公网 IP 地址会发送至这些服务器。</li>
+                    <li>交换匿名测速数据包（上传和下载的数据）仅用于测量网络性能。</li>
+                    <li>这些服务器是否可用不受我们控制。如果服务器不可用，本应用的核心功能将无法运行。</li>
+                </ul>
+                <p class="mt-3 mb-3">本应用还使用 Google 服务，包括 Firebase Analytics、Firebase Crashlytics、Firebase Performance Monitoring、Google 移动广告（AdMob）、Google 用户消息传递平台（UMP）以及 Google Play 结算服务。这些服务可能处理设备、应用、交互、诊断、广告、同意选择、购买、IP 地址及大致位置等信息，详见我们的 <a href="./privacy.html" class="text-primary underline">隐私政策</a>。</p>
+                <p>第三方服务适用其各自的条款及隐私政策。我们无法直接控制这些服务的可用性、广告库存、同意表单、购买处理及网络基础设施。</p>
+            </section>
+
+            <!-- 6 -->
+            <section>
+                <h2 class="mb-3 text-[2rem] font-extrabold leading-[1.04] tracking-[-0.05em] text-slate-800">6. 广告和激励广告</h2>
+                <p class="mb-3">免费版可能展示由 Google 移动广告提供的自适应横幅广告、开屏广告和原生广告。广告的可用性、内容和个性化取决于你所在地区、同意选择、设备以及 Google 的系统。</p>
+                <ul class="list-disc list-inside space-y-2 ml-4">
+                    <li>在有要求时，我们通过 Google UMP 征求并管理广告同意。你可通过以下入口重新查看可用的选择： <strong>设置 → 广告隐私选项</strong>。</li>
+                    <li>激励广告为可选项，仅在你选择已说明的奖励时启动，例如将历史记录容量上限额外增加 60 条或临时获得导出权限。</li>
+                    <li>仅在广告提供方确认完成后才会发放奖励。提前关闭广告、网络故障或没有可用的广告库存，均可能导致无法发放奖励。</li>
+                    <li>我们不保证始终有可用的广告或获得奖励的机会。</li>
+                    <li>有效的 No Ads 或 Pro 订阅会停用横幅、开屏和原生广告位。仅免费版用户可使用激励广告入口。</li>
+                </ul>
+            </section>
+
+            <!-- 7 -->
+            <section>
+                <h2 class="mb-3 text-[2rem] font-extrabold leading-[1.04] tracking-[-0.05em] text-slate-800">7. 订阅、结算和权益</h2>
+                <p class="mb-3">LizSpeedTest 通过 Google Play 提供可选的 <strong>无广告版（No Ads）</strong> 和 <strong>专业版（Pro）</strong> 订阅。你的购买以 Google Play 结算时展示的产品、结算周期、价格、税费、试用或促销条款及续订日期为准。</p>
+                <ul class="list-disc list-inside space-y-2 ml-4">
+                    <li><strong>无广告版（No Ads）</strong> 在权益有效期间移除应用中的横幅、开屏和原生广告位。</li>
+                    <li><strong>专业版（Pro）</strong> 移除上述广告，并解锁本应用及 Google Play 现行商品详情页标明的 Pro 功能，可能包括更高的历史记录容量上限、小组件、统计、导出、自动测速及其他 Pro 工具。</li>
+                    <li>除非你在当前结算周期结束前通过 Google Play 取消，否则订阅会自动续订。卸载本应用不会取消订阅。</li>
+                    <li>你可以在 Google Play 中管理或取消订阅。恢复购买需要使用同一 Google 账号，并成功通过购买验证。</li>
+                    <li>付款和退款由 Google Play 依据其政策及适用法律处理。Liz Media 不会收到你的完整支付卡资料。</li>
+                    <li>如果暂时无法进行验证，在有限的宽限期内，你能否使用权益可能取决于最近一次验证的状态。验证恢复后，权益状态可能更新。</li>
+                </ul>
+            </section>
+
+            <!-- 8 -->
+            <section>
+                <h2 class="mb-3 text-[2rem] font-extrabold leading-[1.04] tracking-[-0.05em] text-slate-800">8. 结果准确性</h2>
+                <p class="mb-3">
+                    测速结果仅供参考。可能影响结果的因素包括但不限于以下各项。
+                </p>
+                <ul class="list-disc list-inside space-y-1 ml-4">
+                    <li>设备硬件性能和后台进程</li>
+                    <li>测速时的网络拥堵情况</li>
+                    <li>与测速服务器之间的地理距离</li>
+                    <li>其他应用或网络用户的干扰</li>
+                    <li>无线信号质量（使用 Wi-Fi 或移动数据连接时）</li>
+                </ul>
+                <p class="mt-3">
+                    我们不对测速结果的准确性作出任何担保或保证。在缺少佐证的情况下，不应仅以测速结果为依据向互联网服务提供商提出正式投诉、法律争议或合同索赔。
+                </p>
+            </section>
+
+            <!-- 9 -->
+            <section>
+                <h2 class="mb-3 text-[2rem] font-extrabold leading-[1.04] tracking-[-0.05em] text-slate-800">9. 知识产权</h2>
+                <p>
+                    本应用的全部权利、所有权和权益均归 Liz Media 所有，第三方测速基础设施和第三方库除外。本应用及其设计、代码、图标和品牌均受适用知识产权法律保护。“LizSpeedTest”名称和标志属于 Liz Media。
+                </p>
+            </section>
+
+            <!-- 10 -->
+            <section>
+                <h2 class="mb-3 text-[2rem] font-extrabold leading-[1.04] tracking-[-0.05em] text-slate-800">10. 保证免责声明</h2>
+                <p class="mb-3">
+                    本应用按 <strong>“现状”和“可用情况”</strong> 提供，不附带任何明示或默示保证。在法律允许的最大范围内，我们不作任何保证，包括以下各项。
+                </p>
+                <ul class="list-disc list-inside space-y-1 ml-4">
+                    <li>有关适销性、特定用途适用性和不侵权的默示保证。</li>
+                    <li>有关本应用运行不中断、无错误或不含病毒及其他有害组件的保证。</li>
+                    <li>有关测速结果准确性、可靠性或完整性的保证。</li>
+                </ul>
+            </section>
+
+            <!-- 11 -->
+            <section>
+                <h2 class="mb-3 text-[2rem] font-extrabold leading-[1.04] tracking-[-0.05em] text-slate-800">11. 责任限制</h2>
+                <p>
+                    在适用法律允许的最大范围内，对于因使用本应用而产生或与之有关的任何间接、附带、特殊、后果性、惩罚性或示范性损害，Liz Media 在任何情况下均不承担责任，即使我们已被告知可能发生此类损害。对于因本条款或本应用而产生或与之有关的任何索赔，我们对你承担的责任总额不超过你为本应用支付的金额（若本应用免费，则为零）。
+                </p>
+            </section>
+
+            <!-- 12 -->
+            <section>
+                <h2 class="mb-3 text-[2rem] font-extrabold leading-[1.04] tracking-[-0.05em] text-slate-800">12. 更新和修改</h2>
+                <p class="mb-3">
+                    我们可能不时更新本应用，以增加功能、修复错误或适应第三方 API 或平台要求的变化。我们也可能随时更新本条款。更新后的条款会发布在本网址，并相应修改“最近更新”日期。
+                </p>
+                <p>
+                    我们保留随时停止提供或修改本应用的权利，无需另行通知。本条款变更后继续使用本应用，即表示你接受修订后的条款。
+                </p>
+            </section>
+
+            <!-- 13 -->
+            <section>
+                <h2 class="mb-3 text-[2rem] font-extrabold leading-[1.04] tracking-[-0.05em] text-slate-800">13. 儿童使用</h2>
+                <p>
+                    本应用不面向未满 13 岁的儿童。我们不会在知情的情况下收集儿童的个人信息。如果你未满 13 岁，请勿使用本应用。如果你是家长或监护人，并认为孩子使用过本应用，请联系我们。
+                </p>
+            </section>
+
+            <!-- 14 -->
+            <section>
+                <h2 class="mb-3 text-[2rem] font-extrabold leading-[1.04] tracking-[-0.05em] text-slate-800">14. 适用法律</h2>
+                <p>
+                    本条款受适用法律管辖并据其解释，不考虑法律冲突原则。因本条款产生的任何争议，均由开发者注册地司法辖区内有管辖权的法院专属管辖。
+                </p>
+            </section>
+
+            <!-- 15 -->
+            <section>
+                <h2 class="mb-3 text-[2rem] font-extrabold leading-[1.04] tracking-[-0.05em] text-slate-800">15. 终止</h2>
+                <p>
+                    对于违反本条款的任何用户，我们保留终止或暂停其访问本应用的权利。终止后，你须停止一切对本应用的使用，并从设备上卸载本应用。有关知识产权、免责声明及责任限制的条款在终止后继续有效。
+                </p>
+            </section>
+
+            <!-- 16 -->
+            <section>
+                <h2 class="mb-3 text-[2rem] font-extrabold leading-[1.04] tracking-[-0.05em] text-slate-800">16. 联系我们</h2>
+                <p class="mb-3">如对本服务条款有任何疑问，请通过以下方式联系我们。</p>
+                <div class="bg-slate-50 rounded-xl p-4 text-sm">
+                    <p><strong>开发者：</strong> Liz Media</p>
+                    <p><strong>应用：</strong> LizSpeedTest</p>
+                    <p><strong>包名：</strong> <code class="bg-white px-1 rounded">io.vicp.pomok.liz.speed</code></p>
+                    <p><strong>邮箱：</strong> <a href="mailto:lizmediaapp@gmail.com" class="text-primary underline">lizmediaapp@gmail.com</a></p>
+                    <p><strong>网站：</strong> <a href="https://speed.lizmediaapp.com/zh/" target="_blank" class="text-primary underline">https://speed.lizmediaapp.com/</a></p>
+                </div>
+            </section>
+
+        </div>
+
+        </main>
+  <footer class="speed-footer">
+    <nav aria-label="产品与法律信息">
+      <a href="./about.html">关于 LizSpeedTest</a>
+      <a href="./changelog.html">更新日志</a>
+      <a href="./privacy.html">Android 应用隐私政策</a>
+      <a href="./terms.html">Android 应用服务条款</a>
+      <a href="https://lizmediaapp.com/zh/privacy/">网站隐私政策</a><!--language:start--> <a data-privacy-choices="" href="https://lizmediaapp.com/zh/privacy/#choices">隐私与 Cookie 设置</a><!--language:end-->
+      <a href="https://lizmediaapp.com/zh/terms/">网站使用条款</a>
+    </nav>
+  </footer>
+
+
+
+</body></html>

@@ -1,0 +1,97 @@
+/* Shared by the static guides and Android legal pages, even without scripts. */
+html { scroll-padding-top: 8rem; }
+body { overflow-wrap: anywhere; }
+.speed-header {
+  position: fixed;
+  inset: 1.25rem 1rem auto;
+  z-index: 40;
+  max-width: 87.5rem;
+  margin-inline: auto;
+  padding: 1rem clamp(1rem, 3vw, 2.5rem);
+  background: rgb(255 255 255 / 96%);
+  border: 1px solid #efe3d7;
+  border-radius: 2rem;
+  box-shadow: 0 22px 60px -38px rgb(106 74 47 / 35%);
+}
+.speed-header, .speed-header a, .speed-header nav, .speed-footer nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.speed-header .brand {
+  gap: .6rem;
+  font-size: clamp(1.125rem, 3vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -.05em;
+}
+.speed-header .brand img { width: 1.25em; border-radius: .4em; }
+.speed-header nav { gap: clamp(.8rem, 3vw, 2.5rem); font-weight: 600; }
+.speed-header a { min-height: 2.75rem; }
+.speed-header .store { flex: none; }
+.play-badge { display: block; width: fit-content; max-width: 100%; }
+.speed-header .store:focus-visible, .play-badge:focus-visible {
+  outline: 3px solid #e86b14;
+  outline-offset: 4px;
+  border-radius: .5rem;
+}
+.speed-footer {
+  border-top: 1px solid #eee2d7;
+  background: white;
+  padding: 2rem 1rem 4.5rem;
+  color: #475569;
+}
+.speed-footer nav { flex-wrap: wrap; justify-content: center; gap: .5rem 1.5rem; }
+.speed-footer a { padding-block: .4rem; }
+.speed-header a:hover, .speed-footer a:hover, .field-note a, .scope a { text-decoration: underline; text-underline-offset: .2em; }
+.scope, .field-note {
+  background: white;
+  color: #334155;
+  padding: clamp(1rem, 3vw, 2rem);
+  border-radius: 1.5rem;
+  border: 1px solid #e2e8f0;
+  margin-block: 2rem;
+  line-height: 1.8;
+}
+.scope { background: #fff7ed; }
+.scope a, .field-note a { color: #923b0a; font-weight: 600; }
+.field-note h2 { color: #0f172a; font-size: clamp(1.5rem, 4vw, 2rem); font-weight: 800; line-height: 1.15; letter-spacing: -.035em; }
+.field-note p, .field-note table { margin-top: 1rem; }
+.field-note table { width: 100%; text-align: left; }
+.field-note th, .field-note td { padding: .75rem; border-bottom: 1px solid #e2e8f0; }
+.field-note thead, .field-note caption { background: #fff7ed; color: #803610; }
+.field-note caption { font-size: .9rem; text-align: left; padding: .75rem; font-weight: bold; }
+.room-fields, .room-actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.25rem }
+.room-fields fieldset { flex: 1 1 19rem; min-width: 0; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .6rem }
+.room-fields legend { margin-bottom: .5rem; color: #823708; font-weight: 750 }
+.room-fields label { font-size: .9rem }
+.room-fields input { width: 100%; min-height: 44px; font-size: 1rem; border: 1px solid #938573; border-radius: .6rem; background: white; padding: .45rem; display: block }
+.room-fields [aria-invalid="true"] { border: 2px solid #b73524 }
+.room-actions button { border: 1px solid #974219; border-radius: .7rem; padding: .65rem 1rem; font-weight: 650; color: #803610; background: white }
+.room-actions button:hover { color: white; background: #963c0a }
+#room-comparison :focus-visible { outline: 3px solid #077a76; outline-offset: 3px }
+#room-comparison output { display: block; padding: 1rem; background: #e5f4ef; border-radius: .75rem; color: #144b42; margin-top: 1rem; font-weight: 650 }
+body .text-primary { color: #aa4105; }
+body a.bg-primary { background-color: #aa4105; color: white; }
+@media (max-width: 48rem) {
+  .speed-header { padding: .5rem 1rem; gap: .4rem; inset: 1rem .75rem auto; }
+  .speed-header .store, .speed-header nav a:first-child, .speed-header nav a:last-child { display: none; }
+  .speed-header nav { font-size: .9rem; }
+  main, body > .app-legal { padding-top: 7rem; padding-inline: 1rem; }
+  main h1, .app-legal h1 { font-size: clamp(2rem, 8vw, 2.7rem); }
+  main h2 { font-size: clamp(1.4rem, 6vw, 1.9rem); }
+  main section, main article { min-width: 0; }
+  main :is(.p-8, .p-7, .px-8) { padding-inline: 1rem; }
+  main :is(th, td), .field-note :is(th, td) { padding: .5rem .35rem; font-size: .875rem; line-height: 1.55; }
+  main table { table-layout: fixed; }
+  .app-legal table { min-width: 34rem; }
+  .app-legal div:has(> table) { overflow-x: auto; }
+}
+@media (max-width: 22rem) {
+  .speed-header .brand { font-size: 1rem; gap: .35rem; }
+  .speed-header img { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  body * { transition: none !important; }
+}

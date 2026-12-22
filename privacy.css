@@ -1,0 +1,32 @@
+dialog.liz-privacy {
+  box-sizing: border-box;
+  margin: auto;
+  inset: 0;
+  background: #fff;
+  color: #24211e;
+  width: min(27rem, calc(100vw - 2rem));
+  max-height: 88vh;
+  max-height: 88dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: clamp(1.1rem, 5vw, 1.7rem);
+  border-radius: 1.2rem;
+  border: 1px solid #dedad5;
+  box-shadow: 0 18px 70px #18233142;
+  font: 1rem/1.55 system-ui, sans-serif;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.liz-privacy::backdrop { background: #171c2375 }
+.liz-privacy h2 { font: 700 1.35rem/1.35 system-ui, sans-serif; letter-spacing: normal; margin: 0 }
+.liz-privacy p { color: #4c4a46; margin: 1rem 0; font: inherit }
+.liz-privacy p:empty, .liz-privacy [hidden] { display: none }
+.liz-privacy button, .liz-privacy a {
+  display: block; width: 100%; border: 1px solid #d8ddd9; margin-top: .7rem;
+  padding: .7rem; border-radius: .75rem; font: 600 .93rem/1.5 system-ui, sans-serif;
+  background: #f7f9f8; color: #1d4542; cursor: pointer; text-align: center;
+}
+.liz-privacy a { text-decoration: underline; border-color: transparent; background: transparent }
+.liz-privacy .liz-close { background: #154c46; color: #fff }
+.liz-privacy :is(a,button):focus-visible { outline: 3px solid #a74308; outline-offset: 2px }
+.liz-privacy :is(button,a):hover { filter: brightness(.93) }

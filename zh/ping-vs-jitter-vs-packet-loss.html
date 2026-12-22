@@ -1,0 +1,186 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    // canonical-host-redirect
+    (function () {
+      var canonicalHost = 'speed.lizmediaapp.com';
+      var host = window.location.hostname.toLowerCase();
+      var path = window.location.pathname || '/';
+      var search = window.location.search || '';
+      var hash = window.location.hash || '';
+
+      var targetHost = host;
+      var shouldRedirect = false;
+
+      if (host === 'lizmediaapp.github.io') {
+        targetHost = canonicalHost;
+        path = path.replace(/^\/speed(?=\/|$)/, '') || '/';
+        shouldRedirect = true;
+      } else if (host === 'www.speed.lizmediaapp.com') {
+        targetHost = canonicalHost;
+        shouldRedirect = true;
+      } else if ((host === 'lizmediaapp.com' || host === 'www.lizmediaapp.com') && (path === '/speed' || path.indexOf('/speed/') === 0)) {
+        targetHost = canonicalHost;
+        path = path.replace(/^\/speed(?=\/|$)/, '') || '/';
+        shouldRedirect = true;
+      } else if (host === canonicalHost && (path === '/speed' || path.indexOf('/speed/') === 0)) {
+        path = path.replace(/^\/speed(?=\/|$)/, '') || '/';
+        shouldRedirect = true;
+      } else if (host !== canonicalHost) {
+        return;
+      }
+
+      if (path === '/index.html') {
+        path = '/';
+        shouldRedirect = true;
+      } else if (/\/index\.html$/.test(path)) {
+        path = path.replace(/\/index\.html$/, '/');
+        shouldRedirect = true;
+      }
+
+      if (host === canonicalHost && window.location.protocol !== 'https:') {
+        shouldRedirect = true;
+      }
+
+      var target = 'https://' + targetHost + path + search + hash;
+      if (shouldRedirect && target !== window.location.href) {
+        window.location.replace(target);
+      }
+    })();
+  </script>
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <title>Ping 值、抖动与丢包率的区别 - LizSpeedTest 指南</title>
+  <meta name="description" content="对比测速中的 Ping 值、抖动和丢包率，了解哪些指标能解释延迟、通话不稳、游戏卡顿或数据丢失。">
+  <link rel="canonical" href="https://speed.lizmediaapp.com/zh/ping-vs-jitter-vs-packet-loss.html">
+  <link rel="icon" type="image/x-icon" href="../image/icon.ico">
+  <meta property="og:title" content="Ping 值、抖动与丢包率的区别 - LizSpeedTest 指南">
+  <meta property="og:description" content="排查网络质量时，了解延迟、延迟波动和丢包的区别。">
+  <meta property="og:url" content="https://speed.lizmediaapp.com/zh/ping-vs-jitter-vs-packet-loss.html">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://speed.lizmediaapp.com/image/lizspeed-logo.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Ping 值、抖动与丢包率的区别">
+  <meta name="twitter:description" content="通过这篇 LizSpeedTest 实用指南了解延迟、连接不稳和数据丢失。">
+  <meta name="twitter:image" content="https://speed.lizmediaapp.com/image/lizspeed-logo.png">
+    <link rel="stylesheet" href="../assets/static-tailwind.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Ping 值、抖动与丢包率的区别","description":"对比测速中的 Ping 值、抖动和丢包率，了解哪些指标能解释延迟、通话不稳、游戏卡顿或数据丢失。","url":"https://speed.lizmediaapp.com/zh/ping-vs-jitter-vs-packet-loss.html","image":"https://speed.lizmediaapp.com/image/lizspeed-logo.png","datePublished":"2026-05-15T00:00:00Z","dateModified":"2026-12-16","author":{"@type":"Organization","name":"LizSpeedTest","url":"https://speed.lizmediaapp.com"},"publisher":{"@type":"Organization","name":"Liz Media","url":"https://lizmediaapp.com"},"inLanguage":"zh-CN"}</script>
+  <style>body{font-family:'Plus Jakarta Sans',sans-serif;}</style>
+<script src="../assets/back-to-top.js" defer=""></script>
+  <link rel="stylesheet" href="../assets/guides.css">
+<!--language:start--><link rel="alternate" hreflang="en" href="https://speed.lizmediaapp.com/ping-vs-jitter-vs-packet-loss.html" data-local-href="../ping-vs-jitter-vs-packet-loss.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://speed.lizmediaapp.com/zh/ping-vs-jitter-vs-packet-loss.html" data-local-href="./ping-vs-jitter-vs-packet-loss.html">
+    <link rel="alternate" hreflang="x-default" href="https://speed.lizmediaapp.com/ping-vs-jitter-vs-packet-loss.html">
+    <link rel="stylesheet" href="../language.css?v=823800057d71">
+    <link rel="stylesheet" href="../privacy.css?v=fd98bb13594d">
+    <script data-site="speed" src="../language.js?v=abb76b13ddd5"></script>
+    <script defer data-site="speed" src="../privacy.js?v=d7477cb23523"></script>
+    <link rel="stylesheet" href="../fonts/jakarta.css"><!--language:end--></head>
+<body class="bg-slate-50 text-slate-800 font-sans">
+  <header class="speed-header">
+    <a class="brand" href="./"><img src="../image/lizspeed-logo.png" alt="" width="40" height="40">LizSpeedTest</a>
+    <nav aria-label="主导航">
+      <a href="./">首页</a>
+      <a href="./guides.html">指南</a>
+      <a href="./help.html">帮助</a>
+      <a href="./about.html">关于</a>
+    </nav>
+    <a class="store" href="https://play.google.com/store/apps/details?id=io.vicp.pomok.liz.speed"><img src="../image/google-play-zh-cn.png" alt="从 Google Play 下载 LizSpeedTest" width="150" height="45"></a>
+  </header>
+
+  <main class="mx-auto max-w-5xl px-6 pt-40 pb-12"><!--language:start--><div class="language-row"><details class="language-picker" data-language-switch=""><summary aria-label="选择语言，当前为简体中文"><span aria-hidden="true">简中</span></summary><div><a href="?lang=system" data-language="system" hidden="">跟随系统</a><a href="./ping-vs-jitter-vs-packet-loss.html?lang=zh-CN" hrefLang="zh-CN" lang="zh-CN" data-language="zh-CN">简体中文</a><a href="../ping-vs-jitter-vs-packet-loss.html?lang=en" hrefLang="en" lang="en" data-language="en">English</a></div></details></div><!--language:end-->
+    <div class="max-w-3xl">
+      <p class="text-[0.92rem] font-bold uppercase tracking-[0.22em] text-primary">网络质量</p>
+      <h1 class="mt-4 text-[2.85rem] font-extrabold leading-[1.02] tracking-[-0.035em] text-slate-900">Ping 值、抖动与丢包率的区别</h1>
+      <p class="mt-4 text-[1.05rem] leading-9 text-slate-600 sm:text-[1.08rem]">
+        Ping 值、抖动和丢包率分别反映连接质量的不同方面。结合三者可判断问题是延迟、时延波动还是数据丢失。
+      </p>
+    </div>
+
+    <section class="mt-10 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+      <table class="w-full border-collapse text-sm">
+        <thead class="bg-slate-50">
+          <tr>
+            <th class="p-4 text-left font-bold text-slate-700">指标</th>
+            <th class="p-4 text-left font-bold text-slate-700">含义</th>
+            <th class="p-4 text-left font-bold text-slate-700">实际感受</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="border-t border-slate-200">
+            <td class="p-4 font-bold text-slate-900">Ping 值</td>
+            <td class="p-4 text-slate-600">从发出请求到收到回复需要多久。</td>
+            <td class="p-4 text-slate-600">游戏操作、点击或语音回应出现延迟。</td>
+          </tr>
+          <tr class="border-t border-slate-200 bg-slate-50">
+            <td class="p-4 font-bold text-slate-900">抖动</td>
+            <td class="p-4 text-slate-600">延迟随时间变化的幅度。</td>
+            <td class="p-4 text-slate-600">通话断续、游戏角色回弹、卡顿或响应忽快忽慢。</td>
+          </tr>
+          <tr class="border-t border-slate-200">
+            <td class="p-4 font-bold text-slate-900">丢包</td>
+            <td class="p-4 text-slate-600">有多少数据未能到达目的地。</td>
+            <td class="p-4 text-slate-600">声音断续、掉帧、操作失败或流媒体中断。</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="field-note">
+      <h2>哪一项读数变了？</h2>
+      <p>使用同一部手机、同一台服务器，在同一 Wi-Fi 位置测试相同时长。分别将后三行与首行比较。示例每次只改变一项指标，方便选择下一步检查。</p>
+      <table>
+        <caption>示例 · 用同一基准做三组对照</caption>
+        <thead><tr><th scope="col">场景</th><th scope="col">Ping 值 / 抖动</th><th scope="col">丢包率</th><th scope="col">下一项检查</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">基准</th><td>28 / 3 ms</td><td>0%</td><td>通话清晰</td></tr>
+          <tr><th scope="row">延迟</th><td>96 / 3 ms</td><td>0%</td><td>避开高峰期复测。</td></tr>
+          <tr><th scope="row">波动</th><td>28 / 18 ms</td><td>0%</td><td>暂停上传后复测。</td></tr>
+          <tr><th scope="row">丢包率</th><td>28 / 3 ms</td><td>2%</td><td>检查回复是否连续缺失。</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="field-note">
+      <h2>下载很快，通话却断断续续</h2>
+      <p>保持手机、测试目标、网络和位置一致。在测试通话前后进行相同检查，记录下载速度、往返时间、抖动和丢包率。通话期间避免进行完整测速。</p>
+      <table>
+        <caption>测试通话前后的网络指标示例</caption>
+        <thead><tr><th scope="col">检查时点</th><th scope="col">下载速度</th><th scope="col">Ping 值 / 抖动</th><th scope="col">丢包率</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">通话前</th><td>110 Mbps</td><td>28 / 3 ms</td><td>0%</td></tr>
+          <tr><th scope="row">通话后</th><td>112 Mbps</td><td>29 / 18 ms</td><td>2%</td></tr>
+          <tr><th scope="row">复测</th><td>111 Mbps</td><td>28 / 4 ms</td><td>0%</td></tr>
+        </tbody>
+      </table>
+      <p>下载速度几乎没变。第二次检查记录到更大的时延波动和更多缺失的回复。仅凭通话后的一次测量，无法证明通话期间发生了什么。可以使用 <a href="./what-is-good-jitter-for-video-calls.html">测试通话指南</a> ，检查语音中断是否与这种变化同时出现。</p>
+    </section>
+
+    <section class="mt-12 rounded-3xl bg-white p-8 shadow-sm ring-1 ring-slate-200">
+      <h2 class="text-[2.35rem] font-extrabold leading-[1.04] tracking-[-0.03em] text-slate-900">相关指南</h2>
+      <div class="mt-6 grid gap-4 md:grid-cols-2">
+        <a href="./what-is-ping.html" class="rounded-2xl border border-slate-200 p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
+          <h3 class="text-[1.15rem] font-extrabold text-slate-900">什么是 Ping 值？</h3>
+          <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">需要了解延迟的基本概念时，请从这里开始。</p>
+        </a>
+        <a href="./packet-loss-vs-jitter.html" class="rounded-2xl border border-slate-200 p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
+          <h3 class="text-[1.15rem] font-extrabold text-slate-900">丢包与抖动的区别</h3>
+          <p class="mt-2 text-[0.98rem] leading-8 text-slate-600">深入了解时延波动与数据丢失的区别。</p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="speed-footer">
+    <nav aria-label="产品与法律信息">
+      <a href="./about.html">关于 LizSpeedTest</a>
+      <a href="./changelog.html">更新日志</a>
+      <a href="./privacy.html">Android 应用隐私政策</a>
+      <a href="./terms.html">Android 应用服务条款</a>
+      <a href="https://lizmediaapp.com/zh/privacy/">网站隐私政策</a><!--language:start--> <a data-privacy-choices="" href="https://lizmediaapp.com/zh/privacy/#choices">隐私与 Cookie 设置</a><!--language:end-->
+      <a href="https://lizmediaapp.com/zh/terms/">网站使用条款</a>
+    </nav>
+  </footer>
+
+
+</body></html>

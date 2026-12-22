@@ -1,0 +1,584 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+      // canonical-host-redirect
+      (function () {
+        var canonicalHost = 'speed.lizmediaapp.com';
+        var host = window.location.hostname.toLowerCase();
+        var path = window.location.pathname || '/';
+        var search = window.location.search || '';
+        var hash = window.location.hash || '';
+
+        var targetHost = host;
+        var shouldRedirect = false;
+
+        if (host === 'lizmediaapp.github.io') {
+          targetHost = canonicalHost;
+          path = path.replace(/^\/speed(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host === 'www.speed.lizmediaapp.com') {
+          targetHost = canonicalHost;
+          shouldRedirect = true;
+        } else if ((host === 'lizmediaapp.com' || host === 'www.lizmediaapp.com') && (path === '/speed' || path.indexOf('/speed/') === 0)) {
+          targetHost = canonicalHost;
+          path = path.replace(/^\/speed(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host === canonicalHost && (path === '/speed' || path.indexOf('/speed/') === 0)) {
+          path = path.replace(/^\/speed(?=\/|$)/, '') || '/';
+          shouldRedirect = true;
+        } else if (host !== canonicalHost) {
+          return;
+        }
+
+        if (path === '/index.html') {
+          path = '/';
+          shouldRedirect = true;
+        } else if (/\/index\.html$/.test(path)) {
+          path = path.replace(/\/index\.html$/, '/');
+          shouldRedirect = true;
+        }
+
+        if (host === canonicalHost && window.location.protocol !== 'https:') {
+          shouldRedirect = true;
+        }
+
+        var target = 'https://' + targetHost + path + search + hash;
+        if (shouldRedirect && target !== window.location.href) {
+          window.location.replace(target);
+        }
+      })();
+    </script>
+<meta name="robots" content="index,follow,max-image-preview:large">
+    <title>隐私政策 - LizSpeedTest</title>
+    <meta name="description" content="了解 LizSpeedTest 如何处理本地测速历史、Wi-Fi 元数据、Firebase、Google 移动广告、广告同意、订阅及 Android 权限。">
+    <link rel="canonical" href="https://speed.lizmediaapp.com/zh/privacy.html">
+    <meta property="og:title" content="隐私政策 - LizSpeedTest">
+    <meta property="og:description" content="了解 LizSpeedTest 如何处理本地历史记录、Wi-Fi 信息、Firebase、AdMob、同意选择、订阅和隐私权相关事项。">
+    <meta property="og:url" content="https://speed.lizmediaapp.com/zh/privacy.html">
+    <meta property="og:type" content="article">
+  <meta property="og:image" content="https://speed.lizmediaapp.com/image/lizspeed-logo.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="隐私政策 - LizSpeedTest">
+  <meta name="twitter:description" content="了解 LizSpeedTest 在本地存储的内容、使用的 Google 服务以及可用的广告和隐私选项。">
+  <meta name="twitter:image" content="https://speed.lizmediaapp.com/image/lizspeed-logo.png">
+  <link rel="icon" type="image/x-icon" href="../image/icon.ico">
+    <link rel="stylesheet" href="../assets/static-tailwind.css">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"隐私政策 - LizSpeedTest","url":"https://speed.lizmediaapp.com/zh/privacy.html","description":"了解 LizSpeedTest 如何处理本地测速历史、Wi-Fi 元数据、Firebase、Google 移动广告、广告同意、订阅及 Android 权限。","inLanguage":"zh-CN"}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://speed.lizmediaapp.com/zh/"},{"@type":"ListItem","position":2,"name":"隐私政策","item":"https://speed.lizmediaapp.com/zh/privacy.html"}]}</script>
+    <style>
+        body{font-family:'Plus Jakarta Sans',sans-serif;}
+    </style><script src="../assets/back-to-top.js" defer=""></script>
+  <link rel="stylesheet" href="../assets/guides.css">
+<!--language:start--><link rel="alternate" hreflang="en" href="https://speed.lizmediaapp.com/privacy.html" data-local-href="../privacy.html">
+    <link rel="alternate" hreflang="zh-CN" href="https://speed.lizmediaapp.com/zh/privacy.html" data-local-href="./privacy.html">
+    <link rel="alternate" hreflang="x-default" href="https://speed.lizmediaapp.com/privacy.html">
+    <link rel="stylesheet" href="../language.css?v=823800057d71">
+    <link rel="stylesheet" href="../privacy.css?v=fd98bb13594d">
+    <script data-site="speed" src="../language.js?v=abb76b13ddd5"></script>
+    <script defer data-site="speed" src="../privacy.js?v=d7477cb23523"></script>
+    <link rel="stylesheet" href="../fonts/jakarta.css"><!--language:end--></head>
+<body class="min-h-screen bg-white">
+<header class="speed-header">
+    <a class="brand" href="./"><img src="../image/lizspeed-logo.png" alt="" width="40" height="40">LizSpeedTest</a>
+    <nav aria-label="主导航">
+      <a href="./">首页</a>
+      <a href="./guides.html">指南</a>
+      <a href="./help.html">帮助</a>
+      <a href="./about.html">关于</a>
+    </nav>
+    <a class="store" href="https://play.google.com/store/apps/details?id=io.vicp.pomok.liz.speed"><img src="../image/google-play-zh-cn.png" alt="从 Google Play 下载 LizSpeedTest" width="150" height="45"></a>
+  </header>
+    <main class="app-legal max-w-4xl mx-auto px-4 pt-48 pb-12 sm:px-6 sm:pt-44"><!--language:start--><div class="language-row"><a href="../privacy.html?viewLang=en" hreflang="en">中文译文 · 查看英文原文</a><details class="language-picker" data-language-switch=""><summary aria-label="选择语言，当前为简体中文"><span aria-hidden="true">简中</span></summary><div><a href="?lang=system" data-language="system" hidden="">跟随系统</a><a href="./privacy.html?lang=zh-CN" hrefLang="zh-CN" lang="zh-CN" data-language="zh-CN">简体中文</a><a href="../privacy.html?lang=en" hrefLang="en" lang="en" data-language="en">English</a></div></details></div><!--language:end-->
+
+        <h1 class="mb-4 text-[2.85rem] font-extrabold leading-[1.02] tracking-[-0.06em] text-primary">隐私政策</h1>
+        <aside class="scope">本文适用于 Android 应用。有关网站浏览的信息，请参阅 <a href="https://lizmediaapp.com/zh/privacy/">网站隐私政策</a> 和 <a href="https://lizmediaapp.com/zh/terms/">网站使用条款</a>。</aside>
+        <p class="text-sm text-text-muted mb-2">最近更新于 2026 年 12 月 16 日</p>
+        <p class="text-sm text-text-muted mb-10">包名： <code class="bg-slate-100 px-1 rounded">io.vicp.pomok.liz.speed</code></p>
+
+        <!-- Quick opt-out summary -->
+        <div class="mb-10 bg-blue-50 border border-blue-200 rounded-xl p-5 text-sm">
+            <p class="font-bold text-slate-800 mb-3">🚩 选择退出权一览</p>
+            <ul class="space-y-2 text-slate-700">
+                <li><strong>停止保存测速历史：</strong> 应用内 → <strong>设置 → 保存历史记录</strong> （关闭开关）</li>
+                <li><strong>停止后台自动测速：</strong> 应用内 → <strong>设置 → 自动测速</strong> （关闭开关）</li>
+                <li><strong>管理广告同意：</strong> 如果你所在地区提供该入口，请打开应用内的 <strong>设置 → 广告隐私选项</strong> 。表单由 Google 用户消息传递平台（UMP）提供。</li>
+                <li><strong>出售个人数据：</strong> 我们 <strong>不会</strong> 出售你的个人数据。你无需采取任何操作。</li>
+                <li><strong>移除广告：</strong> 有效的 <strong>无广告版（No Ads）</strong> 或 <strong>专业版（Pro）</strong> 订阅会停用横幅、开屏和原生广告。激励广告仅面向免费版用户，由用户主动发起。</li>
+                <li><strong>画像分析与自动化决策：</strong> 我们 <strong>不会</strong> 利用任何分析结果作出对你产生法律效力或重大影响的自动化决策。你无需采取任何操作。</li>
+            </ul>
+        </div>
+
+        <div class="space-y-10 text-[0.98rem] leading-8 text-text-muted">
+
+            <!-- 1 -->
+            <section>
+                <h2 class="mb-3 text-[2rem] font-extrabold leading-[1.04] tracking-[-0.05em] text-slate-800">1. 引言</h2>
+                <p class="mb-3">
+                    欢迎使用 <strong>LizSpeedTest</strong> （以下简称“我们”），本应用由 <strong>Liz Media</strong>开发。我们致力于保护你的隐私。本隐私政策说明你使用我们的 Android 应用时，我们收集哪些信息、如何使用这些信息，以及你对这些信息享有哪些权利。
+                </p>
+                <p>
+                    下载并使用 LizSpeedTest 即表示你同意我们依照本政策收集和使用信息。
+                </p>
+            </section>
+
+            <!-- 2 -->
+            <section>
+                <h2 class="mb-3 text-[2rem] font-extrabold leading-[1.04] tracking-[-0.05em] text-slate-800">2. 我们收集的信息</h2>
+
+                <h3 class="mt-4 mb-2 text-[1.28rem] font-extrabold tracking-[-0.03em] text-slate-700">2.1 保存在设备本地的信息</h3>
+                <p class="mb-3">以下数据保存在设备的应用本地存储中（Room 数据库或 DataStore）， <strong>绝不会传输至我们的服务器</strong>：</p>
+                <ul class="list-disc list-inside space-y-2 ml-4">
+                    <li><strong>测速结果：</strong> 每次测速记录的下载速度、上传速度、ping 值（延迟）、抖动和丢包率。免费用户最多可保存 <strong>20</strong> 条结果，Pro 订阅用户最多可保存 <strong>300</strong> 条结果。达到上限时，系统会自动移除最早的记录。</li>
+                    <li><strong>服务器信息：</strong> 每次测速所用服务器的名称及所在城市。</li>
+                    <li><strong>网络元数据：</strong> 测速时由测速服务器返回的公网 IP 地址和互联网服务提供商（ISP）名称。这些信息仅保存在本地，我们不会收集。</li>
+                    <li><strong>Wi-Fi 网络元数据：</strong> 如果测速时通过 Wi-Fi 连接，应用会读取并保存你的 <strong>Wi-Fi SSID</strong> （网络名称）、 <strong>频段</strong> （2.4 / 5 / 6 GHz）、 <strong>信号强度（RSSI，单位为 dBm）</strong>和 <strong>信道号</strong> ，并与测速结果一同存储。这些数据仅保存在你的设备上，导出 CSV 时也会包含。Wi-Fi SSID 可能关联到家庭或工作网络，因此可能被视为敏感信息。</li>
+                    <li><strong>测速时间戳：</strong> 每次测速完成的日期和时间。</li>
+                    <li><strong>应用偏好：</strong> 你选择的语言、速度单位、连接模式（单线程或多线程）、速度刻度、同意状态、订阅状态、广告奖励解锁情况以及保存历史记录开关，均通过 Android DataStore 保存在本地。</li>
+                </ul>
+                <div class="mt-3 text-sm bg-amber-50 border border-amber-200 rounded-lg p-3">
+                    <strong>Android 备份说明：</strong> LizSpeedTest 明确将 Room 测速历史数据库及其日志文件排除在 Android 云备份和设备间传输之外。根据你的设备和 Google 备份设置，Android 仍可能备份符合条件的应用偏好。你可以在 Android 设置中管理设备备份。
+                </div>
+
+                <h3 class="text-lg font-bold text-slate-700 mt-6 mb-2">2.2 测速期间传输的信息</h3>
+                <p class="mb-3">
+                    你可以手动测速，也可以设置定时测速（见第 2.3 节）。测速时，应用会连接第三方测速服务器。连接过程中会发生以下情况。
+                </p>
+                <ul class="list-disc list-inside space-y-2 ml-4">
+                    <li><strong>你的公网 IP 地址</strong> 会作为测速所需的标准 TCP/IP 连接的一部分发送至测速服务器。这在技术上必不可少，任何测速都无法避免。</li>
+                    <li><strong>测速数据包：</strong> 应用与测速服务器交换匿名的下载和上传数据，仅用于测量连接速度。这些数据包不含个人信息。</li>
+                    <li><strong>服务器配置请求：</strong> 应用会从测速服务的公开 API 获取可用测速服务器列表及你的大致地理位置（根据 IP 地址推算）。</li>
+                </ul>
+
+                <h3 class="text-lg font-bold text-slate-700 mt-6 mb-2">2.3 后台自动测速</h3>
+                <p class="mb-3">
+                    如果你启用设置中的 <strong>自动测速</strong> 功能，应用会使用 Android WorkManager 按计划在后台自动测速。应用还会注册 <strong>RECEIVE_BOOT_COMPLETED</strong> 广播，以便设备重启后重新安排后台测速。每次后台测速收集和存储的数据与手动测速相同（见第 2.1 节），包括使用 Wi-Fi 连接时的 Wi-Fi 网络元数据。后台测速可能通过推送通知发送结果，你可以随时在设备的以下位置撤销通知权限： <strong>设置 → 应用 → LizSpeedTest → 通知</strong>。
+                </p>
+
+                <h3 class="text-lg font-bold text-slate-700 mt-6 mb-2">2.4 我们不会收集的信息</h3>
+                <ul class="list-disc list-inside space-y-2 ml-4">
+                    <li>我们 <strong>不会</strong> 收集你的姓名、电子邮件地址、电话号码或任何账号信息。</li>
+                    <li>我们 <strong>不会</strong> 使用 GPS、申请后台定位权限或收集你的实际位置。在 Android 12 及更早版本中，Android 要求应用获得前台定位权限才能读取 Wi-Fi 扫描结果和连接详情，详见第 3 节。</li>
+                    <li>我们 <strong>不会</strong> 访问你的联系人、相机、麦克风或用户文件。</li>
+                    <li>我们 <strong>不会</strong> 利用应用数据作出具有法律效力或类似重大影响的自动化决策。</li>
+                    <li>我们 <strong>不会</strong> 将你的个人数据出售给任何第三方。</li>
+                    <li>我们 <strong>不会</strong> 与第三方共享你的个人数据，下文第 7 节（第三方服务）所述情形除外。</li>
+                </ul>
+            </section>
+
+            <!-- 3 -->
+            <section>
+                <h2 class="mb-3 text-[2rem] font-extrabold leading-[1.04] tracking-[-0.05em] text-slate-800">3. 使用的权限</h2>
+                <p class="mb-3">LizSpeedTest 声明了以下 Android 权限。</p>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50">
+                                <th class="text-left p-3 border border-slate-200 font-bold text-slate-700">权限</th>
+                                <th class="text-left p-3 border border-slate-200 font-bold text-slate-700">类型</th>
+                                <th class="text-left p-3 border border-slate-200 font-bold text-slate-700">用途</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="p-3 border border-slate-200 font-mono text-xs">INTERNET</td>
+                                <td class="p-3 border border-slate-200 text-xs">普通权限</td>
+                                <td class="p-3 border border-slate-200">用于连接测速服务器并测量下载和上传速度。</td>
+                            </tr>
+                            <tr class="bg-slate-50">
+                                <td class="p-3 border border-slate-200 font-mono text-xs">ACCESS_NETWORK_STATE</td>
+                                <td class="p-3 border border-slate-200 text-xs">普通权限</td>
+                                <td class="p-3 border border-slate-200">在开始测速前检查网络连接是否可用。</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 border border-slate-200 font-mono text-xs">ACCESS_WIFI_STATE</td>
+                                <td class="p-3 border border-slate-200 text-xs">普通权限</td>
+                                <td class="p-3 border border-slate-200">读取 Wi-Fi 连接详情，包括 <strong>SSID</strong>、 <strong>频段</strong> （2.4 / 5 / 6 GHz）、 <strong>信号强度（RSSI）</strong>和 <strong>信道号</strong>，以显示网络环境并支持 Wi-Fi 勘测功能。</td>
+                            </tr>
+                            <tr class="bg-slate-50">
+                                <td class="p-3 border border-slate-200 font-mono text-xs">ACCESS_COARSE_LOCATION / ACCESS_FINE_LOCATION</td>
+                                <td class="p-3 border border-slate-200 text-xs text-red-600 font-semibold">运行时权限（仅限 Android 12 及更早版本）</td>
+                                <td class="p-3 border border-slate-200">在 Android 12 及更早版本中，应用须获得前台定位权限才能访问 Wi-Fi 扫描结果和连接详情。LizSpeedTest 仅将此权限用于 Wi-Fi 信息和勘测功能，不使用 GPS，也不申请后台定位权限。应用清单已将这些权限的适用版本上限设为 Android 12。</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 border border-slate-200 font-mono text-xs">NEARBY_WIFI_DEVICES</td>
+                                <td class="p-3 border border-slate-200 text-xs text-red-600 font-semibold">运行时权限（Android 13 及以上版本）</td>
+                                <td class="p-3 border border-slate-200">允许应用在 Android 13 及以上版本访问附近的 Wi-Fi 信息。声明此权限时使用了 <code>neverForLocation</code> 标记，因为本应用不会利用此权限推断实际位置。</td>
+                            </tr>
+                            <tr class="bg-slate-50">
+                                <td class="p-3 border border-slate-200 font-mono text-xs">POST_NOTIFICATIONS</td>
+                                <td class="p-3 border border-slate-200 text-xs text-red-600 font-semibold">危险权限（Android 13 及以上版本）</td>
+                                <td class="p-3 border border-slate-200">发送推送通知以提供后台自动测速结果。在 Android 13 及以上版本运行时申请。你可以随时拒绝或撤销此权限，不影响核心测速功能。</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 border border-slate-200 font-mono text-xs">RECEIVE_BOOT_COMPLETED</td>
+                                <td class="p-3 border border-slate-200 text-xs">普通权限</td>
+                                <td class="p-3 border border-slate-200">允许应用在设备重启后通过 WorkManager 重新安排后台自动测速任务，恢复此前配置的自动测速，无需你再次打开应用。</td>
+                            </tr>
+                            <tr class="bg-slate-50">
+                                <td class="p-3 border border-slate-200 font-mono text-xs">AD_ID / 广告服务权限</td>
+                                <td class="p-3 border border-slate-200 text-xs">普通权限，由 Google 移动广告依赖项提供</td>
+                                <td class="p-3 border border-slate-200">在你的同意选择和当地法律允许的范围内，用于广告衡量、防欺诈、归因及广告个性化。</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 border border-slate-200 font-mono text-xs">com.android.vending.BILLING</td>
+                                <td class="p-3 border border-slate-200 text-xs">普通权限</td>
+                                <td class="p-3 border border-slate-200">连接 Google Play 结算服务，用于购买、验证、恢复及管理 No Ads 或 Pro 订阅。</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="mt-3 text-sm">仅在相关功能需要时申请 Wi-Fi 和通知权限。你可以在 Android 设置中拒绝或撤销这些权限。本应用不申请联系人、存储、相机、麦克风或后台定位权限。</p>
+            </section>
+
+            <!-- 4 -->
+            <section>
+                <h2 class="mb-3 text-[2rem] font-extrabold leading-[1.04] tracking-[-0.05em] text-slate-800">4. 数据保留和删除</h2>
+                <ul class="list-disc list-inside space-y-2 ml-4">
+                    <li><strong>测速历史：</strong> 在设备本地的 Room 数据库中存储。免费用户最多保留 <strong>20</strong> 条记录，Pro 订阅用户最多保留 <strong>300</strong> 条记录。达到上限时，系统自动移除最早的记录。你可以随时在历史记录页面手动删除单条记录或清空所有历史记录。</li>
+                    <li><strong>应用偏好：</strong> 通过 Android DataStore 保存在本地，卸载应用时清除。</li>
+                    <li><strong>Android 备份：</strong> Room 测速历史数据库不参与 Android 云备份或设备间传输。Android 备份可能根据你的设备设置处理符合条件的偏好。</li>
+                    <li><strong>第三方处理：</strong> Liz Media 不为本应用运营账号数据库。Google 和测速基础设施提供方可能依据各自政策保留数据，详见第 7 节。</li>
+                </ul>
+            </section>
+
+            <!-- 5 -->
+            <section>
+                <h2 class="mb-3 text-[2rem] font-extrabold leading-[1.04] tracking-[-0.05em] text-slate-800">5. 儿童隐私</h2>
+                <p>
+                    LizSpeedTest 不会在知情的情况下收集未满 13 岁（或你所在司法辖区适用年龄门槛）儿童的任何个人信息。本应用为通用网络工具，不面向儿童。如果你认为孩子通过本应用提供了个人信息，请联系我们，我们会采取适当措施。
+                </p>
+            </section>
+
+            <!-- 6 -->
+            <section>
+                <h2 class="mb-3 text-[2rem] font-extrabold leading-[1.04] tracking-[-0.05em] text-slate-800">6. 数据安全</h2>
+                <p>
+                    本地测速历史和偏好保存在应用的沙盒存储中，受 Android 应用安全机制保护。本应用不运营 Liz Media 账号数据库。传输至 Google 和测速服务提供方的信息受各提供方的安全措施保护。
+                </p>
+            </section>
+
+            <!-- 7 -->
+            <section>
+                <h2 class="mb-3 text-[2rem] font-extrabold leading-[1.04] tracking-[-0.05em] text-slate-800">7. 第三方服务</h2>
+
+                <h3 class="text-lg font-bold text-slate-700 mt-2 mb-2">7.1 测速基础设施</h3>
+                <p class="mb-3">
+                    本应用连接至全球分布的 <strong>第三方测速服务器</strong> 进行测量。你可以点击“开始”手动测速。开启“自动测速”并设定时间后，应用也可以按计划在后台自动测速，无需每次点击“开始”。连接时仅传输测速所需的技术数据（你的 IP 地址和测速数据包），详见第 2.2 节。
+                </p>
+
+                <h3 class="mt-4 mb-2 text-[1.28rem] font-extrabold tracking-[-0.03em] text-slate-700">7.2 使用情况分析（Google Firebase Analytics）</h3>
+                <p class="mb-3">
+                    我们使用 <strong>Google Firebase Analytics</strong> 收集使用统计，帮助我们了解用户如何使用应用并改进功能。Firebase Analytics 可能收集以下信息。
+                </p>
+                <ul class="list-disc list-inside space-y-1 ml-4 mb-3">
+                    <li>假名化的设备标识符和应用实例 ID</li>
+                    <li>应用版本、设备型号和操作系统版本</li>
+                    <li>页面浏览情况和一般交互事件（不含个人内容）</li>
+                </ul>
+                <p class="mb-2">这些数据发送至 Google，适用 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" class="text-primary underline">Google 隐私政策</a>。我们能查看的报告用于产品分析，无意通过姓名识别你的身份。</p>
+
+                <h3 class="mt-4 mb-2 text-[1.28rem] font-extrabold tracking-[-0.03em] text-slate-700">7.3 崩溃报告（Firebase Crashlytics）</h3>
+                <p class="mb-3">
+                    我们使用 <strong>Firebase Crashlytics</strong> 在应用发生错误时自动收集崩溃报告。崩溃报告可能包含以下内容。
+                </p>
+                <ul class="list-disc list-inside space-y-1 ml-4 mb-3">
+                    <li>堆栈跟踪和错误消息（不含用户个人数据）</li>
+                    <li>崩溃时的设备型号、操作系统版本和应用版本</li>
+                    <li>假名化的安装 ID</li>
+                </ul>
+                <p class="mb-2">崩溃数据发送至 Google，适用 <a href="https://policies.google.com/privacy" target="_blank" class="text-primary underline">Google 隐私政策</a>。这些数据仅用于识别和修复错误。</p>
+
+                <h3 class="mt-4 mb-2 text-[1.28rem] font-extrabold tracking-[-0.03em] text-slate-700">7.4 性能监控（Firebase Performance）</h3>
+                <p class="mb-3">
+                    我们使用 <strong>Firebase Performance Monitoring</strong> 收集性能指标，帮助我们识别和解决性能瓶颈。性能监控服务可能收集以下信息。
+                </p>
+                <ul class="list-disc list-inside space-y-1 ml-4 mb-3">
+                    <li>网络请求耗时和响应大小（不含请求正文或个人内容）</li>
+                    <li>屏幕渲染性能（帧率、慢帧及冻结帧）</li>
+                    <li>应用启动时间和自定义跟踪时长</li>
+                    <li>设备型号、操作系统版本和应用版本</li>
+                </ul>
+                <p class="mb-2">性能数据发送至 Google，适用 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" class="text-primary underline">Google 隐私政策</a>。我们使用生成的报告诊断应用和网络的整体性能。</p>
+
+                <h3 class="mt-4 mb-2 text-[1.28rem] font-extrabold tracking-[-0.03em] text-slate-700">7.5 广告</h3>
+                <p class="mb-3">
+                    免费版使用 <strong>Google 移动广告（AdMob）</strong> ，可能显示自适应横幅广告、开屏广告和原生广告。免费版用户还可以选择观看激励广告，解锁额外的历史记录容量或临时导出权限。激励广告绝不会自动播放。
+                </p>
+                <p class="mb-3">根据你的设备、所在地区和同意选择，Google 移动广告可能处理你的 IP 地址、设备和广告标识符、应用交互、诊断信息及根据 IP 地址推算的大致位置等信息。Google 可能使用这些信息进行广告投放、衡量、防欺诈及在允许的情况下实现个性化。参阅 <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer" class="text-primary underline">Google 如何将信息用于广告</a>。</p>
+                <p>有效的 <strong>无广告版（No Ads）</strong> 或 <strong>专业版（Pro）</strong> 订阅会停用横幅、开屏和原生广告。仅免费版用户可使用激励广告入口。</p>
+
+                <h3 class="mt-4 mb-2 text-[1.28rem] font-extrabold tracking-[-0.03em] text-slate-700">7.6 广告同意（Google UMP）</h3>
+                <p class="mb-3">本应用使用 Google 用户消息传递平台（UMP），在有要求时征求并保存广告同意选择。仅当你已接受应用自身的隐私协议且 UMP 表明可以请求广告时，应用才会请求广告。如有相应入口，你可通过以下路径重新查看选择： <strong>设置 → 广告隐私选项</strong>。</p>
+
+                <h3 class="mt-4 mb-2 text-[1.28rem] font-extrabold tracking-[-0.03em] text-slate-700">7.7 Google Play 结算服务</h3>
+                <p>购买和订阅由以下服务处理： <strong>Google Play</strong>。Google 接收并处理完成交易所需的付款和账号信息。LizSpeedTest 接收授予和恢复权益所需的购买令牌、产品标识符、订阅状态及验证时间戳，应用不会收到你完整的支付卡资料。Google Play 的处理适用 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" class="text-primary underline">Google 隐私政策</a>。</p>
+            </section>
+
+            <!-- 8 -->
+            <section>
+                <h2 class="mb-3 text-[2rem] font-extrabold leading-[1.04] tracking-[-0.05em] text-slate-800">8. 你的权利</h2>
+                <p class="mb-3">你可能因所在地不同而享有相应的个人数据权利。LizSpeedTest 将测速历史保存在你的设备本地，因此许多操作可以直接在应用中完成。Google 服务处理的数据还适用 Google 的隐私控制措施和相关法律。</p>
+
+                <h3 class="mt-4 mb-2 text-[1.28rem] font-extrabold tracking-[-0.03em] text-slate-700">8.1 一般权利（所有用户）</h3>
+                <ul class="list-disc list-inside space-y-2 ml-4 mb-4">
+                    <li><strong>访问权：</strong> 你可以直接在自己的设备上访问 LizSpeedTest 存储的所有数据，也可以随时在历史记录页面查看全部测速历史。</li>
+                    <li><strong>更正或修正权：</strong> 如果你认为本地数据不准确，可以删除错误记录并重新测速。我们不在服务器端为你保留记录。</li>
+                    <li><strong>删除权：</strong> 你可以随时删除单条测速结果、清空全部历史记录，或卸载应用以移除本地存储的所有数据。</li>
+                    <li><strong>选择停止保存历史记录的权利：</strong> 你可随时通过以下路径关闭测速历史记录： <strong>设置 → 保存历史记录</strong>。</li>
+                    <li><strong>选择停止后台测速的权利：</strong> 你可随时通过应用中的以下路径关闭后台自动测速： <strong>设置 → 自动测速</strong>。你还可在以下位置撤销通知权限： <strong>设置 → 应用 → LizSpeedTest → 通知</strong> ，以停止接收后台测速结果提醒。</li>
+                    <li><strong>数据共享知情权：</strong> 你有权了解哪些个人数据被共享及与谁共享。完整说明请参阅第 7 节（第三方服务）和第 10 节（Google Play 数据安全）。我们 <strong>不会</strong> 出售你的个人数据。</li>
+                    <li><strong>广告隐私选项：</strong> 如果 Google 要求或提供隐私选项表单，请打开 <strong>设置 → 广告隐私选项</strong> 查看或更改广告同意选择。你也可以购买 No Ads 或 Pro，以停用应用中的广告位。</li>
+                    <li><strong>第三方数据请求：</strong> 对于由 Google 服务控制的数据，你可能需要通过 Google 隐私控制项提出请求。你可以联系 <a href="mailto:lizmediaapp@gmail.com" class="text-primary underline">lizmediaapp@gmail.com</a> ，请我们协助确认相关服务提供方。</li>
+                    <li><strong>投诉权：</strong> 如果你认为隐私权受到侵犯，你有权向当地数据保护监管机构投诉。</li>
+                </ul>
+
+                <h3 class="mt-4 mb-2 text-[1.28rem] font-extrabold tracking-[-0.03em] text-slate-700">8.2 欧盟和欧洲经济区用户的 GDPR 权利</h3>
+                <p class="mb-2">如果你位于欧盟或欧洲经济区，保障你下列权利的法规是 <strong>《通用数据保护条例》（GDPR）</strong>：</p>
+                <ul class="list-disc list-inside space-y-2 ml-4 mb-3">
+                    <li><strong>访问权（第 15 条）：</strong> 请求确认并访问我们持有的有关你的个人数据。</li>
+                    <li><strong>更正权（第 16 条）：</strong> 申请更正不准确或不完整的个人数据。</li>
+                    <li><strong>删除权或“被遗忘权”（第 17 条）：</strong> 在特定条件下申请删除你的个人数据。</li>
+                    <li><strong>限制处理权（第 18 条）：</strong> 在特定条件下申请限制对你数据的处理。</li>
+                    <li><strong>数据可携带权（第 20 条）：</strong> 以机器可读格式获取你的个人数据副本。</li>
+                    <li><strong>反对权（第 21 条）：</strong> 反对基于合法利益处理你的个人数据。</li>
+                    <li><strong>不受自动化决策约束的权利（第 22 条）：</strong> 我们不开展自动化决策或画像分析。</li>
+                    <li><strong>投诉权（第 77 条）：</strong> 向所在欧盟成员国的数据保护机构（监管机构）投诉。欧盟数据保护机构名单见 <a href="https://edpb.europa.eu/about-edpb/about-edpb/members_en" target="_blank" class="text-primary underline">edpb.europa.eu</a>。</li>
+                </ul>
+                <p class="mb-4 text-sm text-slate-500">对于由 Google 持有的数据（Firebase Analytics / Crashlytics），请使用 <a href="https://myaccount.google.com/data-and-privacy" target="_blank" class="text-primary underline">Google 数据和隐私</a> 工具，或查看 <a href="https://policies.google.com/privacy" target="_blank" class="text-primary underline">Google 隐私政策</a>。</p>
+
+                <h3 class="mt-4 mb-2 text-[1.28rem] font-extrabold tracking-[-0.03em] text-slate-700">8.3 加利福尼亚州居民的 CCPA / CPRA 权利</h3>
+                <p class="mb-2">如果你是加利福尼亚州居民，你享有下列权利，依据为 <strong>《加利福尼亚州消费者隐私法》（CCPA）</strong> 以及 <strong>《加利福尼亚州隐私权法》（CPRA）</strong>：</p>
+                <ul class="list-disc list-inside space-y-2 ml-4 mb-3">
+                    <li><strong>知情权：</strong> 有权了解我们收集、使用、披露或出售了哪些与你有关的个人信息（包括类别、具体内容和目的）。</li>
+                    <li><strong>删除权：</strong> 有权申请删除我们从你处收集的个人信息。</li>
+                    <li><strong>更正权：</strong> 有权更正我们保存的有关你的不准确信息。</li>
+                    <li><strong>选择退出出售或共享的权利：</strong> 我们 <strong>不会</strong> 为获取金钱而出售个人信息。免费版使用 Google 移动广告，该服务可能根据你所在地区及同意选择，为广告目的处理标识符和应用交互信息。请使用 <strong>设置 → 广告隐私选项</strong> （如有此入口）查看这些选择。</li>
+                    <li><strong>限制使用敏感个人信息的权利：</strong> 我们不收集 CPRA 所定义的敏感个人信息。</li>
+                    <li><strong>不受歧视的权利：</strong> 我们不会因你行使任何 CCPA 或 CPRA 权利而歧视你。</li>
+                </ul>
+                <p class="mb-4 text-sm text-slate-500">如需行使 CCPA 或 CPRA 权利，请联系 <a href="mailto:lizmediaapp@gmail.com" class="text-primary underline">lizmediaapp@gmail.com</a>。我们会在 45 个自然日内回复（如有合理必要，可再延长 45 天）。</p>
+
+                <h3 class="mt-4 mb-2 text-[1.28rem] font-extrabold tracking-[-0.03em] text-slate-700">8.4 弗吉尼亚州居民的 VCDPA 权利</h3>
+                <p class="mb-2">如果你是弗吉尼亚州居民，你享有下列权利，依据为 <strong>《弗吉尼亚州消费者数据保护法》（VCDPA）</strong> （《弗吉尼亚州法典注释版》第 59.1-571 条及后续条款）：</p>
+                <ul class="list-disc list-inside space-y-2 ml-4 mb-3">
+                    <li><strong>访问权：</strong> 确认我们是否处理你的个人数据并访问这些数据。 <em>行使方式：</em> 发送邮件至 <a href="mailto:lizmediaapp@gmail.com" class="text-primary underline">lizmediaapp@gmail.com</a> ，主题为“VCDPA Access Request”。</li>
+                    <li><strong>更正权：</strong> 更正个人数据中的错误。 <em>行使方式：</em> 对于本地存储的数据，请在应用内删除错误记录并重新测速。对于其他数据，请给我们发送邮件。</li>
+                    <li><strong>删除权：</strong> 申请删除我们收集的个人数据。 <em>行使方式：</em> 在应用内清除全部历史记录（历史记录页面 → 全部删除），或发送邮件至 <a href="mailto:lizmediaapp@gmail.com" class="text-primary underline">lizmediaapp@gmail.com</a> ，主题为“VCDPA Deletion Request”。</li>
+                    <li><strong>数据可携带权：</strong> 获取可携带的个人数据副本。 <em>行使方式：</em> 使用应用内 CSV 导出功能（历史记录页面 → 导出），或给我们发送邮件，申请获取我们所持数据的摘要。</li>
+                    <li><strong>选择退出定向广告的权利（《弗吉尼亚州法典注释版》第 59.1-578(C)(3)(i) 条）：</strong> 免费版使用 Google 移动广告。如果要求或提供广告隐私选项表单，请使用 <strong>设置 → 广告隐私选项</strong> 查看你的同意选择。</li>
+                    <li><strong>选择退出个人数据出售的权利（《弗吉尼亚州法典注释版》第 59.1-578(C)(3)(ii) 条）：</strong> <em>我们不会以获取金钱对价为目的</em> 向任何第三方出售个人数据。如需咨询这一做法，请联系 <a href="mailto:lizmediaapp@gmail.com" class="text-primary underline">lizmediaapp@gmail.com</a> ，主题为“VCDPA — Do Not Sell Inquiry”。</li>
+                    <li><strong>选择退出用于重大决策的画像分析的权利（《弗吉尼亚州法典注释版》第 59.1-578(C)(3)(iii) 条）：</strong> <em>我们不会使用个人数据进行画像分析</em> 以支持对你产生法律效力或类似重大影响的决策。</li>
+                    <li><strong>申诉权（《弗吉尼亚州法典注释版》第 59.1-578(D) 条）：</strong> 如果我们在 45 天内拒绝对你的权利请求采取行动，你可以发送邮件申诉，收件地址为 <a href="mailto:lizmediaapp@gmail.com" class="text-primary underline">lizmediaapp@gmail.com</a> ，主题为“VCDPA Appeal”。我们将在收到申诉后 60 天内回复。如果申诉被驳回，你可以向弗吉尼亚州总检察长投诉，网址为 <a href="https://www.oag.state.va.us/" target="_blank" rel="noopener noreferrer" class="text-primary underline">oag.state.va.us</a>。</li>
+                </ul>
+                <p class="mb-4 text-sm text-slate-500">如需行使任何 VCDPA 权利，请联系 <a href="mailto:lizmediaapp@gmail.com" class="text-primary underline">lizmediaapp@gmail.com</a>。我们会在 45 天内回复（经通知后可再延长 45 天）。</p>
+
+                <h3 class="mt-4 mb-2 text-[1.28rem] font-extrabold tracking-[-0.03em] text-slate-700">8.5 巴西用户的 LGPD 权利</h3>
+                <p class="mb-2">如果你位于巴西，你享有下列权利，依据为 <strong>《通用数据保护法》（Lei Geral de Proteção de Dados，LGPD）</strong>：</p>
+                <ul class="list-disc list-inside space-y-2 ml-4 mb-3">
+                    <li><strong>确认与访问权：</strong> 确认是否存在数据处理并访问你的个人数据。</li>
+                    <li><strong>更正权：</strong> 更正不完整、不准确或过时的个人数据。</li>
+                    <li><strong>匿名化、封锁或删除权：</strong> 申请对不必要、过量或不合规的个人数据进行匿名化、封锁或删除。</li>
+                    <li><strong>数据可携带权：</strong> 申请将你的个人数据转移至其他服务提供方。</li>
+                    <li><strong>删除权：</strong> 申请删除经你同意处理的个人数据。</li>
+                    <li><strong>共享情况知情权：</strong> 了解我们与哪些公共和私营实体共享你的个人数据。</li>
+                    <li><strong>有关同意的知情权：</strong> 获知你可以拒绝同意以及拒绝同意的后果。</li>
+                    <li><strong>撤销同意权：</strong> 你可以随时撤销对数据处理的同意（不影响撤销前已依法进行的处理）。</li>
+                    <li><strong>投诉权：</strong> 向巴西国家数据保护局（ANPD）投诉，网址为 <a href="https://www.gov.br/anpd" target="_blank" class="text-primary underline">gov.br/anpd</a>。</li>
+                </ul>
+                <p class="text-sm text-slate-500">如需行使 LGPD 权利，请联系 <a href="mailto:lizmediaapp@gmail.com" class="text-primary underline">lizmediaapp@gmail.com</a>。</p>
+            </section>
+
+            <!-- 8.6 -->
+            <section>
+                <h3 class="mt-4 mb-2 text-[1.28rem] font-extrabold tracking-[-0.03em] text-slate-700">8.6 日本用户的 APPI 权利（《个人信息保护法》）</h3>
+                <p class="mb-2">如果你位于日本，你享有下列权利，依据为 <strong>《个人信息保护法》（APPI）</strong>：</p>
+                <ul class="list-disc list-inside space-y-2 ml-4 mb-3">
+                    <li><strong>披露请求权（第 33 条）：</strong> 请求披露我们保存的有关你的个人信息。 <em>行使方式：</em> 发送邮件至 <a href="mailto:lizmediaapp@gmail.com" class="text-primary underline">lizmediaapp@gmail.com</a> ，主题为“APPI Disclosure Request”。我们会在合理期限内回复。</li>
+                    <li><strong>更正、补充或删除权（第 34 条）：</strong> 如果个人信息与事实不符，可申请更正、补充或删除。 <em>行使方式：</em> 对于本地存储的数据，请在应用内删除记录。对于其他数据，请给我们发送邮件。</li>
+                    <li><strong>停止使用或删除权（第 35 条）：</strong> 如果个人信息的处理违反 APPI，可申请停止使用或删除这些信息。 <em>行使方式：</em> 发送邮件至 <a href="mailto:lizmediaapp@gmail.com" class="text-primary underline">lizmediaapp@gmail.com</a> ，主题为“APPI Suspension Request”。</li>
+                    <li><strong>向第三方提供信息的限制（第 27 条第 (2) 款第 (vi) 项）：</strong> 与第三方共享个人信息时（Firebase 和 Google 服务见第 7 节），我们会确保有关共享符合 APPI。与 Google 共享的个人信息受 Google 数据处理条款约束。我们不会在未经识别的情况下或以规避 APPI 的方式向其他第三方提供个人信息。</li>
+                    <li><strong>使用目的通知（第 18 条第 (1)(h)(iv) 项及第 30 条）：</strong> 本政策第 9 节（数据处理的法律依据）详细说明了使用你个人信息的目的，我们也按要求在隐私政策中披露这些目的。主要目的是向你提供测速结果，并改善应用稳定性和性能。</li>
+                    <li><strong>向第三方提供信息：</strong> 第 7 节介绍了测速基础设施和 Google 服务（包括 Firebase、Google 移动广告、UMP 和 Google Play 结算服务）的处理方式。如需行使与 Google 控制的数据相关的权利，请使用 <a href="https://myaccount.google.com/data-and-privacy" target="_blank" rel="noopener noreferrer" class="text-primary underline">Google 数据和隐私控制项</a>。你可联系 <a href="mailto:lizmediaapp@gmail.com" class="text-primary underline">lizmediaapp@gmail.com</a> ，邮件主题为“APPI Privacy Request”，以获得帮助。</li>
+                </ul>
+                <p class="text-sm text-slate-500">如有 APPI 相关问题，请联系 <a href="mailto:lizmediaapp@gmail.com" class="text-primary underline">lizmediaapp@gmail.com</a>。你可通过以下网址联系日本个人信息保护委员会（PPC）： <a href="https://www.ppc.go.jp/en/" target="_blank" class="text-primary underline">ppc.go.jp</a>。</p>
+            </section>
+
+            <!-- 9 -->
+            <section>
+                <h2 class="mb-3 text-[2rem] font-extrabold leading-[1.04] tracking-[-0.05em] text-slate-800">9. 数据处理的法律依据</h2>
+                <p class="mb-3">对于所在司法辖区要求数据处理具有法律依据的用户（例如适用 GDPR 的欧盟和欧洲经济区用户，或适用 LGPD 的巴西用户），以下列出了各项处理活动的法律依据。</p>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50">
+                                <th class="text-left p-3 border border-slate-200 font-bold text-slate-700">处理活动</th>
+                                <th class="text-left p-3 border border-slate-200 font-bold text-slate-700">涉及的数据</th>
+                                <th class="text-left p-3 border border-slate-200 font-bold text-slate-700">法律依据</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="p-3 border border-slate-200">进行测速</td>
+                                <td class="p-3 border border-slate-200">IP 地址、测速数据包</td>
+                                <td class="p-3 border border-slate-200"><strong>合法利益</strong> 。为提供你明确请求的核心功能，这在技术上必不可少。</td>
+                            </tr>
+                            <tr class="bg-slate-50">
+                                <td class="p-3 border border-slate-200">在本地存储测速结果</td>
+                                <td class="p-3 border border-slate-200">速度结果、时间戳、服务器信息、IP 地址、ISP、Wi-Fi SSID、频段、RSSI 和信道</td>
+                                <td class="p-3 border border-slate-200"><strong>同意</strong> 。你可随时在“设置 → 保存历史记录”中关闭历史记录保存功能。仅在通过 Wi-Fi 连接时收集 Wi-Fi 元数据。</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 border border-slate-200">后台自动测速（WorkManager）</td>
+                                <td class="p-3 border border-slate-200">与手动测速相同的数据，通过 POST_NOTIFICATIONS 发送通知</td>
+                                <td class="p-3 border border-slate-200"><strong>同意</strong> 。仅在你主动启用后才会安排自动测速，你可以随时在“设置 → 自动测速”中关闭此功能。</td>
+                            </tr>
+                            <tr class="bg-slate-50">
+                                <td class="p-3 border border-slate-200">使用情况分析（Firebase Analytics）</td>
+                                <td class="p-3 border border-slate-200">假名化的应用事件、设备型号和操作系统版本</td>
+                                <td class="p-3 border border-slate-200"><strong>合法利益</strong> 。了解汇总使用模式以改进应用。</td>
+                            </tr>
+                            <tr class="bg-slate-50">
+                                <td class="p-3 border border-slate-200">崩溃报告（Firebase Crashlytics）</td>
+                                <td class="p-3 border border-slate-200">堆栈跟踪、设备型号、操作系统版本及假名化的安装 ID</td>
+                                <td class="p-3 border border-slate-200"><strong>合法利益</strong> 。识别和修复软件缺陷，保障应用稳定性和安全性。</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 border border-slate-200">性能监控（Firebase Performance）</td>
+                                <td class="p-3 border border-slate-200">网络请求耗时、渲染性能以及设备和应用信息</td>
+                                <td class="p-3 border border-slate-200"><strong>合法利益</strong> 。识别和解决性能瓶颈。</td>
+                            </tr>
+                            <tr class="bg-slate-50">
+                                <td class="p-3 border border-slate-200">广告和广告同意</td>
+                                <td class="p-3 border border-slate-200">IP 地址、设备和广告标识符、应用交互、诊断信息、同意选择以及根据 IP 地址推算的大致位置</td>
+                                <td class="p-3 border border-slate-200"><strong>按要求取得的同意</strong> 和 <strong>合法利益</strong> （用于非个性化投放、衡量、安全和防欺诈）。在提供 Google UMP 的地区，通过该平台管理相关选择。</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 border border-slate-200">购买与订阅权益</td>
+                                <td class="p-3 border border-slate-200">产品 ID、购买令牌、订阅状态和验证时间戳</td>
+                                <td class="p-3 border border-slate-200"><strong>合同</strong> 。为完成、验证、恢复和管理你通过 Google Play 请求的订阅，必须进行相应处理。</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 10 -->
+            <section>
+                <h2 class="mb-3 text-[2rem] font-extrabold leading-[1.04] tracking-[-0.05em] text-slate-800">10. Google Play 数据安全</h2>
+                <p class="mb-3">以下摘要区分仅保留在设备上的数据和传输给服务提供方的数据。Google Play 的数据安全表单采用其自身定义，阅读本摘要时须一并参阅应用在 Google Play 商品详情页上展示的现行表单。</p>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50">
+                                <th class="text-left p-3 border border-slate-200 font-bold text-slate-700">数据类型</th>
+                                <th class="text-left p-3 border border-slate-200 font-bold text-slate-700">是否收集</th>
+                                <th class="text-left p-3 border border-slate-200 font-bold text-slate-700">是否共享</th>
+                                <th class="text-left p-3 border border-slate-200 font-bold text-slate-700">说明</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="p-3 border border-slate-200">个人信息（姓名、电子邮件地址）</td>
+                                <td class="p-3 border border-slate-200">否</td>
+                                <td class="p-3 border border-slate-200">否</td>
+                                <td class="p-3 border border-slate-200">未收集</td>
+                            </tr>
+                            <tr class="bg-slate-50">
+                                <td class="p-3 border border-slate-200">网络性能数据（速度、ping 值、抖动）</td>
+                                <td class="p-3 border border-slate-200">Liz Media 不将数据收集到设备以外</td>
+                                <td class="p-3 border border-slate-200">否</td>
+                                <td class="p-3 border border-slate-200">本地保存。免费版可保存 20 条记录，还可选择每次解锁额外 60 条，上限为 300 条。Pro 版最多保存 300 条。用户可主动删除。</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 border border-slate-200">Wi-Fi 网络数据（SSID、频段、RSSI、信道）</td>
+                                <td class="p-3 border border-slate-200">Liz Media 不将数据收集到设备以外</td>
+                                <td class="p-3 border border-slate-200">否</td>
+                                <td class="p-3 border border-slate-200">与测速结果一同保存在本地，导出 CSV 时包含这些数据，仅在通过 Wi-Fi 连接时收集。</td>
+                            </tr>
+                            <tr class="bg-slate-50">
+                                <td class="p-3 border border-slate-200">IP 地址和 ISP</td>
+                                <td class="p-3 border border-slate-200">是</td>
+                                <td class="p-3 border border-slate-200">测速和配置服务提供方</td>
+                                <td class="p-3 border border-slate-200">网络服务必然能看到 IP 地址。ISP 和大致区域可能会返回给应用并随测速结果保存。</td>
+                            </tr>
+                            <tr class="bg-slate-50">
+                                <td class="p-3 border border-slate-200">位置</td>
+                                <td class="p-3 border border-slate-200">服务提供方可能根据 IP 地址推算大致位置</td>
+                                <td class="p-3 border border-slate-200">Google 和测速服务提供方</td>
+                                <td class="p-3 border border-slate-200">本应用不使用 GPS 或后台定位。Android 12 及更早版本的定位权限仅用于访问 Wi-Fi 信息。</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 border border-slate-200">应用活动和使用情况分析</td>
+                                <td class="p-3 border border-slate-200">是</td>
+                                <td class="p-3 border border-slate-200">Google（Firebase 和移动广告）</td>
+                                <td class="p-3 border border-slate-200">页面浏览和交互事件用于分析、广告投放、衡量及防欺诈，不会有意包含测速历史内容。</td>
+                            </tr>
+                            <tr class="bg-slate-50">
+                                <td class="p-3 border border-slate-200">崩溃日志</td>
+                                <td class="p-3 border border-slate-200">是</td>
+                                <td class="p-3 border border-slate-200">Google（Firebase）</td>
+                                <td class="p-3 border border-slate-200">堆栈跟踪、性能诊断、设备和应用信息，用于诊断可靠性和性能问题。</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 border border-slate-200">设备或其他标识符</td>
+                                <td class="p-3 border border-slate-200">是</td>
+                                <td class="p-3 border border-slate-200">Google（Firebase 和移动广告）</td>
+                                <td class="p-3 border border-slate-200">可能包括应用实例、安装、设备及广告标识符，用于服务运行、分析、广告、衡量和防欺诈。</td>
+                            </tr>
+                            <tr class="bg-slate-50">
+                                <td class="p-3 border border-slate-200">购买信息</td>
+                                <td class="p-3 border border-slate-200">是</td>
+                                <td class="p-3 border border-slate-200">Google Play</td>
+                                <td class="p-3 border border-slate-200">本应用处理产品 ID、购买令牌和权益状态。完整的支付卡资料由 Google Play 处理，不会提供给 Liz Media。</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 border border-slate-200">健康信息、联系人、消息、照片、音频及用户文件</td>
+                                <td class="p-3 border border-slate-200">否</td>
+                                <td class="p-3 border border-slate-200">否</td>
+                                <td class="p-3 border border-slate-200">本应用不收集</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 11 -->
+            <section>
+                <h2 class="mb-3 text-[2rem] font-extrabold leading-[1.04] tracking-[-0.05em] text-slate-800">11. 本隐私政策的变更</h2>
+                <p>
+                    我们可能不时更新本隐私政策。如有任何变更，我们会通过更新政策顶部的“最近更新”日期通知你。变更后继续使用本应用，即表示你已知悉更新后的政策。建议定期查阅本政策。
+                </p>
+            </section>
+
+            <!-- 12 -->
+            <section>
+                <h2 class="mb-3 text-[2rem] font-extrabold leading-[1.04] tracking-[-0.05em] text-slate-800">12. 联系我们及数据控制者</h2>
+                <p class="mb-3">如果你对本隐私政策有任何疑问或顾虑，或希望行使任何隐私权，请联系以下数据控制者。</p>
+                <div class="bg-slate-50 rounded-xl p-4 text-sm space-y-1">
+                    <p><strong>数据控制者：</strong> Liz Media</p>
+                    <p><strong>应用：</strong> LizSpeedTest</p>
+                    <p><strong>包名：</strong> <code class="bg-white px-1 rounded">io.vicp.pomok.liz.speed</code></p>
+                    <p><strong>邮箱：</strong> <a href="mailto:lizmediaapp@gmail.com" class="text-primary underline">lizmediaapp@gmail.com</a></p>
+                    <p><strong>网站：</strong> <a href="https://speed.lizmediaapp.com/zh/" target="_blank" class="text-primary underline">https://speed.lizmediaapp.com/</a></p>
+                    <p class="mt-3 text-xs text-slate-500"><strong>数据保护官（DPO）：</strong> Liz Media 是独立开发者，目前未达到适用法规要求正式指定数据保护官的门槛。如有任何数据保护问题，请通过上方电子邮箱直接联系我们。</p>
+                </div>
+            </section>
+
+        </div>
+
+        </main>
+  <footer class="speed-footer">
+    <nav aria-label="产品与法律信息">
+      <a href="./about.html">关于 LizSpeedTest</a>
+      <a href="./changelog.html">更新日志</a>
+      <a href="./privacy.html">Android 应用隐私政策</a>
+      <a href="./terms.html">Android 应用服务条款</a>
+      <a href="https://lizmediaapp.com/zh/privacy/">网站隐私政策</a><!--language:start--> <a data-privacy-choices="" href="https://lizmediaapp.com/zh/privacy/#choices">隐私与 Cookie 设置</a><!--language:end-->
+      <a href="https://lizmediaapp.com/zh/terms/">网站使用条款</a>
+    </nav>
+  </footer>
+
+
+
+</body></html>
